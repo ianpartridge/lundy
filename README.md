@@ -1,6 +1,6 @@
 # Lundy Island Atlas
 
-A navigable Three.js survey of Lundy in British National Grid metres. The bundled scene includes the island’s measured relief, a registered September satellite image, mapped tidal lines and an animated sea. Nine viewpoints include the island overview and the sites proposed for the film. The building sites currently show bare earth.
+A navigable Three.js survey of Lundy in British National Grid metres. The bundled scene includes the island’s measured relief, streamed 2023 aerial photography and a September 2024 satellite image, mapped tidal lines and an animated sea. Nine viewpoints include the island overview and the sites proposed for the film. The building sites currently show bare earth.
 
 ## Run on macOS
 
@@ -67,10 +67,36 @@ The present implementation covers the terrain milestone. The authored landmark m
 
 ## Full-island native LiDAR
 
-[Open all 58 native 1 m tiles](http://127.0.0.1:5173/?detail=full) or choose **Full island · 1 m** in Terrain detail. The default Adaptive mode uses up to 12 nearby native tiles within 760 m and a 4 m overview farther away. Survey notes shows tile loading progress. Relief mode shows the measured shape without the satellite image. [Captured relief view](output/previews/island-1m-relief.png)
+[Open all 58 native 1 m tiles](http://127.0.0.1:5173/?detail=full) or choose **Full island · 1 m** in Terrain detail. The default Adaptive mode uses up to 12 nearby native tiles within 760 m and a 4 m overview farther away. Survey notes shows tile loading progress. Relief mode shows the measured shape without photographic colour. [Captured relief view](output/previews/island-1m-relief.png)
 
-The build uses the Environment Agency 2022 1 m composite DTM in EPSG:27700 and ODN. Six previously cached, native north-up strips cover the 3.5 × 6 km study area. The local index verifies 1 m coverage; a fresh search for finer time-stamped coverage could not be completed. The importer skips entirely submerged tiles below −1.2 m ODN. All 4,379,999 unique positive centimetre-quantised heights are represented. The highest sample is 144.03 m ODN. Meshes fit the outermost vertex ring of each native tile to the neighbouring overview edges for mixed-resolution rendering. The existing 4 m shore foam mask and 10 m surface colour are independent layers.
+The build uses the Environment Agency 2022 1 m composite DTM in EPSG:27700 and ODN. Six previously cached, native north-up strips cover the 3.5 × 6 km study area. The local index verifies 1 m coverage; a fresh search for finer time-stamped coverage could not be completed. The importer skips entirely submerged tiles below −1.2 m ODN. All 4,379,999 unique positive centimetre-quantised heights are represented. The highest sample is 144.03 m ODN. Meshes fit the outermost vertex ring of each native tile to the neighbouring overview edges for mixed-resolution rendering. The existing 4 m shore foam mask and 10 m backup satellite colour are independent layers.
 
 The [island inventory](public/terrain/island/manifest.json) records exact source requests, checksums, resolution, tile origins and licence. To regenerate from the source service, run `.venv/bin/python tools/geoprocessing/island.py`. To reuse previously downloaded strips, append `--source "/path/to/strips"`. The acquisition used the cached strips in the sibling Lundy - Cinematic Digital Twin project. Regeneration from the published source requests is independent of that checkout.
 
 Verification on the local in-app browser showed all 58 tiles loaded on WebGPU, 9,004,236 submitted triangles in the relief overview and 230.0 MiB of Three.js-tracked resources. Coverage tests reconstruct the tile mosaic, verify every checksum and overlapping border, count unique emerged cells and check the configured viewpoint anchors.
+
+## Aerial photography
+
+The default **Aerial · 2023** surface uses Southwest Coastal Monitoring's [orthophotography](https://southwest.coastalmonitoring.org/data/aerial-photography/) under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Select **Satellite** or start with [the satellite layer](http://127.0.0.1:5173/?satellite) to use the previous image. The bare-earth LiDAR does not model buildings, so photographed roofs appear on the ground.
+
+A 1 m WebP overview (2 m on coarse-pointer devices) replaces the initial satellite image. Only visible terrain patches request additional KTX2 data. Each tile covers 960 interior texels plus a 32-texel margin per edge, with 11 mip levels. The six available spacings run from 10 cm to 3.2 m in powers of two. The viewer skips levels coarser than the active overview. It requests up to three tiles at once, uses two transcoder workers and keeps up to 80 desktop or 40 mobile tiles when GPU compression is supported. Devices without compression use smaller caches. During loading, cached parents or the overview remain visible.
+
+To regenerate after installing the dependencies, run the following from the repository root with the Python environment active. Allow several GB for lossless source files. The second command requires the existing base and island LiDAR grids.
+
+```sh
+python tools/geoprocessing/swcm.py
+python tools/geoprocessing/aerial.py
+npm run build
+```
+
+Open `data/raw/swcm2023/Lundy-2023.vrt` alongside its PNG blocks in a GIS. This is a georeferenced mosaic of the programme's 2023 map-service exports at 0.1 m spacing. The original survey archive and flight metadata are separate products. The downloader reuses completed blocks. Only the derived textures in `public/terrain/aerial` ship to the browser.
+
+To test production streaming, run `npx vite preview --port 4193` followed in another terminal by `node tools/inspect-aerial.mjs`. Use `--webgl` to exercise WebGL or `--failure` to simulate unavailable 10 cm tiles.
+
+## Frame rate and power settings
+
+Chrome Energy Saver can limit even an empty page to 30 animation callbacks per second. On battery, use AC power or run `npm run view:performance` to build and open the viewer in a temporary Chrome profile with Energy Saver off. The launcher uses the English Chrome settings page, leaves the regular profile alone and exits when you close the window. Higher refresh rates use more battery. Rendering remains synchronised to the browser. Resolution, antialiasing and terrain detail are unchanged.
+
+For a repeatable comparison, run `npm run build`, then `npm run benchmark` and `npm run benchmark -- --no-saver --transitions`. Add `--retina` to emulate a 2× device at the existing 1.5× rendering cap. The benchmark compares a blank page with the overview, North Lighthouse and village, measuring 60 animation intervals per sample. The two frame-time numbers are median and 95th percentile milliseconds. Queue completion includes time waiting for earlier GPU work and callback delivery. It does not measure display presentation.
+
+Native terrain patches are built in a worker and transferred as typed buffers. The overview remains available until the patch is ready. If the worker is unavailable the same builder runs on the main thread.

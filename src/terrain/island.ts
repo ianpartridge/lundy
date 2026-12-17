@@ -1,3 +1,4 @@
+import type {PatchBuffers} from './geometry'
 import * as T from 'three/webgpu'
 import {cell,type Grid} from './grid'
 
@@ -8,7 +9,7 @@ const key=(col:number,row:number)=>col+','+row
 
 /** Keep overview tiles drawable until their native replacements are ready. */
 export async function islandDetail(base:TerrainLayer,scene:T.Group,overview:Map<string,T.Object3D>,
-  makeMeshes:(layer:TerrainLayer)=>T.Group){
+  prepare:(layer:TerrainLayer)=>Promise<PatchBuffers[]>,makeMeshes:(layer:TerrainLayer,patches:PatchBuffers[])=>T.Group){
   const response=await fetch('./terrain/island/manifest.json')
   if(!response.ok)throw Error('Missing island LiDAR inventory')
   const inventory=await response.json() as {base:string;tiles:Tile[]}
@@ -33,7 +34,9 @@ export async function islandDetail(base:TerrainLayer,scene:T.Group,overview:Map<
       if(data.length!==tile.width*tile.height)throw Error('Incomplete '+tile.file)
       if(!wanted.has(tile))return
       const g={...base.g,...tile,step:1}
-      const layer={g,data},meshes=makeMeshes(layer)
+      const layer={g,data},patches=await prepare(layer)
+      if(!wanted.has(tile))return
+      const meshes=makeMeshes(layer,patches)
       scene.add(meshes);loaded.set(tile,{meshes,layer})
       const old=overview.get(key(tile.col,tile.row))
       if(old)old.visible=false

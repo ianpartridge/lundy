@@ -80,13 +80,11 @@ async function start(){
    const rot=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ')
    rot.y-=e.movementX*.003;rot.x=T.MathUtils.clamp(rot.x-e.movementY*.003,-1.5,1.5);camera.quaternion.setFromEuler(rot)
  }
- const texture=terrain.mat.map
- el<HTMLSelectElement>('surface').onchange=e=>{
-   const value=(e.target as HTMLSelectElement).value
-   terrain.mat.colorNode=value==='Satellite'?terrain.surveyColor:null
-   terrain.mat.wireframe=value==='Wireframe';terrain.mat.map=value==='Satellite'?texture:null
-   terrain.mat.color.set(value==='Satellite'?0xffffff:0xb3b3a0);terrain.mat.needsUpdate=true
- }
+ const photos=terrain.photography(renderer)
+ const surface=el<HTMLSelectElement>('surface')
+ if(params.has('satellite'))surface.value='Satellite'
+ surface.onchange=()=>photos.select(surface.value)
+ photos.select(surface.value)
  el('info').onclick=()=>{el('notes').hidden=!el('notes').hidden;el('info').setAttribute('aria-expanded',String(!el('notes').hidden))}
  el('capture').onclick=()=>{renderer.render(scene,camera);canvas.toBlob(blob=>{if(!blob)return
    const a=document.createElement('a');a.download='Lundy-terrain.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})}
@@ -101,7 +99,7 @@ async function start(){
      return renderer.domElement.toDataURL('image/png').split(',')[1]
    }})
  }
- const backend=renderer.backend.constructor.name
+ const backend=renderer.coordinateSystem===T.WebGPUCoordinateSystem?'WebGPU':'WebGL'
  let prev=performance.now(),last=prev,count=0
  renderer.setAnimationLoop(now=>{
    const dt=Math.max(0,Math.min((now-prev)/1000,.08));prev=now
@@ -114,14 +112,15 @@ async function start(){
    }
    terrain.detail?.update(camera.position)
    camera.position.y=Math.max(camera.position.y,Math.max(0,terrain.ground(camera.position.x,camera.position.z))+2)
+   photos.update(camera)
    ocean.seconds.value=params.has('static')?0:now/1000
    renderer.render(scene,camera);count++
    if(now-last>750){
-     el('stats').textContent=backend.replace('Backend','')+' · '+Math.round(count*1000/(now-last))+' fps · '+Math.round(camera.position.y)+' m ODN'
-     el('metrics').textContent=renderer.info.render.triangles.toLocaleString()+' triangles · '+(renderer.info.memory.total/1048576).toFixed(1)+' MiB tracked by Three.js · '+(terrain.detail?.status()??'fixed survey grid')
+     el('stats').textContent=backend+' · '+Math.round(count*1000/(now-last))+' fps · '+Math.round(camera.position.y)+' m ODN'
+     el('metrics').textContent=renderer.info.render.triangles.toLocaleString()+' triangles · '+(renderer.info.memory.total/1048576).toFixed(1)+' MiB tracked by Three.js · '+(terrain.detail?.status()??'fixed survey grid')+photos.status()
      count=0;last=now;drawMap()
    }
-   el('loading').hidden=true;document.body.dataset.ready='true'
+   if(!document.body.dataset.ready){el('loading').hidden=true;document.body.dataset.ready='true'}
  })
 }
 start().catch(error=>{el('loading').textContent=String(error);console.error(error)})
