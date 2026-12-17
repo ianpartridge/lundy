@@ -1,0 +1,21 @@
+{
+  "width": 875,
+  "height": 1500,
+  "step": 4,
+  "west": 212000,
+  "north": 149000,
+  "origin": [
+    213750,
+    146000
+  ],
+  "crs": "EPSG:27700",
+  "vertical": "ODN",
+  "scale": 0.01,
+  "nodata": -32768,
+  "file": "height-2efc052debfd.bin",
+  "source": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-terrain-model-dtm-1m/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=13787b9a-26a4-4775-8523-806d13af58fc__Lidar_Composite_Elevation_DTM_1m&subset=E(212000,215500)&subset=N(143000,149000)&scalefactor=0.25&format=image/tiff",
+  "sourceSHA256": "efa4f31b3d5e04b9488ab8abf52e0983d92dcc45f44c5b9df3b5ae3d0510e3bf",
+  "valid": 1137233,
+  "maxM": 143.89837646484375,
+  "minM": -5.414549827575684
+}

@@ -1,0 +1,24 @@
+{
+  "file": "height-736a78838689.bin",
+  "sha256": "736a7883868937ace6b4ad58ee82dfa07b13ff00bec70ccc964139d643eee83e",
+  "width": 1153,
+  "height": 1153,
+  "step": 1,
+  "west": 212386,
+  "north": 145542,
+  "origin": [
+    213750,
+    146000
+  ],
+  "crs": "EPSG:27700",
+  "vertical": "ODN",
+  "scale": 0.01,
+  "nodata": -32768,
+  "minM": -5.013999938964844,
+  "maxM": 142.70199584960938,
+  "valid": 1329409,
+  "source": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-terrain-model-dtm-1m/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=13787b9a-26a4-4775-8523-806d13af58fc__Lidar_Composite_Elevation_DTM_1m&subset=E(212386,213539)&subset=N(144389,145542)&format=image/tiff",
+  "sourceSHA256": "e790711683a823011f130a1f360b4bbd5ea9d0be45ed851bac85dfa7fb87633e",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "\u00a9 Environment Agency copyright and/or database right 2022. All rights reserved."
+}
