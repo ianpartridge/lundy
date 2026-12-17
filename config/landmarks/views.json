@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Island overview",
+    "easting": 213600,
+    "northing": 145480,
+    "offset": [
+      -4350,
+      2170,
+      2710
+    ],
+    "reference": ""
+  },
+  {
+    "name": "North Lighthouse",
+    "easting": 213060,
+    "northing": 148132,
+    "offset": [
+      -165,
+      100,
+      -170
+    ],
+    "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1277976"
+  },
+  {
+    "name": "The Battery",
+    "easting": 212851,
+    "northing": 144912,
+    "offset": [
+      -265,
+      105,
+      135
+    ],
+    "reference": "https://historicengland.org.uk/listing/heritage-gateway/results/record/c39bc47e-3b72-4a06-9863-681629e456a2/MDV46"
+  },
+  {
+    "name": "Old Light",
+    "easting": 213194,
+    "northing": 144288,
+    "offset": [
+      -180,
+      120,
+      150
+    ],
+    "reference": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102709"
+  },
+  {
+    "name": "St Helen’s Church",
+    "easting": 213784,
+    "northing": 143951,
+    "offset": [
+      210,
+      115,
+      165
+    ],
+    "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1104955"
+  },
+  {
+    "name": "Village and tavern",
+    "easting": 213749,
+    "northing": 144039,
+    "offset": [
+      195,
+      126,
+      -115
+    ],
+    "reference": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA103227"
+  },
+  {
+    "name": "Landing Bay",
+    "easting": 214490,
+    "northing": 143730,
+    "offset": [
+      195,
+      107,
+      -130
+    ],
+    "reference": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104986"
+  },
+  {
+    "name": "Marisco Castle",
+    "easting": 214154,
+    "northing": 143777,
+    "offset": [
+      190,
+      115,
+      170
+    ],
+    "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1016034"
+  },
+  {
+    "name": "South Lighthouse",
+    "easting": 214399,
+    "northing": 143665,
+    "offset": [
+      150,
+      100,
+      185
+    ],
+    "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1326625"
+  }
+]

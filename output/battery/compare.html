@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Battery Point · Terrain comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15272d;color:#edf1e9;font:16px system-ui,sans-serif}main{max-width:1920px;margin:auto;padding:clamp(12px,3vw,44px)}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px}h1{font:normal clamp(26px,3vw,48px) Georgia,serif;margin:.25em 0}a{color:#c3ded8}.pair{position:relative;aspect-ratio:16/9;background:#17252b;--split:50%;overflow:hidden}img{display:block;width:100%;height:100%}.over{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}.rule{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;pointer-events:none}.tag{position:absolute;top:12px;background:#10262fe8;padding:6px 10px;border-radius:3px;color:#fff;font-size:14px}.left{left:12px}.right{right:12px}input{width:100%;accent-color:#a8d6ce}label,p{display:block;margin:12px 0}.pair{touch-action:none;cursor:ew-resize}footer{font-size:13px;color:#c3d4d5}
+</style><main><header><h1>Battery Point</h1><nav><a href="before.png">Original PNG</a> · <a href="after.png">Native 1 m PNG</a> · <a href="pass.mp4">Matched flight</a></nav></header>
+<div class="pair" id="pair"><img alt="Battery cliffs from offshore, 4 metre terrain" src="before.png"><img class="over" alt="Same view with native 1 metre terrain" src="after.png"><i class="rule"></i><span class="tag left">Before · 4 m</span><span class="tag right">After · 1 m</span></div>
+<label for="wipe">Move the divider across the cliff and waterline</label><input id="wipe" type="range" min="0" max="100" step=".1" value="50"><footer>Both stills are 1920 × 1080. The camera, light, sea time and 10 m Sentinel-2 colour are fixed.</footer></main>
+<script>
+const pair=document.getElementById('pair'),wipe=document.getElementById('wipe')
+function redraw(){pair.style.setProperty('--split',wipe.value+'%')}
+function drag(e){const b=pair.getBoundingClientRect();wipe.value=100*(e.clientX-b.left)/b.width;redraw()}
+wipe.oninput=redraw
+pair.onpointerdown=e=>{pair.setPointerCapture(e.pointerId);drag(e)}
+pair.onpointermove=e=>{if(pair.hasPointerCapture(e.pointerId))drag(e)}
+</script></html>

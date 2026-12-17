@@ -1,0 +1,634 @@
+{
+  "sourceProduct": "Environment Agency 2022 LiDAR Composite DTM",
+  "attribution": "\u00a9 Environment Agency copyright and/or database right 2022. All rights reserved.",
+  "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "sources": [
+    {
+      "file": "ea_143000.tif",
+      "url": "https://environment.data.gov.uk/geoservices/datasets/13787b9a-26a4-4775-8523-806d13af58fc/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=13787b9a-26a4-4775-8523-806d13af58fc:Lidar_Composite_Elevation_DTM_1m&crs=EPSG:27700&format=GeoTIFF&width=5000&height=1000&bbox=211000,143000,216000,144000",
+      "sha256": "180bf135ca6ac696a4953037b88e30af93f95f6925817d4cab696f364b95538f"
+    },
+    {
+      "file": "ea_144000.tif",
+      "url": "https://environment.data.gov.uk/geoservices/datasets/13787b9a-26a4-4775-8523-806d13af58fc/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=13787b9a-26a4-4775-8523-806d13af58fc:Lidar_Composite_Elevation_DTM_1m&crs=EPSG:27700&format=GeoTIFF&width=5000&height=1000&bbox=211000,144000,216000,145000",
+      "sha256": "66d24ff6190ee32118bc2083e16890125927ef0da9571d9605c513cba64f1612"
+    },
+    {
+      "file": "ea_145000.tif",
+      "url": "https://environment.data.gov.uk/geoservices/datasets/13787b9a-26a4-4775-8523-806d13af58fc/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=13787b9a-26a4-4775-8523-806d13af58fc:Lidar_Composite_Elevation_DTM_1m&crs=EPSG:27700&format=GeoTIFF&width=5000&height=1000&bbox=211000,145000,216000,146000",
+      "sha256": "abd61917f9fb2b4b225cd1e1af8b99498a440d2bceb108ea9a1d9e0a90fe3615"
+    },
+    {
+      "file": "ea_146000.tif",
+      "url": "https://environment.data.gov.uk/geoservices/datasets/13787b9a-26a4-4775-8523-806d13af58fc/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=13787b9a-26a4-4775-8523-806d13af58fc:Lidar_Composite_Elevation_DTM_1m&crs=EPSG:27700&format=GeoTIFF&width=5000&height=1000&bbox=211000,146000,216000,147000",
+      "sha256": "a93b9e30caaf83c7865d9b27db9b1a0e61a1f1a8d29f1edd7584a1826232a3ac"
+    },
+    {
+      "file": "ea_147000.tif",
+      "url": "https://environment.data.gov.uk/geoservices/datasets/13787b9a-26a4-4775-8523-806d13af58fc/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=13787b9a-26a4-4775-8523-806d13af58fc:Lidar_Composite_Elevation_DTM_1m&crs=EPSG:27700&format=GeoTIFF&width=5000&height=1000&bbox=211000,147000,216000,148000",
+      "sha256": "399d24e0671d651093fa6085cc555c1c377a24bf256b7d9d974922d78d6e70c9"
+    },
+    {
+      "file": "ea_148000.tif",
+      "url": "https://environment.data.gov.uk/geoservices/datasets/13787b9a-26a4-4775-8523-806d13af58fc/wcs?service=WCS&version=1.0.0&request=GetCoverage&coverage=13787b9a-26a4-4775-8523-806d13af58fc:Lidar_Composite_Elevation_DTM_1m&crs=EPSG:27700&format=GeoTIFF&width=5000&height=1000&bbox=211000,148000,216000,149000",
+      "sha256": "59127eedadd5f4894889584eb9dab4acba5609e135bb662e544a20d64f8c237f"
+    }
+  ],
+  "crs": "EPSG:27700",
+  "vertical": "ODN",
+  "bounds": [
+    212000,
+    143000,
+    215500,
+    149000
+  ],
+  "step": 1,
+  "scale": 0.01,
+  "nodata": -32768,
+  "surveyed": 18029815,
+  "emerged": 4379999,
+  "maxM": 144.03,
+  "base": "height-2efc052debfd.bin",
+  "tiles": [
+    {
+      "col": 192,
+      "row": 96,
+      "west": 212770,
+      "north": 148614,
+      "width": 385,
+      "height": 385,
+      "file": "192-96-182e18ec9ec9.bin",
+      "sha256": "182e18ec9ec90e74a9baf59de1674b0f9aea94b4eac8a48a839e4e819e2eed12"
+    },
+    {
+      "col": 192,
+      "row": 192,
+      "west": 212770,
+      "north": 148230,
+      "width": 385,
+      "height": 385,
+      "file": "192-192-6b0b38afdb1f.bin",
+      "sha256": "6b0b38afdb1f4d242aa028465195a73e57a25e0fe233f1ebb44124f1a2bf69df"
+    },
+    {
+      "col": 288,
+      "row": 192,
+      "west": 213154,
+      "north": 148230,
+      "width": 385,
+      "height": 385,
+      "file": "288-192-b292861afb61.bin",
+      "sha256": "b292861afb619b52db2ee0f3e4e1ebc9fa196eeb856997e63b3b4d763a292afc"
+    },
+    {
+      "col": 384,
+      "row": 192,
+      "west": 213538,
+      "north": 148230,
+      "width": 385,
+      "height": 385,
+      "file": "384-192-1f49fe9f72d4.bin",
+      "sha256": "1f49fe9f72d48770de39d80f56f8717fe558dfe03d821c927ec89fc670d24a5c"
+    },
+    {
+      "col": 192,
+      "row": 288,
+      "west": 212770,
+      "north": 147846,
+      "width": 385,
+      "height": 385,
+      "file": "192-288-fe1f5133d5e6.bin",
+      "sha256": "fe1f5133d5e6c2e165ef27cd3ad744cd66ecc126ce4d7ec628af25901ed3db59"
+    },
+    {
+      "col": 288,
+      "row": 288,
+      "west": 213154,
+      "north": 147846,
+      "width": 385,
+      "height": 385,
+      "file": "288-288-89d61b92e93b.bin",
+      "sha256": "89d61b92e93b6b63100c1a123d2250003e1b84d112a67f09387663a0f1365a7c"
+    },
+    {
+      "col": 384,
+      "row": 288,
+      "west": 213538,
+      "north": 147846,
+      "width": 385,
+      "height": 385,
+      "file": "384-288-2f56529205c1.bin",
+      "sha256": "2f56529205c1ca04860827b23a724d1b88e51dda4749798de49b1f33c802706a"
+    },
+    {
+      "col": 192,
+      "row": 384,
+      "west": 212770,
+      "north": 147462,
+      "width": 385,
+      "height": 385,
+      "file": "192-384-7be2dc930879.bin",
+      "sha256": "7be2dc93087928e402447dcb3ccafc15e83871b2b772daad0a6a30ef32948528"
+    },
+    {
+      "col": 288,
+      "row": 384,
+      "west": 213154,
+      "north": 147462,
+      "width": 385,
+      "height": 385,
+      "file": "288-384-90c4520ed945.bin",
+      "sha256": "90c4520ed9453efde21979969f6d43968602ba11a9dbaf6756b59e8ef00c038b"
+    },
+    {
+      "col": 384,
+      "row": 384,
+      "west": 213538,
+      "north": 147462,
+      "width": 385,
+      "height": 385,
+      "file": "384-384-5de751fc0be0.bin",
+      "sha256": "5de751fc0be0f73aa938747018e5f4282453b8066ad3a50b94c414f47e28d100"
+    },
+    {
+      "col": 192,
+      "row": 480,
+      "west": 212770,
+      "north": 147078,
+      "width": 385,
+      "height": 385,
+      "file": "192-480-6420b9825290.bin",
+      "sha256": "6420b9825290b559aa936717b57d47e110bf5239022e3bd3c6c7c78517cbe0f8"
+    },
+    {
+      "col": 288,
+      "row": 480,
+      "west": 213154,
+      "north": 147078,
+      "width": 385,
+      "height": 385,
+      "file": "288-480-87c958c4c957.bin",
+      "sha256": "87c958c4c957b947c7b857903d9df75254c65b5c02ae6dba74fa9a5394032293"
+    },
+    {
+      "col": 384,
+      "row": 480,
+      "west": 213538,
+      "north": 147078,
+      "width": 385,
+      "height": 385,
+      "file": "384-480-5a84b88b4614.bin",
+      "sha256": "5a84b88b46145b67aff212c1c52476b57741c7921517055c58c4a55baa968bef"
+    },
+    {
+      "col": 480,
+      "row": 480,
+      "west": 213922,
+      "north": 147078,
+      "width": 385,
+      "height": 385,
+      "file": "480-480-ce14b06440de.bin",
+      "sha256": "ce14b06440de05fee74642f93f78728fc0460da5518fc8e5c97add7fca89555c"
+    },
+    {
+      "col": 192,
+      "row": 576,
+      "west": 212770,
+      "north": 146694,
+      "width": 385,
+      "height": 385,
+      "file": "192-576-f3a03cec2d9f.bin",
+      "sha256": "f3a03cec2d9f8c8c48b2870910cf1f6c2d3c43e728b220f39043717feb69c321"
+    },
+    {
+      "col": 288,
+      "row": 576,
+      "west": 213154,
+      "north": 146694,
+      "width": 385,
+      "height": 385,
+      "file": "288-576-30afd130f936.bin",
+      "sha256": "30afd130f9367215bbd6d619082f3f82058b43a59aad4ab1d65cada83b82a3af"
+    },
+    {
+      "col": 384,
+      "row": 576,
+      "west": 213538,
+      "north": 146694,
+      "width": 385,
+      "height": 385,
+      "file": "384-576-2e6bcc238a56.bin",
+      "sha256": "2e6bcc238a56d2314a58507018cb73e3a169faff0d484c13cde934204fbc110b"
+    },
+    {
+      "col": 480,
+      "row": 576,
+      "west": 213922,
+      "north": 146694,
+      "width": 385,
+      "height": 385,
+      "file": "480-576-58e8106efb72.bin",
+      "sha256": "58e8106efb721948d2da5976f722edbf2ae2332b71a100bcc383f3fbfa8c9ec1"
+    },
+    {
+      "col": 192,
+      "row": 672,
+      "west": 212770,
+      "north": 146310,
+      "width": 385,
+      "height": 385,
+      "file": "192-672-7995de63b54f.bin",
+      "sha256": "7995de63b54fcbb0ddfe56c6964dcb8564d0eac8ade73ac3db92cd61a1b6a581"
+    },
+    {
+      "col": 288,
+      "row": 672,
+      "west": 213154,
+      "north": 146310,
+      "width": 385,
+      "height": 385,
+      "file": "288-672-d17312778d0f.bin",
+      "sha256": "d17312778d0fa60177e821bf09b831cf2e7fa0b102e11d70d634c34c5fe3bb5c"
+    },
+    {
+      "col": 384,
+      "row": 672,
+      "west": 213538,
+      "north": 146310,
+      "width": 385,
+      "height": 385,
+      "file": "384-672-fd94ffe3234e.bin",
+      "sha256": "fd94ffe3234e889140902b5f6afcd539389923247d9c2020f8a54da1f04fc1e8"
+    },
+    {
+      "col": 480,
+      "row": 672,
+      "west": 213922,
+      "north": 146310,
+      "width": 385,
+      "height": 385,
+      "file": "480-672-b529b71fd555.bin",
+      "sha256": "b529b71fd555fcc5d3569ef3362671ab1302a3e53285530fb0bf1e66fa893a72"
+    },
+    {
+      "col": 192,
+      "row": 768,
+      "west": 212770,
+      "north": 145926,
+      "width": 385,
+      "height": 385,
+      "file": "192-768-30d91d2680a7.bin",
+      "sha256": "30d91d2680a70d8479bb325fb390a7b4bc1ca836be6e9ffe86ad4a52ca493cf1"
+    },
+    {
+      "col": 288,
+      "row": 768,
+      "west": 213154,
+      "north": 145926,
+      "width": 385,
+      "height": 385,
+      "file": "288-768-725ce0b1df4a.bin",
+      "sha256": "725ce0b1df4a83de581c933f14a42a50cdfb8d7e8b7d1fd5f79fb05b232bce8f"
+    },
+    {
+      "col": 384,
+      "row": 768,
+      "west": 213538,
+      "north": 145926,
+      "width": 385,
+      "height": 385,
+      "file": "384-768-0c19d6223b09.bin",
+      "sha256": "0c19d6223b096a753da41eccc1bdf47efc5496171d3ae2243a3ac37423386baa"
+    },
+    {
+      "col": 480,
+      "row": 768,
+      "west": 213922,
+      "north": 145926,
+      "width": 385,
+      "height": 385,
+      "file": "480-768-1866464532eb.bin",
+      "sha256": "1866464532ebd3e3e3a9ec128e7d251c07a1369467438620dee2ecb89a888856"
+    },
+    {
+      "col": 96,
+      "row": 864,
+      "west": 212386,
+      "north": 145542,
+      "width": 385,
+      "height": 385,
+      "file": "96-864-556f45bbd497.bin",
+      "sha256": "556f45bbd497129c0777a8d0fcff475fa06562e09561d57f568d6c4d558511ec"
+    },
+    {
+      "col": 192,
+      "row": 864,
+      "west": 212770,
+      "north": 145542,
+      "width": 385,
+      "height": 385,
+      "file": "192-864-e0e48e61dfe8.bin",
+      "sha256": "e0e48e61dfe87221adce87868438fa5ff9aed33e6aa9ef6528ee1c540b8fff23"
+    },
+    {
+      "col": 288,
+      "row": 864,
+      "west": 213154,
+      "north": 145542,
+      "width": 385,
+      "height": 385,
+      "file": "288-864-21845e6b0b84.bin",
+      "sha256": "21845e6b0b84a93385ad0d726636020a8df782c82d96d3aae92a70aba5939878"
+    },
+    {
+      "col": 384,
+      "row": 864,
+      "west": 213538,
+      "north": 145542,
+      "width": 385,
+      "height": 385,
+      "file": "384-864-8a4e9d949220.bin",
+      "sha256": "8a4e9d9492200d16a1c3b0dd74155f578f279c59f07917b3c0e518e30b6a3e0d"
+    },
+    {
+      "col": 480,
+      "row": 864,
+      "west": 213922,
+      "north": 145542,
+      "width": 385,
+      "height": 385,
+      "file": "480-864-bf930a67d32f.bin",
+      "sha256": "bf930a67d32f666a4c3527e0ba65cb2133b7e8cbbc746ee8618e24677ee926e5"
+    },
+    {
+      "col": 96,
+      "row": 960,
+      "west": 212386,
+      "north": 145158,
+      "width": 385,
+      "height": 385,
+      "file": "96-960-33e0182e87ff.bin",
+      "sha256": "33e0182e87fff8837fbecf757dc419f769422eb77a4572a856d28eae8ccdf3c3"
+    },
+    {
+      "col": 192,
+      "row": 960,
+      "west": 212770,
+      "north": 145158,
+      "width": 385,
+      "height": 385,
+      "file": "192-960-3ca251962885.bin",
+      "sha256": "3ca2519628852e099545ec9d295fe8d86f9dec540daec4d1f409d0c4bcac0608"
+    },
+    {
+      "col": 288,
+      "row": 960,
+      "west": 213154,
+      "north": 145158,
+      "width": 385,
+      "height": 385,
+      "file": "288-960-75eae4bce13e.bin",
+      "sha256": "75eae4bce13e3fbc1fe25a7d92fef2e0720dc02f42dad93e51914507fefbf490"
+    },
+    {
+      "col": 384,
+      "row": 960,
+      "west": 213538,
+      "north": 145158,
+      "width": 385,
+      "height": 385,
+      "file": "384-960-c37767572b87.bin",
+      "sha256": "c37767572b873f3cf0ac560301802bcfcaf172b029055e80eaf61d9e72670614"
+    },
+    {
+      "col": 480,
+      "row": 960,
+      "west": 213922,
+      "north": 145158,
+      "width": 385,
+      "height": 385,
+      "file": "480-960-b6c7404dc47c.bin",
+      "sha256": "b6c7404dc47ce9c85b28b2149468859211340b01328a162d120652cef6448122"
+    },
+    {
+      "col": 96,
+      "row": 1056,
+      "west": 212386,
+      "north": 144774,
+      "width": 385,
+      "height": 385,
+      "file": "96-1056-aae13ad51bd1.bin",
+      "sha256": "aae13ad51bd19185512d7783bad466b5f0910b9a461a9b12ed9ca7fb0c6906e9"
+    },
+    {
+      "col": 192,
+      "row": 1056,
+      "west": 212770,
+      "north": 144774,
+      "width": 385,
+      "height": 385,
+      "file": "192-1056-b87f796b3472.bin",
+      "sha256": "b87f796b3472c6a5f3ad1fe3b5b6c1a4a4698ff53888ae7f6793f32e20b759d9"
+    },
+    {
+      "col": 288,
+      "row": 1056,
+      "west": 213154,
+      "north": 144774,
+      "width": 385,
+      "height": 385,
+      "file": "288-1056-849c053116fb.bin",
+      "sha256": "849c053116fb1230cbb854322784d95b1a4119c7a6b58ca2ebcaec90f296c0ca"
+    },
+    {
+      "col": 384,
+      "row": 1056,
+      "west": 213538,
+      "north": 144774,
+      "width": 385,
+      "height": 385,
+      "file": "384-1056-69c749904bc7.bin",
+      "sha256": "69c749904bc7f816a8a94e9b20ceccb06b4d9e0e2791b9a050639b7a68e15aad"
+    },
+    {
+      "col": 480,
+      "row": 1056,
+      "west": 213922,
+      "north": 144774,
+      "width": 385,
+      "height": 385,
+      "file": "480-1056-85b2a96c9663.bin",
+      "sha256": "85b2a96c96638c93f7528bb5826faa7254e1c568af1dde9b77db92ac1081c99c"
+    },
+    {
+      "col": 192,
+      "row": 1152,
+      "west": 212770,
+      "north": 144390,
+      "width": 385,
+      "height": 385,
+      "file": "192-1152-0e00831fb58d.bin",
+      "sha256": "0e00831fb58db61f0ff98a29363b6b6bac8ce7b8eade040bd8e373df28f926a1"
+    },
+    {
+      "col": 288,
+      "row": 1152,
+      "west": 213154,
+      "north": 144390,
+      "width": 385,
+      "height": 385,
+      "file": "288-1152-f152846e50e2.bin",
+      "sha256": "f152846e50e2bd69bbb7225c902d0eb9ef280fffb4ff84fbd7c410c98017f3d6"
+    },
+    {
+      "col": 384,
+      "row": 1152,
+      "west": 213538,
+      "north": 144390,
+      "width": 385,
+      "height": 385,
+      "file": "384-1152-68ea82eacb1b.bin",
+      "sha256": "68ea82eacb1b09d1bde1ba9f2df55556c2a8cd8360b7c1e0014f8b0b8d08016a"
+    },
+    {
+      "col": 480,
+      "row": 1152,
+      "west": 213922,
+      "north": 144390,
+      "width": 385,
+      "height": 385,
+      "file": "480-1152-f76912018711.bin",
+      "sha256": "f76912018711cbbccef0a9dc54060396d2e6100add2aa6ebd7c2b84390c76469"
+    },
+    {
+      "col": 192,
+      "row": 1248,
+      "west": 212770,
+      "north": 144006,
+      "width": 385,
+      "height": 385,
+      "file": "192-1248-bb226e07fa57.bin",
+      "sha256": "bb226e07fa575a25e6d8a3a766afd54956ad3f6862c415dc3e7b36a72beb1c61"
+    },
+    {
+      "col": 288,
+      "row": 1248,
+      "west": 213154,
+      "north": 144006,
+      "width": 385,
+      "height": 385,
+      "file": "288-1248-12a6bcf2c2a8.bin",
+      "sha256": "12a6bcf2c2a8dcc1207c70a2907d15a55a8aa82d569eab8e251ed0fe06467d1c"
+    },
+    {
+      "col": 384,
+      "row": 1248,
+      "west": 213538,
+      "north": 144006,
+      "width": 385,
+      "height": 385,
+      "file": "384-1248-09fc3cd74e0e.bin",
+      "sha256": "09fc3cd74e0ef0b65b6dfb079a56285921b0677aa2f0d7b6768966ff27392e84"
+    },
+    {
+      "col": 480,
+      "row": 1248,
+      "west": 213922,
+      "north": 144006,
+      "width": 385,
+      "height": 385,
+      "file": "480-1248-f03099b3ef43.bin",
+      "sha256": "f03099b3ef43932077c7d1c49e65c15715eab6f97cacc038f35621a8fa3a916b"
+    },
+    {
+      "col": 576,
+      "row": 1248,
+      "west": 214306,
+      "north": 144006,
+      "width": 385,
+      "height": 385,
+      "file": "576-1248-38857a82e3f4.bin",
+      "sha256": "38857a82e3f41aaffeb79400b994d9ced99e96a7832e13442f6632ed2381d9e3"
+    },
+    {
+      "col": 672,
+      "row": 1248,
+      "west": 214690,
+      "north": 144006,
+      "width": 385,
+      "height": 385,
+      "file": "672-1248-a499e0f3ac16.bin",
+      "sha256": "a499e0f3ac16559a76a05115eaee60a55e59333beb6d37adc796c8453c2ee81a"
+    },
+    {
+      "col": 192,
+      "row": 1344,
+      "west": 212770,
+      "north": 143622,
+      "width": 385,
+      "height": 385,
+      "file": "192-1344-427536539197.bin",
+      "sha256": "4275365391975053f500d4251a2a17f1ad29170b5b113d24861d14c38f50dc8c"
+    },
+    {
+      "col": 288,
+      "row": 1344,
+      "west": 213154,
+      "north": 143622,
+      "width": 385,
+      "height": 385,
+      "file": "288-1344-99cd5d508672.bin",
+      "sha256": "99cd5d508672b1186771d35a6d43c581e1f800a3d3d81901663e641841985c4c"
+    },
+    {
+      "col": 384,
+      "row": 1344,
+      "west": 213538,
+      "north": 143622,
+      "width": 385,
+      "height": 385,
+      "file": "384-1344-8e5196f3f3cc.bin",
+      "sha256": "8e5196f3f3cc2427ff6dfb3ef3b5b6b4ff7de57abf57cf49299ee308be0358ef"
+    },
+    {
+      "col": 480,
+      "row": 1344,
+      "west": 213922,
+      "north": 143622,
+      "width": 385,
+      "height": 385,
+      "file": "480-1344-e83e34ca3d37.bin",
+      "sha256": "e83e34ca3d37b1af13edd02be3c6382bbe77b59e0bb1ca105e2b278d8af0867c"
+    },
+    {
+      "col": 576,
+      "row": 1344,
+      "west": 214306,
+      "north": 143622,
+      "width": 385,
+      "height": 385,
+      "file": "576-1344-da572dff0d98.bin",
+      "sha256": "da572dff0d98d625fed979cd05d89b4acc04ef6b30fe09fee5161d375ee3607b"
+    },
+    {
+      "col": 192,
+      "row": 1440,
+      "west": 212770,
+      "north": 143238,
+      "width": 385,
+      "height": 237,
+      "file": "192-1440-6324c2e36021.bin",
+      "sha256": "6324c2e360210a8a89bc7b7d9fb55f18973b0381378329df62eaf7221f613b5f"
+    },
+    {
+      "col": 288,
+      "row": 1440,
+      "west": 213154,
+      "north": 143238,
+      "width": 385,
+      "height": 237,
+      "file": "288-1440-31d97d935dcd.bin",
+      "sha256": "31d97d935dcd8807e539a38d0f59ba0df5ae9546f95c2742a770ac37e1708308"
+    }
+  ]
+}

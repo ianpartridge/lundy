@@ -1,0 +1,28 @@
+{
+  "mode": "before",
+  "browser": "159.0.8154.59",
+  "metrics": "321,353 triangles · 43.8 MiB tracked by Three.js",
+  "stats": "WebGPU · 60 fps · 187 m ODN",
+  "pose": {
+    "position": [
+      -1164,
+      186.85000000000005,
+      1223
+    ],
+    "target": [
+      -899,
+      81.85000000000001,
+      1088
+    ],
+    "quaternion": [
+      -0.1439931525470636,
+      -0.5150239780280852,
+      -0.08824631066897189,
+      0.8403742396867004
+    ],
+    "verticalFov": 44
+  },
+  "width": 1920,
+  "height": 1080,
+  "waterTime": 0
+}

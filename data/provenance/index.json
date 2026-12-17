@@ -1,0 +1,1390 @@
+{
+  "bboxBNG": [
+    212000,
+    143000,
+    215500,
+    149000
+  ],
+  "service": "https://environment.data.gov.uk/spatialdata/survey-index-files/wfs",
+  "layers": {
+    "Vertical_photography_index_catalogue": {
+      "features": 0,
+      "properties": []
+    },
+    "Oblique_photography_index_catalogue": {
+      "features": 0,
+      "properties": []
+    },
+    "Bathymetry_multibeam_index_catalogue": {
+      "features": 0,
+      "properties": []
+    },
+    "LIDAR_Composite_1m_DTM_2022_extents": {
+      "features": 27,
+      "properties": [
+        {
+          "filename": "F0113299",
+          "tilename": "SS1242",
+          "polygon_id": "P_6121",
+          "resolution": 1,
+          "year": "2009",
+          "od_dtm_fn": "DTM_F0113299_20090328_20090328",
+          "sd_flown": "2009-03-28T00:00:00Z",
+          "ed_flown": "2009-03-28T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0113300",
+          "tilename": "SS1244",
+          "polygon_id": "P_6121",
+          "resolution": 1,
+          "year": "2009",
+          "od_dtm_fn": "DTM_F0113300_20090328_20090328",
+          "sd_flown": "2009-03-28T00:00:00Z",
+          "ed_flown": "2009-03-28T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0113301",
+          "tilename": "SS1246",
+          "polygon_id": "P_6121",
+          "resolution": 1,
+          "year": "2009",
+          "od_dtm_fn": "DTM_F0113301_20090328_20090328",
+          "sd_flown": "2009-03-28T00:00:00Z",
+          "ed_flown": "2009-03-28T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0113302",
+          "tilename": "SS1248",
+          "polygon_id": "P_6121",
+          "resolution": 1,
+          "year": "2009",
+          "od_dtm_fn": "DTM_F0113302_20090328_20090328",
+          "sd_flown": "2009-03-28T00:00:00Z",
+          "ed_flown": "2009-03-28T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0113304",
+          "tilename": "SS1442",
+          "polygon_id": "P_6121",
+          "resolution": 1,
+          "year": "2009",
+          "od_dtm_fn": "DTM_F0113304_20090328_20090328",
+          "sd_flown": "2009-03-28T00:00:00Z",
+          "ed_flown": "2009-03-28T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0113305",
+          "tilename": "SS1444",
+          "polygon_id": "P_6121",
+          "resolution": 1,
+          "year": "2009",
+          "od_dtm_fn": "DTM_F0113305_20090328_20090328",
+          "sd_flown": "2009-03-28T00:00:00Z",
+          "ed_flown": "2009-03-28T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0113306",
+          "tilename": "SS1446",
+          "polygon_id": "P_6121",
+          "resolution": 1,
+          "year": "2009",
+          "od_dtm_fn": "DTM_F0113306_20090328_20090328",
+          "sd_flown": "2009-03-28T00:00:00Z",
+          "ed_flown": "2009-03-28T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0113307",
+          "tilename": "SS1448",
+          "polygon_id": "P_6121",
+          "resolution": 1,
+          "year": "2009",
+          "od_dtm_fn": "DTM_F0113307_20090328_20090328",
+          "sd_flown": "2009-03-28T00:00:00Z",
+          "ed_flown": "2009-03-28T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0113295",
+          "tilename": "SS1044",
+          "polygon_id": "P_6121",
+          "resolution": 1,
+          "year": "2009",
+          "od_dtm_fn": "DTM_F0113295_20090328_20090328",
+          "sd_flown": "2009-03-28T00:00:00Z",
+          "ed_flown": "2009-03-28T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0113296",
+          "tilename": "SS1046",
+          "polygon_id": "P_6121",
+          "resolution": 1,
+          "year": "2009",
+          "od_dtm_fn": "DTM_F0113296_20090328_20090328",
+          "sd_flown": "2009-03-28T00:00:00Z",
+          "ed_flown": "2009-03-28T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0113297",
+          "tilename": "SS1048",
+          "polygon_id": "P_6121",
+          "resolution": 1,
+          "year": "2009",
+          "od_dtm_fn": "DTM_F0113297_20090328_20090328",
+          "sd_flown": "2009-03-28T00:00:00Z",
+          "ed_flown": "2009-03-28T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0212120",
+          "tilename": "SS1242",
+          "polygon_id": "P_11512",
+          "resolution": 1,
+          "year": "2019",
+          "od_dtm_fn": "DTM_F0212120_20190420_20190420",
+          "sd_flown": "2019-04-20T00:00:00Z",
+          "ed_flown": "2019-04-20T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0212121",
+          "tilename": "SS1244",
+          "polygon_id": "P_11512",
+          "resolution": 1,
+          "year": "2019",
+          "od_dtm_fn": "DTM_F0212121_20190420_20190420",
+          "sd_flown": "2019-04-20T00:00:00Z",
+          "ed_flown": "2019-04-20T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0212122",
+          "tilename": "SS1246",
+          "polygon_id": "P_11512",
+          "resolution": 1,
+          "year": "2019",
+          "od_dtm_fn": "DTM_F0212122_20190420_20190420",
+          "sd_flown": "2019-04-20T00:00:00Z",
+          "ed_flown": "2019-04-20T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0212123",
+          "tilename": "SS1248",
+          "polygon_id": "P_11512",
+          "resolution": 1,
+          "year": "2019",
+          "od_dtm_fn": "DTM_F0212123_20190420_20190420",
+          "sd_flown": "2019-04-20T00:00:00Z",
+          "ed_flown": "2019-04-20T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0212124",
+          "tilename": "SS1442",
+          "polygon_id": "P_11512",
+          "resolution": 1,
+          "year": "2019",
+          "od_dtm_fn": "DTM_F0212124_20190420_20190420",
+          "sd_flown": "2019-04-20T00:00:00Z",
+          "ed_flown": "2019-04-20T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0212125",
+          "tilename": "SS1444",
+          "polygon_id": "P_11512",
+          "resolution": 1,
+          "year": "2019",
+          "od_dtm_fn": "DTM_F0212125_20190420_20190420",
+          "sd_flown": "2019-04-20T00:00:00Z",
+          "ed_flown": "2019-04-20T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0212126",
+          "tilename": "SS1446",
+          "polygon_id": "P_11512",
+          "resolution": 1,
+          "year": "2019",
+          "od_dtm_fn": "DTM_F0212126_20190420_20190420",
+          "sd_flown": "2019-04-20T00:00:00Z",
+          "ed_flown": "2019-04-20T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0212127",
+          "tilename": "SS1448",
+          "polygon_id": "P_11512",
+          "resolution": 1,
+          "year": "2019",
+          "od_dtm_fn": "DTM_F0212127_20190420_20190420",
+          "sd_flown": "2019-04-20T00:00:00Z",
+          "ed_flown": "2019-04-20T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0223875",
+          "tilename": "SS1242",
+          "polygon_id": "P_12398",
+          "resolution": 1,
+          "year": "2022",
+          "od_dtm_fn": "DTM_F0223875_20220305_20220305",
+          "sd_flown": "2022-03-05T00:00:00Z",
+          "ed_flown": "2022-03-05T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0223876",
+          "tilename": "SS1244",
+          "polygon_id": "P_12398",
+          "resolution": 1,
+          "year": "2022",
+          "od_dtm_fn": "DTM_F0223876_20220305_20220305",
+          "sd_flown": "2022-03-05T00:00:00Z",
+          "ed_flown": "2022-03-05T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0223877",
+          "tilename": "SS1246",
+          "polygon_id": "P_12398",
+          "resolution": 1,
+          "year": "2022",
+          "od_dtm_fn": "DTM_F0223877_20220305_20220305",
+          "sd_flown": "2022-03-05T00:00:00Z",
+          "ed_flown": "2022-03-05T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0223878",
+          "tilename": "SS1248",
+          "polygon_id": "P_12398",
+          "resolution": 1,
+          "year": "2022",
+          "od_dtm_fn": "DTM_F0223878_20220305_20220305",
+          "sd_flown": "2022-03-05T00:00:00Z",
+          "ed_flown": "2022-03-05T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0223880",
+          "tilename": "SS1442",
+          "polygon_id": "P_12398",
+          "resolution": 1,
+          "year": "2022",
+          "od_dtm_fn": "DTM_F0223880_20220305_20220305",
+          "sd_flown": "2022-03-05T00:00:00Z",
+          "ed_flown": "2022-03-05T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0223881",
+          "tilename": "SS1444",
+          "polygon_id": "P_12398",
+          "resolution": 1,
+          "year": "2022",
+          "od_dtm_fn": "DTM_F0223881_20220305_20220305",
+          "sd_flown": "2022-03-05T00:00:00Z",
+          "ed_flown": "2022-03-05T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0223882",
+          "tilename": "SS1446",
+          "polygon_id": "P_12398",
+          "resolution": 1,
+          "year": "2022",
+          "od_dtm_fn": "DTM_F0223882_20220305_20220305",
+          "sd_flown": "2022-03-05T00:00:00Z",
+          "ed_flown": "2022-03-05T00:00:00Z",
+          "gdb_geomattr_data": null
+        },
+        {
+          "filename": "F0223883",
+          "tilename": "SS1448",
+          "polygon_id": "P_12398",
+          "resolution": 1,
+          "year": "2022",
+          "od_dtm_fn": "DTM_F0223883_20220305_20220305",
+          "sd_flown": "2022-03-05T00:00:00Z",
+          "ed_flown": "2022-03-05T00:00:00Z",
+          "gdb_geomattr_data": null
+        }
+      ]
+    },
+    "SurfZone_DEM_Index_Catalogue": {
+      "features": 106,
+      "properties": [
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14sw",
+          "filename": "SurfZone_DEM_2019_SS14sw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        },
+        {
+          "os_ref": "SS14nw",
+          "filename": "SurfZone_DEM_2019_SS14nw_2m",
+          "type": "LIDAR",
+          "year": "2019",
+          "version": 2019,
+          "source": "Environment Agency",
+          "resolution": 2,
+          "gdb_geomattr_data": null
+        }
+      ]
+    }
+  }
+}

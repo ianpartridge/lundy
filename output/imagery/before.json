@@ -1,0 +1,27 @@
+{
+  "pose": {
+    "position": [
+      -4500.000000000001,
+      2293.8199999999997,
+      3230.000000000001
+    ],
+    "target": [
+      -150,
+      123.82000000000001,
+      520
+    ],
+    "quaternion": [
+      -0.1739178236657308,
+      -0.4757007261127505,
+      -0.09655818101194384,
+      0.8568184915528156
+    ],
+    "verticalFov": 44
+  },
+  "metrics": "9,004,236 triangles · 236.4 MiB tracked by Three.js · 1 m tiles 58 / 58 requested · 58 available",
+  "staticWaterSeconds": 0,
+  "viewport": [
+    1920,
+    1080
+  ]
+}

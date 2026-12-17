@@ -1,0 +1,21 @@
+{
+  "metrics": "321,353 triangles · 30.6 MiB tracked by Three.js",
+  "browser": "159.0.8154.59",
+  "id": "headless-gl",
+  "device": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "description": "",
+    "isFallback": false
+  },
+  "stats": "WebGL · 60 fps · 2294 m ODN",
+  "viewport": [
+    1280,
+    720
+  ],
+  "cadence": {
+    "medianMs": 16.699999999999818,
+    "p95Ms": 16.700000000000273
+  },
+  "errors": []
+}

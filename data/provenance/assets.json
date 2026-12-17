@@ -1,0 +1,33 @@
+{
+  "terrain": {
+    "product": "EA LiDAR Composite DTM 2022, 1 m",
+    "deliveredSpacingM": 4,
+    "crs": 27700,
+    "vertical": "Ordnance Datum Newlyn",
+    "source": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-terrain-model-dtm-1m/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=13787b9a-26a4-4775-8523-806d13af58fc__Lidar_Composite_Elevation_DTM_1m&subset=E(212000,215500)&subset=N(143000,149000)&scalefactor=0.25&format=image/tiff",
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "credit": "\u00a9 Environment Agency copyright and/or database right 2022. All rights reserved."
+  },
+  "coast": {
+    "product": "OS OpenMap Local SS shapefile",
+    "version": "2026-10",
+    "source": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads?area=SS&format=ESRI%C2%AE+Shapefile&redirect",
+    "licence": "https://www.ordnancesurvey.co.uk/licensing/use-of-os-opendata",
+    "credit": "Contains Ordnance Survey data \u00a9 Crown copyright and database right 2026"
+  },
+  "image": {
+    "stacId": "S2A_30UUB_20240918_0_L2A",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30UUB_20240918_0_L2A",
+    "nativeGSDMetres": 10,
+    "asset": "visual",
+    "licence": "https://cds.climate.copernicus.eu/licences/ec-sentinel",
+    "credit": "Contains modified Copernicus Sentinel data 2024"
+  },
+  "sha256": {
+    "shore.png": "cfe1f34362ff8baf714ce38802153cd8ea7cc3ba5c771913928434ae0d6bce84",
+    "colour.png": "841bc4ff7bd98afb1ec17f517dfebf0861290c07ad20ecf7d9deee137b5f1f86",
+    "manifest.json": "866d8513f78a7a56e8b57bf8f66c8a9b0d5e80e882526ef5699fdf8bb4ae597b",
+    "tidal.json": "cc9b1ba10560f2762ebbeba13f9102cffdff88c396a96761cd39eb7904ffa2c8",
+    "height-2efc052debfd.bin": "2efc052debfdc0ab5c6d38f2b0684da217d26b4e1fad3d836b83b3e9dec5fc97"
+  }
+}
