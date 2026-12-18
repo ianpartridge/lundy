@@ -71,7 +71,7 @@ The present implementation covers the terrain and Stage 2 building trial. The fi
 
 ## Full-island native LiDAR
 
-[Open all 58 native 1 m tiles](http://127.0.0.1:5173/?detail=full) or choose **Full island · 1 m** in Terrain detail. The default Adaptive mode uses up to 12 nearby native tiles within 760 m and a 4 m overview farther away. Survey notes shows tile loading progress. Relief mode shows the measured shape without photographic colour. [Captured relief view](output/previews/island-1m-relief.png)
+[Open all 58 native 1 m tiles](http://127.0.0.1:5173/?detail=full) or choose **Full island · 1 m** in Terrain detail. The default Adaptive mode uses up to 12 nearby native tiles within 760 m and a 4 m overview farther away. **Stats** shows tile loading progress, frame timing and renderer counters. **Credits** lists datasets, licences and modelling references. Relief mode shows the measured shape without photographic colour. [Captured relief view](output/previews/island-1m-relief.png)
 
 The build uses the Environment Agency 2022 1 m composite DTM in EPSG:27700 and ODN. Six previously cached, native north-up strips cover the 3.5 × 6 km study area. The local index verifies 1 m coverage; a fresh search for finer time-stamped coverage could not be completed. The importer skips entirely submerged tiles below −1.2 m ODN. All 4,379,999 unique positive centimetre-quantised heights are represented. The highest sample is 144.03 m ODN. Meshes fit the outermost vertex ring of each native tile to the neighbouring overview edges for mixed-resolution rendering. The existing 4 m shore foam mask and 10 m backup satellite colour are independent layers.
 

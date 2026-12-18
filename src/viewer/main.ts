@@ -10,6 +10,23 @@ import {sea} from '../ocean/sea'
 import './style.css'
 
 const el=<E extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as E
+const panels=document.querySelectorAll<HTMLButtonElement>('.status button[aria-controls]')
+function showPanel(active?:HTMLButtonElement){
+ for(const button of panels){
+   el(button.getAttribute('aria-controls')!).hidden=button!==active
+   button.setAttribute('aria-expanded',String(button===active))
+ }
+}
+for(const button of panels){
+ button.onclick=()=>showPanel(button.getAttribute('aria-expanded')==='true'?undefined:button)
+}
+window.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){
+   document.querySelector<HTMLButtonElement>('.status button[aria-expanded="true"]')?.focus()
+   showPanel()
+ }
+})
+
 async function start(){
  const params=new URLSearchParams(location.search)
  document.body.classList.toggle('clean',params.has('clean'))
@@ -118,7 +135,6 @@ async function start(){
  if(params.has('satellite'))surface.value='Satellite'
  surface.onchange=()=>photos.select(surface.value)
  photos.select(surface.value)
- el('info').onclick=()=>{el('notes').hidden=!el('notes').hidden;el('info').setAttribute('aria-expanded',String(!el('notes').hidden))}
  el('capture').onclick=()=>{renderer.render(scene,camera);canvas.toBlob(blob=>{if(!blob)return
    const a=document.createElement('a');a.download='Lundy-terrain.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})}
  function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
@@ -132,7 +148,7 @@ async function start(){
      return renderer.domElement.toDataURL('image/png').split(',')[1]
    }})
  }
- const backend=renderer.coordinateSystem===T.WebGPUCoordinateSystem?'WebGPU':'WebGL'
+ el('backend').textContent=renderer.coordinateSystem===T.WebGPUCoordinateSystem?'WebGPU':'WebGL'
  let prev=performance.now(),last=prev,count=0
  renderer.setAnimationLoop(now=>{
    const dt=Math.max(0,Math.min((now-prev)/1000,.08));prev=now
@@ -151,8 +167,17 @@ async function start(){
    ocean.seconds.value=params.has('static')?0:now/1000
    renderer.render(scene,camera);count++
    if(now-last>750){
-     el('stats').textContent=backend+' · '+Math.round(count*1000/(now-last))+' fps · '+Math.round(camera.position.y)+' m ODN'
-     el('metrics').textContent=renderer.info.render.triangles.toLocaleString()+' triangles · '+(renderer.info.memory.total/1048576).toFixed(1)+' MiB tracked by Three.js · '+(terrain.detail?.status()??'fixed survey grid')+photos.status()
+     const {render,memory}=renderer.info
+     const interval=(now-last)/count
+     el('fps').textContent=Math.round(1000/interval)+' fps'
+     el('interval').textContent=interval.toFixed(1)+' ms'
+     el('resolution').textContent=canvas.width+' × '+canvas.height+' px'
+     el('altitude').textContent=Math.round(camera.position.y)+' m ODN'
+     el('triangles').textContent=render.triangles.toLocaleString()
+     el('draws').textContent=render.drawCalls.toLocaleString()
+     el('textures').textContent=memory.textures.toLocaleString()
+     el('memory').textContent=(memory.total/1048576).toFixed(1)+' MiB'
+     el('tiles').textContent=(terrain.detail?.status()??'Fixed survey grid')+photos.status()
      count=0;last=now;drawMap()
    }
    if(!document.body.dataset.ready){el('loading').hidden=true;document.body.dataset.ready='true'}
