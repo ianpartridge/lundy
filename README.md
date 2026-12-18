@@ -81,7 +81,7 @@ Verification on the local in-app browser showed all 58 tiles loaded on WebGPU, 9
 
 ## Aerial photography
 
-The default **Aerial · 2023** surface uses Southwest Coastal Monitoring's [orthophotography](https://southwest.coastalmonitoring.org/data/aerial-photography/) under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Select **Satellite** or start with [the satellite layer](http://127.0.0.1:5173/?satellite) to use the previous image. The terrain retains the original photographed roofs and shadows beneath the separate building meshes.
+The default **Aerial** surface uses Southwest Coastal Monitoring's [orthophotography](https://southwest.coastalmonitoring.org/data/aerial-photography/) under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Select **Satellite** or start with [the satellite layer](http://127.0.0.1:5173/?satellite) to use the previous image. The terrain retains the original photographed roofs and shadows beneath the separate building meshes.
 
 A 1 m WebP overview (2 m on coarse-pointer devices) replaces the initial satellite image. Only visible terrain patches request additional KTX2 data. Each tile covers 960 interior texels plus a 32-texel margin per edge, with 11 mip levels. The six available spacings run from 10 cm to 3.2 m in powers of two. The viewer skips levels coarser than the active overview. It requests up to three tiles at once, uses two transcoder workers and keeps up to 80 desktop or 40 mobile tiles when GPU compression is supported. Devices without compression use smaller caches. During loading, cached parents or the overview remain visible.
 
