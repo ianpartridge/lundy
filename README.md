@@ -1,6 +1,10 @@
 # Lundy Island Atlas
 
-A navigable Three.js survey of Lundy in British National Grid metres. The bundled scene includes the island’s measured relief, streamed 2023 aerial photography and a September 2024 satellite image, mapped tidal lines and an animated sea. Nine viewpoints include the island overview and the sites proposed for the film. The building sites currently show bare earth.
+A navigable Three.js survey of Lundy in British National Grid metres. The bundled scene includes the island’s measured relief, streamed 2023 aerial photography and a September 2024 satellite image, mapped tidal lines and an animated sea. The viewer includes switchable 3D buildings, an island overview and close viewpoints.
+
+## Buildings
+
+Use **Façades** for architectural details, **Massing** for the underlying shapes and **Buildings off** for the original terrain. Try [Old Light](http://127.0.0.1:5173/?view=old), [the castle gate](http://127.0.0.1:5173/?view=castle) or [the tavern](http://127.0.0.1:5173/?view=pub). Append `&stage=1` or `&buildings=off` for a comparison. The [village notes](docs/village-stage-2.md) and [island notes](docs/island-stage-2.md) describe the reference photographs, estimates, reproduction steps and limitations.
 
 ## Run on macOS
 
@@ -59,7 +63,7 @@ The script uses a temporary browser profile, captures the overview and west-clif
 - [Dataset investigation, geographical QA, architectural and environmental references](docs/sources.md)
 - [Verified browser results and visual assessment](docs/validation.md)
 
-The present implementation covers the terrain milestone. The authored landmark models, final ocean and atmosphere, editorial timeline, offline multisample renderer and encoded film are production stages described in the plan.
+The present implementation covers the terrain and Stage 2 building trial. The final ocean and atmosphere, editorial timeline, offline multisample renderer and encoded film are production stages described in the plan.
 
 ## Battery west-cliff pass
 
@@ -77,7 +81,7 @@ Verification on the local in-app browser showed all 58 tiles loaded on WebGPU, 9
 
 ## Aerial photography
 
-The default **Aerial · 2023** surface uses Southwest Coastal Monitoring's [orthophotography](https://southwest.coastalmonitoring.org/data/aerial-photography/) under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Select **Satellite** or start with [the satellite layer](http://127.0.0.1:5173/?satellite) to use the previous image. The bare-earth LiDAR does not model buildings, so photographed roofs appear on the ground.
+The default **Aerial · 2023** surface uses Southwest Coastal Monitoring's [orthophotography](https://southwest.coastalmonitoring.org/data/aerial-photography/) under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Select **Satellite** or start with [the satellite layer](http://127.0.0.1:5173/?satellite) to use the previous image. The terrain retains the original photographed roofs and shadows beneath the separate building meshes.
 
 A 1 m WebP overview (2 m on coarse-pointer devices) replaces the initial satellite image. Only visible terrain patches request additional KTX2 data. Each tile covers 960 interior texels plus a 32-texel margin per edge, with 11 mip levels. The six available spacings run from 10 cm to 3.2 m in powers of two. The viewer skips levels coarser than the active overview. It requests up to three tiles at once, uses two transcoder workers and keeps up to 80 desktop or 40 mobile tiles when GPU compression is supported. Devices without compression use smaller caches. During loading, cached parents or the overview remain visible.
 
@@ -89,7 +93,7 @@ python tools/geoprocessing/aerial.py
 npm run build
 ```
 
-Open `data/raw/swcm2023/Lundy-2023.vrt` alongside its PNG blocks in a GIS. This is a georeferenced mosaic of the programme's 2023 map-service exports at 0.1 m spacing. The original survey archive and flight metadata are separate products. The downloader reuses completed blocks. Only the derived textures in `public/terrain/aerial` ship to the browser.
+Open `data/raw/swcm2023/Lundy-2023.vrt` alongside its PNG blocks in a GIS. This is a georeferenced mosaic of the programme's 2023 map-service exports at 0.1 m spacing. The original survey archive and flight metadata are separate products. The downloader reuses completed blocks. The browser receives the derived tiles under `public/terrain/aerial` and roof atlases under `public/village` and `public/landmarks`.
 
 To test production streaming, run `npx vite preview --port 4193` followed in another terminal by `node tools/inspect-aerial.mjs`. Use `--webgl` to exercise WebGL or `--failure` to simulate unavailable 10 cm tiles.
 

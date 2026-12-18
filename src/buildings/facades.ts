@@ -1,3 +1,5 @@
+import {Detail} from './detail.ts'
+import {islandWall,islandRidge,beacon,type Site} from './landmarks.ts'
 import * as T from 'three/webgpu'
 import type {Part,Survey} from './village.ts'
 import {local,type Grid} from '../terrain/grid.ts'
@@ -6,32 +8,7 @@ type V=T.Vector3
 const stone=0xada591, coping=0xc4bda8, dark=0x272a29, cream=0xe6e3d4, wood=0x34423f
 const up=new T.Vector3(0,1,0)
 
-// Unindexed, flat-shaded details share a single draw call. Each elevation is
-// expressed left to right as seen from outside, with heights in metres.
-class Detail {
-  xyz:number[]=[]
-  rgb:number[]=[]
-  colour=new T.Color()
-  tri(a:V,b:V,c:V,tint:number){
-    this.colour.setHex(tint)
-    for(const v of [a,b,c]){
-      this.xyz.push(v.x,v.y,v.z)
-      this.rgb.push(this.colour.r,this.colour.g,this.colour.b)
-    }
-  }
-  quad(a:V,b:V,c:V,d:V,tint:number){
-    this.tri(a,b,c,tint);this.tri(a,c,d,tint)
-  }
-  finish(){
-    const geom=new T.BufferGeometry()
-    geom.setAttribute('position',new T.Float32BufferAttribute(this.xyz,3))
-    geom.setAttribute('color',new T.Float32BufferAttribute(this.rgb,3))
-    geom.computeVertexNormals()
-    return new T.Mesh(geom,new T.MeshStandardNodeMaterial({vertexColors:true,roughness:.8}))
-  }
-}
-
-class Face {
+export class Face {
   grade?:number[]
   timber=false
   length:number
@@ -483,7 +460,7 @@ function decorate(f:Face,part:Part,i:number){
   else if(!secondary[name]&&i===0&&l>2.8&&f.height>1.96&&part.kind!=='lean')openings(f,'d')
 }
 
-export function facadeGeometry(survey:Survey,grid:Grid){
+export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
   const batch=new Detail()
   const [west,top]=local(grid,survey.west,survey.north)
   for(const part of survey.parts){
@@ -495,9 +472,11 @@ export function facadeGeometry(survey:Survey,grid:Grid){
       const first=corners[i],last=corners[(i+1)%4]
       const f=new Face(batch,reverse?first:last,reverse?last:first,part.eave-part.ground)
       f.grade=part.grade?.[i]
-      decorate(f,part,i)
+      if(site)islandWall(f,part,i,reverse)
+      else decorate(f,part,i)
     }
     const ridge=new Face(batch,a.clone().lerp(d,.5),b.clone().lerp(c,.5),part.eave-part.ground)
+    if(site){islandRidge(ridge,part);continue}
     const h=ridge.height+part.rise
     if(part.name==='Tavern wing')stack(ridge,.47,h)
     if(part.name==='East cottages'){
@@ -516,5 +495,6 @@ export function facadeGeometry(survey:Survey,grid:Grid){
     if(part.name==='Square Cottage')stack(ridge,ridge.length*.5,h)
     if(part.name==='Tavern')ridge.panel(ridge.length/2,h-.04,ridge.length,.12,.09,0x885540,.18)
   }
+  if(site?.light)beacon(batch,grid,site.light,site.site==='old',true)
   return batch.finish()
 }

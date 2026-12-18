@@ -1,6 +1,8 @@
 import * as T from 'three/webgpu'
 import {local,type Grid} from '../terrain/grid.ts'
 
+import {beacon,masonry,type Site} from './landmarks.ts'
+import {Detail} from './detail.ts'
 import {facadeGeometry} from './facades.ts'
 
 export type Part={
@@ -113,10 +115,12 @@ export function villageGeometry(survey:Survey,grid:Grid){
       const left=between(a,d),right=between(b,c)
       const inset=kind==='hip'?Math.min(.5,a.distanceTo(d)/2/left.distanceTo(right)):0
       const p=between(left,right,inset).setY(eave+rise)
-      const q=between(right,left,inset).setY(eave+rise)
+      const q=between(right,left,part.name==='Old keepers' ? .29 : inset).setY(eave+rise)
       quad(a,b,q,p);quad(c,d,p,q)
       if(kind==='hip'){
         roof(a,p,d);roof(b,c,q);perimeter([a,b,c,d])
+      }else if(part.name==='Old keepers'){
+        roof(b,c,q);perimeter([a,b,c,d,p])
       }else perimeter([a,b,q,c,d,p])
     }else{
       if(kind==='lean'){a.y+=rise;b.y+=rise}
@@ -136,24 +140,51 @@ export function villageGeometry(survey:Survey,grid:Grid){
   return {roofs,walls}
 }
 
-export async function loadVillage(grid:Grid){
-  const [response,map]=await Promise.all([
-    fetch('./village/survey.json'),new T.TextureLoader().loadAsync('./village/roofs.webp')
-  ])
-  if(!response.ok)throw Error('Village survey unavailable')
-  const survey:Survey=await response.json()
-  const {roofs,walls}=villageGeometry(survey,grid)
-  map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
-  const group=new T.Group()
-  const roofMesh=roofs.mesh(map)
-  const facades=facadeGeometry(survey,grid)
-  group.add(roofMesh,walls.mesh(granite()),facades)
-  const bounds=new T.Box3().setFromObject(roofMesh)
+export function buildingSite(survey:Survey,grid:Grid,map:T.Texture,stone:T.Texture,site?:Site){
+  const group=new T.Group(),facades=new T.Group(),solid=new T.Group()
+  group.add(solid,facades)
+  if(survey.parts.length){
+    const {roofs,walls}=villageGeometry(survey,grid)
+    solid.add(roofs.mesh(map),walls.mesh(stone))
+    facades.add(facadeGeometry(survey,grid,site))
+  }
+  if(site&&(site.ruins||site.site==='castle'||site.site==='tibbetts'))solid.add(masonry(grid,site,stone))
+  if(site?.light){
+    const batch=new Detail()
+    beacon(batch,grid,site.light,site.site==='old',false)
+    solid.add(batch.finish())
+  }
+  const bounds=new T.Box3().setFromObject(group)
   const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0))
   function clearance(x:number,z:number){
-    if(!group.visible||x<bounds.min.x||x>bounds.max.x||z<bounds.min.z||z>bounds.max.z)return 0
+    if(x<bounds.min.x||x>bounds.max.x||z<bounds.min.z||z>bounds.max.z)return 0
     ray.ray.origin.set(x,200,z)
-    return ray.intersectObject(roofMesh,false)[0]?.point.y??0
+    return ray.intersectObject(solid,true)[0]?.point.y??0
   }
-  return {group,facades,clearance,count:survey.parts.length}
+  return {group,facades,clearance}
+}
+
+export async function loadBuildings(grid:Grid){
+  async function assets<S>(folder:string){
+    const [response,map]=await Promise.all([
+      fetch('./'+folder+'/survey.json'),new T.TextureLoader().loadAsync('./'+folder+'/roofs.webp')
+    ])
+    if(!response.ok)throw Error(folder+' survey unavailable')
+    map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+    return {survey:await response.json() as S,map}
+  }
+  const [village,island]=await Promise.all([assets<Survey>('village'),assets<Site[]>('landmarks')])
+  const stone=granite()
+  const sites=[buildingSite(village.survey,grid,village.map,stone),
+    ...island.survey.map(site=>buildingSite(site,grid,island.map,stone,site))]
+  const group=new T.Group()
+  group.add(...sites.map(s=>s.group))
+  function clearance(x:number,z:number){
+    return group.visible?Math.max(...sites.map(s=>s.clearance(x,z))):0
+  }
+  function showFacades(value:boolean){
+    for(const site of sites)site.facades.visible=value
+  }
+  const count=village.survey.parts.length+island.survey.reduce((n,s)=>n+s.parts.length+(s.light?1:0)+(s.ruins?.length??0),0)
+  return {group,showFacades,clearance,count}
 }

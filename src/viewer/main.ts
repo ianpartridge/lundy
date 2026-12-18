@@ -1,4 +1,4 @@
-import {loadVillage} from '../buildings/village'
+import {loadBuildings} from '../buildings/village'
 import {batteryPass} from './battery-pass'
 import views from '../../config/landmarks/views.json'
 import * as T from 'three/webgpu'
@@ -39,27 +39,27 @@ async function start(){
  const buildingButton=el<HTMLButtonElement>('buildings')
  const facades=el<HTMLSelectElement>('facades')
  if(params.get('stage')==='1')facades.value='1'
- let village:Awaited<ReturnType<typeof loadVillage>>|undefined
+ let buildings:Awaited<ReturnType<typeof loadBuildings>>|undefined
  let buildingsEnabled=params.get('buildings')!=='off'
  let loadingBuildings=false
  function showBuildings(){
    buildingButton.setAttribute('aria-pressed',String(buildingsEnabled))
    buildingButton.textContent=buildingsEnabled?'Buildings on':'Buildings off'
    facades.disabled=!buildingsEnabled
-   if(village){
-     village.group.visible=buildingsEnabled
-     village.facades.visible=facades.value==='2'
+   if(buildings){
+     buildings.group.visible=buildingsEnabled
+     buildings.showFacades(facades.value==='2')
    }
  }
  facades.onchange=showBuildings
  buildingButton.onclick=()=>{buildingsEnabled=!buildingsEnabled;showBuildings()}
  showBuildings()
- async function requestVillage(){
+ async function requestBuildings(){
    loadingBuildings=true
    try{
-     village=await loadVillage(terrain.g)
-     scene.add(village.group);showBuildings()
-     document.body.dataset.buildings=String(village.count)
+     buildings=await loadBuildings(terrain.g)
+     scene.add(buildings.group);showBuildings()
+     document.body.dataset.buildings=String(buildings.count)
    }catch(error){
      console.error(error);buildingsEnabled=false;showBuildings()
      buildingButton.textContent='Retry buildings'
@@ -145,8 +145,8 @@ async function start(){
    }
    terrain.detail?.update(camera.position)
    const {x,z}=camera.position
-   if(buildingsEnabled&&!village&&!loadingBuildings&&Math.hypot(x,z-1920)<2200)void requestVillage()
-   camera.position.y=Math.max(camera.position.y,Math.max(village?.clearance(x,z)??0,terrain.ground(x,z))+2)
+   if(buildingsEnabled&&!buildings&&!loadingBuildings)void requestBuildings()
+   camera.position.y=Math.max(camera.position.y,Math.max(buildings?.clearance(x,z)??0,terrain.ground(x,z))+2)
    photos.update(camera)
    ocean.seconds.value=params.has('static')?0:now/1000
    renderer.render(scene,camera);count++

@@ -251,5 +251,145 @@
       2,
       6
     ]
+  },
+  {
+    "id": "north",
+    "name": "North Light gallery",
+    "easting": 213060,
+    "northing": 148131,
+    "focusHeight": 7,
+    "offset": [
+      -41,
+      16,
+      37
+    ],
+    "landmark": true
+  },
+  {
+    "id": "south",
+    "name": "South Light gallery",
+    "easting": 214398,
+    "northing": 143666,
+    "focusHeight": 6,
+    "offset": [
+      -30,
+      10,
+      39
+    ],
+    "landmark": true
+  },
+  {
+    "id": "old",
+    "name": "Old Light gallery",
+    "easting": 213194,
+    "northing": 144283,
+    "focusHeight": 13,
+    "offset": [
+      7,
+      5,
+      54
+    ],
+    "landmark": true
+  },
+  {
+    "id": "stoney",
+    "name": "Stoneycroft",
+    "easting": 213287,
+    "northing": 144280,
+    "focusHeight": 2,
+    "offset": [
+      9,
+      4,
+      17
+    ],
+    "landmark": true
+  },
+  {
+    "id": "tibbetts",
+    "name": "Tibbetts",
+    "easting": 213813,
+    "northing": 146289,
+    "focusHeight": 2,
+    "offset": [
+      17,
+      4,
+      7
+    ],
+    "landmark": true
+  },
+  {
+    "id": "castle",
+    "name": "Castle gate",
+    "easting": 214143,
+    "northing": 143776,
+    "focusHeight": 3.2,
+    "offset": [
+      -31,
+      10,
+      -4
+    ],
+    "landmark": true
+  },
+  {
+    "id": "landing",
+    "name": "Landing Bay jetty",
+    "easting": 214522,
+    "northing": 143724,
+    "focusHeight": 3,
+    "offset": [
+      -27,
+      8,
+      4
+    ],
+    "landmark": true
+  },
+  {
+    "id": "fog",
+    "name": "Battery cottages",
+    "easting": 212797,
+    "northing": 144895,
+    "focusHeight": 1,
+    "offset": [
+      -13,
+      11,
+      -19
+    ],
+    "landmark": true
+  },
+  {
+    "id": "quarter",
+    "name": "Quarter Wall cottages",
+    "easting": 213800,
+    "northing": 144943,
+    "focusHeight": 1,
+    "offset": [
+      23,
+      17,
+      14
+    ],
+    "landmark": true
+  },
+  {
+    "id": "timehut",
+    "name": "Timekeeper’s Hut",
+    "easting": 213783,
+    "northing": 145063,
+    "focusHeight": 1.7,
+    "offset": [9, 2, 6],
+    "landmark": true,
+    "reference": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102333"
+  },
+  {
+    "id": "hospital",
+    "name": "Quarry Hospital",
+    "easting": 213710,
+    "northing": 145140,
+    "focusHeight": 1,
+    "offset": [
+      12,
+      7,
+      10
+    ],
+    "landmark": true
   }
 ]
