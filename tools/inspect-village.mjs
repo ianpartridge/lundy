@@ -1,5 +1,5 @@
 import {chromium} from 'playwright-core'
-import {mkdir} from 'node:fs/promises'
+import {mkdir,readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({channel:'chrome'})
 const dest=process.env.PREVIEWS??'output/village-stage-2'
@@ -16,19 +16,24 @@ try{
     console.log(name,await page.locator('#stats').textContent(),await page.locator('#metrics').textContent())
     await page.screenshot({path:dest+'/'+name+'.jpg',quality:94})
   }
-  await shot('village')
-  await page.selectOption('#facades','1')
-  await shot('massing')
-  await page.selectOption('#facades','2')
-  await page.click('#buildings')
-  assert.equal(await page.getAttribute('#buildings','aria-pressed'),'false')
-  await shot('terrain')
-  await page.click('#buildings')
+  if(!process.argv.includes('--elevations')){
+    await shot('village')
+    await page.selectOption('#facades','1')
+    await shot('massing')
+    await page.selectOption('#facades','2')
+    await page.click('#buildings')
+    assert.equal(await page.getAttribute('#buildings','aria-pressed'),'false')
+    await shot('terrain')
+    await page.click('#buildings')
+  }
   await page.evaluate(()=>document.body.classList.add('clean'))
-  for(const [key,label] of [['tavern','Marisco Tavern'],['church','St Helen’s Church'],['farm','Village farm'],['pub','Tavern frontage'],['porch','Church entrance'],['stores','Shop arcade'],['manor','Old House']]){
+  const elevations=JSON.parse(await readFile('config/landmarks/views.json','utf8')).filter(v=>v.id).map(v=>[v.id,v.name])
+  for(const [key,label] of process.argv.includes('--elevations')?elevations:[['tavern','Marisco Tavern'],['church','St Helen’s Church'],['farm','Village farm'],['pub','Tavern frontage'],['porch','Church entrance'],['stores','Shop arcade'],['manor','Old House']]){
     await page.evaluate(name=>{
       const places=document.querySelector('#places')
-      places.value=name;places.dispatchEvent(new Event('change'))
+      places.value=name
+      if(places.selectedIndex<0)throw Error('Missing view '+name)
+      places.dispatchEvent(new Event('change'))
     },label)
 
     await shot(key)

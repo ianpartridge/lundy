@@ -155,5 +155,101 @@
       1,
       8
     ]
+  },
+  {
+    "id": "barn",
+    "name": "Barn steps",
+    "easting": 213703,
+    "northing": 144139,
+    "focusHeight": 2.4,
+    "offset": [
+      -13,
+      1,
+      16
+    ]
+  },
+  {
+    "id": "square",
+    "name": "Square Cottage",
+    "easting": 213750,
+    "northing": 144021,
+    "focusHeight": 3.6,
+    "offset": [
+      16,
+      1,
+      13
+    ]
+  },
+  {
+    "id": "government",
+    "name": "Government House",
+    "easting": 213816,
+    "northing": 144039,
+    "focusHeight": 2.6,
+    "offset": [
+      24,
+      2,
+      -4
+    ]
+  },
+  {
+    "id": "quarters",
+    "name": "The Quarters",
+    "easting": 213667,
+    "northing": 144073,
+    "focusHeight": 2.4,
+    "offset": [
+      24,
+      4,
+      40
+    ]
+  },
+  {
+    "id": "millcombe",
+    "name": "Millcombe House",
+    "easting": 213920,
+    "northing": 144081,
+    "focusHeight": 4,
+    "offset": [
+      9,
+      1,
+      20
+    ]
+  },
+  {
+    "id": "school",
+    "name": "Old School",
+    "easting": 213878,
+    "northing": 143996,
+    "focusHeight": 2,
+    "offset": [
+      14,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "bramble",
+    "name": "Bramble Villas",
+    "easting": 213965,
+    "northing": 143985,
+    "focusHeight": 2,
+    "offset": [
+      18,
+      3,
+      14
+    ]
+  },
+  {
+    "id": "hanmers",
+    "name": "Hanmers",
+    "easting": 214087,
+    "northing": 143900,
+    "focusHeight": 2,
+    "offset": [
+      14,
+      2,
+      6
+    ]
   }
 ]

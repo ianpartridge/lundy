@@ -79,6 +79,7 @@ async function start(){
    el('stage').dataset.pose=JSON.stringify({position:camera.position.toArray(),target:orbit.target.toArray(),quaternion:camera.quaternion.toArray(),verticalFov:camera.fov})
  }
  const viewsById:Record<string,string>={pub:'Tavern frontage',porch:'Church entrance',stores:'Shop arcade',manor:'Old House',battery:'The Battery',village:'Village and tavern',tavern:'Marisco Tavern',church:'St Helen’s Church',farm:'Village farm'}
+ for(const view of views)if(view.id)viewsById[view.id]=view.name
  const initialView=viewsById[params.get('view')??'']
  if(initialView && views.some(v=>v.name===initialView))places.value=initialView
  places.onchange=jump;jump()

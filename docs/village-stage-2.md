@@ -4,7 +4,7 @@ Choose **Façades** or **Massing** under Buildings to compare the same camera po
 
 ## Evidence and limits
 
-The 2023 overhead imagery supplies the roofs. The LiDAR provides ground and building elevations. Neither resolves vertical window and door layouts reliably. The façade mesh uses hand-placed architectural details. All dimensions and positions are approximate, including on the four best documented buildings.
+The 2023 overhead imagery supplies the roofs. The LiDAR provides ground and building elevations. Neither resolves vertical window and door layouts reliably. The façade mesh uses hand-placed architectural details. All dimensions and positions are approximate, including on the elevations described below.
 
 | Elevation | Evidence used | Interpretation |
 | --- | --- | --- |
@@ -13,10 +13,26 @@ The 2023 overhead imagery supplies the roofs. The LiDAR provides ground and buil
 | St Helen’s | [Historic England 1104955](https://historicengland.org.uk/listing/the-list/list-entry/1104955) and [south elevation](https://www.geograph.org.uk/photo/4429416) | Clock and niche over the entrance, paired belfry openings, battlements, nave and chancel windows. Tracery and turret are simplified. |
 | Old House | [National Trust MNA104962](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104962) | Sash patterns, stone courses and chimney stacks. The front is modelled flat and the opposite elevation repeats the main arrangement. |
 
+## Additional elevations
+
+Use the view IDs below with `?view=`. The names in parentheses correspond to the original roof survey. The photographs were used as visual references only. No image files or pixels from the linked sources are included in the model.
+
+| View and survey parts | Reference | Features used and limits |
+| --- | --- | --- |
+| `square` · Square Cottage and Old House south end | [Landmark Trust](https://www.landmarktrust.org.uk/properties/square-cottage/), [Rob Farrow](https://www.geograph.org.uk/photo/7823911), [National Trust](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102483) | Unequal south casements and sashes, one vertical pair on the east, and windows in place of the assumed Old House end door. Courtyard arrangements are approximate. |
+| `government` · Government House (East cottages) | [Julian Paren](https://www.geograph.org.uk/photo/6758281), [Landmark Trust](https://www.landmarktrust.org.uk/properties/government-house/) | Eight tall sashes around a pale door, stone band, plain end wall and stacks set in from the ends of the hips. Rear openings inferred. |
+| `quarters` · The Quarters (Long range, porch and Rear cottages) | [Landmark Trust](https://www.landmarktrust.org.uk/properties/quarters/) | Weathered vertical boarding, mixed widths of casements on the church side. Spacing extrapolated beyond the photographed section. |
+| `barn` · The Barn | [Landmark Trust](https://www.landmarktrust.org.uk/properties/the-barn/), [National Trust](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA105178) | Six steps, offset gable door and high light, west road openings, north stack. The roundhouse and Barn Flats still need separate references. |
+| `millcombe` · Millcombe House (Eastern house front and rear) | [Roger Cornfoot](https://www.geograph.org.uk/photo/7208550), [National Trust](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104884) | Cream render, parapet, pediment, blind upper light, blue door and sash divisions. The front projection is simplified and the original roof mesh remains. |
+| `school` · Old School (Lane cottage and return) | [Landmark Trust](https://www.landmarktrust.org.uk/properties/old-school/), [National Trust](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA101213) | Blue corrugated iron represented by narrow colour bands, projecting east porch, paired white windows and stone base. |
+| `bramble` · Bramble Villas (Woodland house and wings) | [Landmark Trust](https://www.landmarktrust.org.uk/properties/bramble-villa-east/), [National Trust](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102902) | Cedar boards, two-light windows and shared veranda with four posts. Hidden sides are simplified. |
+| `hanmers` · Hanmers (Lower road house and wing) | [Landmark Trust](https://www.landmarktrust.org.uk/properties/hanmers/), [National Trust](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102903) | Distant view from the path supports dark boards, three narrow sea-facing windows and a double-pot stack. Entrance located from the written description. |
+| Radio Room | [National Trust](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA100420) | Written evidence only. Two courtyard casements and a small north window. The recessed north cell is still represented by a single roof. |
+
 The remaining cottages, sheds, farm buildings and obscured elevations use inferred patterns. Some small annexes and connecting walls remain plain. Mortar, glazing, colours and trim are illustrative. The aerial image still includes original shadows. No ground photographs are packaged. A dated, straight-on photograph of each elevation with a known reference dimension would allow the estimated layouts to be replaced.
 
 ## Maintenance
 
 Edit the individual wall patterns in `src/buildings/facades.ts`. Wall coordinates run left to right viewed from outdoors. The survey generator in `tools/geoprocessing/village.py` samples terrain half a metre outside each wall at roughly metre intervals, relative to the section's ground datum. Changing the façade layout alone requires no survey rebuild. All details share one opaque mesh and material.
 
-Run `npm test`, `.venv/bin/python -m unittest discover -s tests` and `npm run build`. Serve the build on port 4296 and run `node tools/inspect-village.mjs` to capture comparisons and close views in `output/village-stage-2`. Set VIEWER_URL to use another server and PREVIEWS to override the output directory.
+Run `npm test`, `.venv/bin/python -m unittest discover -s tests` and `npm run build`. Serve the build on port 4296 and run `node tools/inspect-village.mjs` to capture comparisons and close views in `output/village-stage-2`. Run `node tools/inspect-village.mjs --elevations` for the eight additional views. Set VIEWER_URL to use another server and PREVIEWS to override the output directory.
