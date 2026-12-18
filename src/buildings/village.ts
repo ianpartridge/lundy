@@ -1,12 +1,15 @@
 import * as T from 'three/webgpu'
 import {local,type Grid} from '../terrain/grid.ts'
 
-type Part={
+import {facadeGeometry} from './facades.ts'
+
+export type Part={
+  grade?:number[][]
   name:string;kind:'gable'|'hip'|'lean'|'flat'|'tower'|'bay'
   points:[number,number][];offset:[number,number]
   bottom:number;eave:number;rise:number;ground:number
 }
-type Survey={west:number;north:number;size:number;parts:Part[]}
+export type Survey={west:number;north:number;size:number;parts:Part[]}
 type V=T.Vector3
 const between=(a:V,b:V,t=.5)=>a.clone().lerp(b,t)
 
@@ -143,7 +146,8 @@ export async function loadVillage(grid:Grid){
   map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
   const group=new T.Group()
   const roofMesh=roofs.mesh(map)
-  group.add(roofMesh,walls.mesh(granite()))
+  const facades=facadeGeometry(survey,grid)
+  group.add(roofMesh,walls.mesh(granite()),facades)
   const bounds=new T.Box3().setFromObject(roofMesh)
   const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0))
   function clearance(x:number,z:number){
@@ -151,5 +155,5 @@ export async function loadVillage(grid:Grid){
     ray.ray.origin.set(x,200,z)
     return ray.intersectObject(roofMesh,false)[0]?.point.y??0
   }
-  return {group,clearance,count:survey.parts.length}
+  return {group,facades,clearance,count:survey.parts.length}
 }

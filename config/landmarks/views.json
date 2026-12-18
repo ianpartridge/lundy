@@ -111,5 +111,49 @@
       185
     ],
     "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1326625"
+  },
+  {
+    "name": "Tavern frontage",
+    "easting": 213742,
+    "northing": 144059,
+    "focusHeight": 3.4,
+    "offset": [
+      5,
+      0,
+      -21
+    ]
+  },
+  {
+    "name": "Church entrance",
+    "easting": 213786,
+    "northing": 143962,
+    "focusHeight": 9.5,
+    "offset": [
+      19,
+      1,
+      -27
+    ]
+  },
+  {
+    "name": "Shop arcade",
+    "easting": 213710,
+    "northing": 144110,
+    "focusHeight": 2.2,
+    "offset": [
+      24,
+      1,
+      6
+    ]
+  },
+  {
+    "name": "Old House",
+    "easting": 213762,
+    "northing": 144040,
+    "focusHeight": 3.5,
+    "offset": [
+      21,
+      1,
+      8
+    ]
   }
 ]

@@ -2,7 +2,7 @@ import {chromium} from 'playwright-core'
 import {mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({channel:'chrome'})
-const dest=process.env.PREVIEWS??'output/village-stage-1'
+const dest=process.env.PREVIEWS??'output/village-stage-2'
 await mkdir(dest,{recursive:true})
 try{
   const page=await browser.newPage({viewport:{width:1280,height:720}})
@@ -17,12 +17,15 @@ try{
     await page.screenshot({path:dest+'/'+name+'.jpg',quality:94})
   }
   await shot('village')
+  await page.selectOption('#facades','1')
+  await shot('massing')
+  await page.selectOption('#facades','2')
   await page.click('#buildings')
   assert.equal(await page.getAttribute('#buildings','aria-pressed'),'false')
   await shot('terrain')
   await page.click('#buildings')
   await page.evaluate(()=>document.body.classList.add('clean'))
-  for(const [key,label] of [['tavern','Marisco Tavern'],['church','St Helen’s Church'],['farm','Village farm']]){
+  for(const [key,label] of [['tavern','Marisco Tavern'],['church','St Helen’s Church'],['farm','Village farm'],['pub','Tavern frontage'],['porch','Church entrance'],['stores','Shop arcade'],['manor','Old House']]){
     await page.evaluate(name=>{
       const places=document.querySelector('#places')
       places.value=name;places.dispatchEvent(new Event('change'))

@@ -76,7 +76,19 @@ def build(raw):
         x,y=np.array(cfg['origin'])+panel['northwest']
         for name,kind,*coords in panel['roofs']:
             p=np.array(coords).reshape(4,2)/panel['pxPerMetre']+[x-w,n-y]
-            parts.append(dict(name=name,kind=kind,points=p.round(3).tolist(),**fit(p,kind,surface,ground)))
+            fitted=fit(p,kind,surface,ground)
+            # Relative threshold levels sampled half a metre outside each wall,
+            # left to right when standing in front of it.
+            grade=[]
+            reverse=np.linalg.det([p[1]-p[0],p[3]-p[0]])<0
+            for start,end in zip(p,np.roll(p,-1,axis=0)):
+                if not reverse: start,end=end,start
+                dx,dz=end-start
+                length=np.hypot(dx,dz)
+                q=np.linspace(start,end,max(3,int(np.ceil(length))+1))+.5*np.array([-dz,dx])/length
+                col,row=q.astype(int).T
+                grade.append((ground[row,col].astype(float)-fitted['ground']).round(2).tolist())
+            parts.append(dict(name=name,kind=kind,points=p.round(3).tolist(),grade=grade,**fitted))
     with rasterio.open('data/raw/swcm2023/Lundy-2023.vrt') as f:
         assert f.crs.to_epsg()==27700 and f.res==(.1,.1)
         pixels=f.read([1,2,3],window=f.window(*BOUNDS)).transpose(1,2,0)

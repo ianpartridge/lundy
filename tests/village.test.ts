@@ -50,3 +50,22 @@ test('tower and tavern are anchored to the viewer grid and elevations',()=>{
   assert(Math.abs(highest(-8,1945,12)-120)<1)
   assert(Math.abs(highest(34,2049,15)-135)<1.5)
 })
+
+import {facadeGeometry} from '../src/buildings/facades.ts'
+
+test('wall grades cover each edge and façade triangles are finite and non-degenerate',()=>{
+  for(const part of survey.parts){
+    assert.equal(part.grade.length,4)
+    for(const samples of part.grade){
+      assert(samples.length>=3 && samples.every(Number.isFinite),part.name)
+    }
+  }
+  const mesh=facadeGeometry(survey,grid)
+  const {position,normal,color}=mesh.geometry.attributes
+  assert(position.count>0 && position.count===color.count)
+  assert(position.array.every(Number.isFinite))
+  const n=new Vector3()
+  for(let i=0;i<normal.count;i+=3)assert(n.fromBufferAttribute(normal,i).lengthSq()>.99)
+  mesh.geometry.dispose()
+  mesh.material.dispose()
+})

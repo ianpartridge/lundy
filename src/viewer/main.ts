@@ -37,14 +37,21 @@ async function start(){
  const orbit=new OrbitControls(camera,renderer.domElement)
  orbit.enableDamping=true;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=4;orbit.maxDistance=10000
  const buildingButton=el<HTMLButtonElement>('buildings')
+ const facades=el<HTMLSelectElement>('facades')
+ if(params.get('stage')==='1')facades.value='1'
  let village:Awaited<ReturnType<typeof loadVillage>>|undefined
  let buildingsEnabled=params.get('buildings')!=='off'
  let loadingBuildings=false
  function showBuildings(){
    buildingButton.setAttribute('aria-pressed',String(buildingsEnabled))
    buildingButton.textContent=buildingsEnabled?'Buildings on':'Buildings off'
-   if(village)village.group.visible=buildingsEnabled
+   facades.disabled=!buildingsEnabled
+   if(village){
+     village.group.visible=buildingsEnabled
+     village.facades.visible=facades.value==='2'
+   }
  }
+ facades.onchange=showBuildings
  buildingButton.onclick=()=>{buildingsEnabled=!buildingsEnabled;showBuildings()}
  showBuildings()
  async function requestVillage(){
@@ -63,7 +70,7 @@ async function start(){
  const jump=()=>{
    const {name,easting:e,northing:n,offset:[dx,dy,dz]}=views[places.selectedIndex]
    const [x,z]=local(terrain.g,e,n)
-   orbit.target.set(x,terrain.baseGround(x,z),z)
+   orbit.target.set(x,terrain.baseGround(x,z)+(views[places.selectedIndex].focusHeight??0),z)
    const overview=name==='Island overview'
    fog.density=overview ? 0.000014 : 0.000062
    const framing=overview?Math.max(1,1.4*innerHeight/innerWidth):1
@@ -71,7 +78,7 @@ async function start(){
    camera.lookAt(orbit.target);orbit.update()
    el('stage').dataset.pose=JSON.stringify({position:camera.position.toArray(),target:orbit.target.toArray(),quaternion:camera.quaternion.toArray(),verticalFov:camera.fov})
  }
- const viewsById:Record<string,string>={battery:'The Battery',village:'Village and tavern',tavern:'Marisco Tavern',church:'St Helen’s Church',farm:'Village farm'}
+ const viewsById:Record<string,string>={pub:'Tavern frontage',porch:'Church entrance',stores:'Shop arcade',manor:'Old House',battery:'The Battery',village:'Village and tavern',tavern:'Marisco Tavern',church:'St Helen’s Church',farm:'Village farm'}
  const initialView=viewsById[params.get('view')??'']
  if(initialView && views.some(v=>v.name===initialView))places.value=initialView
  places.onchange=jump;jump()
