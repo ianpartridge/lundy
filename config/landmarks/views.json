@@ -48,9 +48,9 @@
     "easting": 213784,
     "northing": 143951,
     "offset": [
-      210,
-      115,
-      165
+      -52,
+      46,
+      70
     ],
     "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1104955"
   },
@@ -64,6 +64,20 @@
       -115
     ],
     "reference": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA103227"
+  },
+  {
+    "name": "Marisco Tavern",
+    "easting": 213742,
+    "northing": 144055,
+    "offset": [22, 27, -47],
+    "reference": ""
+  },
+  {
+    "name": "Village farm",
+    "easting": 213686,
+    "northing": 144151,
+    "offset": [115, 93, 95],
+    "reference": ""
   },
   {
     "name": "Landing Bay",

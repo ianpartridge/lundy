@@ -1,0 +1,88 @@
+{
+  "origin":[213600,144000],
+  "panels":[
+    {"northwest":[100,80],"pxPerMetre":7,"roofs":[
+      ["Tavern","gable",235,164,331,136,345,177,247,206],
+      ["Tavern lean-to","lean",247,206,345,177,354,203,256,233],
+      ["Tavern rear","lean",256,232,354,201,368,238,270,275],
+      ["Tavern wing","gable",373,119,396,180,352,195,331,136],
+      ["Tavern annex","gable",328,104,368,90,375,109,335,124],
+      ["Old House","gable",410,219,457,346,413,362,367,235],
+      ["Radio Room","gable",307,305,329,354,309,363,288,314],
+      ["Square Cottage","hip",312,394,366,374,386,427,331,447],
+      ["West hall","gable",221,310,277,464,222,484,168,330],
+      ["West yard lean-to","lean",146,334,170,408,152,414,128,341],
+      ["West yard return","lean",151,410,191,397,197,416,157,429],
+      ["East cottages","hip",813,193,861,358,808,374,760,210],
+      ["East porch","lean",821,370,852,361,857,379,825,385]
+    ]},
+    {"northwest":[25,140],"pxPerMetre":8,"roofs":[
+      ["Long range","gable",147,632,513,348,535,388,175,664],
+      ["Long range porch","gable",456,433,483,471,463,490,435,452],
+      ["Range corner","gable",513,348,635,307,648,351,534,389],
+      ["Rear cottages","gable",213,450,435,281,461,315,239,484],
+      ["Shop south","gable",677,235,702,333,652,348,627,248],
+      ["Shop north","gable",658,140,684,232,621,251,596,161],
+      ["Yard hut","lean",694,370,747,361,753,398,700,407],
+      ["Yard west","gable",642,505,654,571,608,580,598,514],
+      ["Yard east","gable",688,514,697,566,658,572,649,522],
+      ["Yard store","flat",708,458,713,501,679,506,673,463],
+      ["Garden shed","flat",531,595,564,589,569,615,535,621]
+    ]},
+    {"northwest":[35,220],"pxPerMetre":7,"roofs":[
+      ["Farm west","gable",267,284,307,482,217,500,179,286],
+      ["Farm east","gable",352,279,396,464,306,482,266,284],
+      ["Farm cross range","gable",177,237,365,232,352,279,179,284],
+      ["Stock shed","gable",224,65,230,236,178,238,165,70],
+      ["Yard office","flat",274,56,352,51,356,91,279,97],
+      ["Barn flats","gable",428,398,501,386,511,450,437,462],
+      ["Barn link","hip",430,432,472,450,478,491,445,498],
+      ["Barn","gable",487,491,507,590,463,598,444,500],
+      ["Roundhouse","bay",492,516,503,570,548,561,537,507],
+      ["Road store","gable",574,589,594,637,562,653,541,603]
+    ]},
+    {"northwest":[15,330],"pxPerMetre":6,"roofs":[
+      ["North barn","gable",193,102,198,214,85,219,81,106],
+      ["North barn porch","flat",61,108,82,106,83,127,63,128],
+      ["Upper west shed","gable",393,439,398,578,359,579,355,441],
+      ["Upper east shed","gable",513,484,527,720,478,724,465,487],
+      ["Upper east extension","lean",435,461,487,458,488,478,437,482],
+      ["Upper south extension","lean",448,727,500,724,501,746,449,749],
+      ["Paddock shed","flat",270,400,297,399,298,426,270,428]
+    ]},
+    {"northwest":[150,-20],"pxPerMetre":10,"roofs":[
+      ["St Helen’s nave","gable",296,216,433,310,386,378,249,285],
+      ["St Helen’s chancel","gable",428,313,499,362,456,425,385,377],
+      ["Church tower","tower",333,163,384,197,350,248,298,214],
+      ["Tower stair","flat",355,217,370,227,359,245,344,235],
+      ["Vestry","gable",496,303,460,354,416,323,451,272],
+      ["Vestry porch","gable",479,324,498,337,488,352,469,339]
+    ]},
+    {"northwest":[245,125],"pxPerMetre":7,"roofs":[
+      ["Eastern house front","hip",468,337,555,251,580,273,490,358],
+      ["Eastern house rear","hip",452,296,514,234,543,263,481,325],
+      ["Eastern bank range","gable",396,274,480,188,508,199,414,288]
+    ]},
+    {"northwest":[245,15],"pxPerMetre":6,"roofs":[
+      ["Lane cottage","gable",202,91,212,130,188,135,179,97],
+      ["Lane cottage return","gable",181,134,210,129,213,148,185,153],
+      ["Lane shed","gable",238,282,211,427,184,422,211,277],
+      ["Lane shed annex","lean",230,319,222,368,230,370,239,322],
+      ["Woodland house","hip",757,161,721,222,682,198,718,139],
+      ["Woodland south wing","hip",678,183,735,218,716,251,659,215],
+      ["Woodland north wing","hip",715,126,775,160,755,192,695,158]
+    ]},
+    {"northwest":[30,52],"pxPerMetre":10,"roofs":[
+      ["Garden south shed","gable",306,154,343,145,350,171,312,181]
+    ]},
+    {"northwest":[52,232],"pxPerMetre":10,"roofs":[
+      ["Stock yard cabin","flat",164,167,191,166,193,199,166,202]
+    ]},
+    {"northwest":[395,45],"pxPerMetre":5,"roofs":[
+      ["Bend store","gable",196,102,231,105,231,120,194,117],
+      ["Lower road house","gable",445,678,453,749,438,736,431,680],
+      ["Lower road wing","gable",469,698,476,747,453,750,448,701],
+      ["Garden hut","flat",53,34,69,35,66,55,52,52]
+    ]}
+  ]
+}

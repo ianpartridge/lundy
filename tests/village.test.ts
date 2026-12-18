@@ -1,0 +1,52 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {villageGeometry} from '../src/buildings/village.ts'
+import {Vector3} from 'three/webgpu'
+
+const json=(name:string)=>JSON.parse(readFileSync(name,'utf8'))
+const grid=json('public/terrain/manifest.json')
+const survey=json('public/village/survey.json')
+const {walls,roofs}=villageGeometry(survey,grid)
+
+test('all traced village sections have surveyed heights and atlas coverage',()=>{
+  const names=new Set(json('config/village/roofs.json').panels.flatMap((p:any)=>p.roofs.map((r:any)=>r[0])))
+  assert.equal(names.size,63)
+  for(const p of survey.parts){
+    assert(names.delete(p.name),p.name)
+    assert(p.bottom<p.ground && p.ground<p.eave && p.rise>=0 && p.samples>=4,p.name)
+    for(const [x,z] of p.points){
+      assert(x*10+p.offset[0]>0 && x*10+p.offset[0]<survey.size)
+      assert(z*10+p.offset[1]>0 && z*10+p.offset[1]<survey.size)
+    }
+  }
+  assert.equal(names.size,0)
+})
+
+test('roof triangles face upwards, all wall triangles are vertical and non-degenerate',()=>{
+  for(const batch of [roofs,walls]){
+    assert.equal(batch.positions.length%9,0)
+    assert.equal(batch.positions.length*2,batch.uvs.length*3)
+    assert([...batch.positions,...batch.uvs].every(Number.isFinite))
+    for(let i=0;i<batch.positions.length;i+=9){
+      const [a,b,c]=[0,3,6].map(offset=>new Vector3().fromArray(batch.positions,i+offset))
+      const n=b.sub(a).cross(c.sub(a))
+      assert(n.length()>1e-6)
+      assert(batch===roofs ? n.y>0 : Math.abs(n.y)<1e-6)
+    }
+  }
+  assert(roofs.uvs.every(v=>v>=0&&v<=1))
+})
+
+test('tower and tavern are anchored to the viewer grid and elevations',()=>{
+  const highest=(x:number,z:number,r:number)=>{
+    let h=-Infinity
+    for(let i=0;i<roofs.positions.length;i+=3){
+      const [a,b,c]=roofs.positions.slice(i,i+3)
+      if(Math.hypot(a-x,c-z)<r)h=Math.max(b,h)
+    }
+    return h
+  }
+  assert(Math.abs(highest(-8,1945,12)-120)<1)
+  assert(Math.abs(highest(34,2049,15)-135)<1.5)
+})

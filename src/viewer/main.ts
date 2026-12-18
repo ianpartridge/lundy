@@ -1,3 +1,4 @@
+import {loadVillage} from '../buildings/village'
 import {batteryPass} from './battery-pass'
 import views from '../../config/landmarks/views.json'
 import * as T from 'three/webgpu'
@@ -35,6 +36,28 @@ async function start(){
  scene.add(sky)
  const orbit=new OrbitControls(camera,renderer.domElement)
  orbit.enableDamping=true;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=4;orbit.maxDistance=10000
+ const buildingButton=el<HTMLButtonElement>('buildings')
+ let village:Awaited<ReturnType<typeof loadVillage>>|undefined
+ let buildingsEnabled=params.get('buildings')!=='off'
+ let loadingBuildings=false
+ function showBuildings(){
+   buildingButton.setAttribute('aria-pressed',String(buildingsEnabled))
+   buildingButton.textContent=buildingsEnabled?'Buildings on':'Buildings off'
+   if(village)village.group.visible=buildingsEnabled
+ }
+ buildingButton.onclick=()=>{buildingsEnabled=!buildingsEnabled;showBuildings()}
+ showBuildings()
+ async function requestVillage(){
+   loadingBuildings=true
+   try{
+     village=await loadVillage(terrain.g)
+     scene.add(village.group);showBuildings()
+     document.body.dataset.buildings=String(village.count)
+   }catch(error){
+     console.error(error);buildingsEnabled=false;showBuildings()
+     buildingButton.textContent='Retry buildings'
+   }finally{loadingBuildings=false}
+ }
  const places=el<HTMLSelectElement>('places'),mode=el<HTMLSelectElement>('mode')
  for(const {name} of views)places.add(new Option(name))
  const jump=()=>{
@@ -48,7 +71,9 @@ async function start(){
    camera.lookAt(orbit.target);orbit.update()
    el('stage').dataset.pose=JSON.stringify({position:camera.position.toArray(),target:orbit.target.toArray(),quaternion:camera.quaternion.toArray(),verticalFov:camera.fov})
  }
- if(params.get('view')==='battery')places.value='The Battery'
+ const viewsById:Record<string,string>={battery:'The Battery',village:'Village and tavern',tavern:'Marisco Tavern',church:'St Helen’s Church',farm:'Village farm'}
+ const initialView=viewsById[params.get('view')??'']
+ if(initialView && views.some(v=>v.name===initialView))places.value=initialView
  places.onchange=jump;jump()
  const coast=await (await fetch('./terrain/tidal.json')).json() as {kind:{CLASSIFICA:string},points:[number,number][]}[]
  const map=el<HTMLCanvasElement>('map'),ctx=map.getContext('2d')!
@@ -111,7 +136,9 @@ async function start(){
      camera.position.y+=(Number(keys.has('KeyE'))-Number(keys.has('KeyQ')))*step
    }
    terrain.detail?.update(camera.position)
-   camera.position.y=Math.max(camera.position.y,Math.max(0,terrain.ground(camera.position.x,camera.position.z))+2)
+   const {x,z}=camera.position
+   if(buildingsEnabled&&!village&&!loadingBuildings&&Math.hypot(x,z-1920)<2200)void requestVillage()
+   camera.position.y=Math.max(camera.position.y,Math.max(village?.clearance(x,z)??0,terrain.ground(x,z))+2)
    photos.update(camera)
    ocean.seconds.value=params.has('static')?0:now/1000
    renderer.render(scene,camera);count++

@@ -1,0 +1,34 @@
+import {chromium} from 'playwright-core'
+import {mkdir} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'chrome'})
+const dest=process.env.PREVIEWS??'output/village-stage-1'
+await mkdir(dest,{recursive:true})
+try{
+  const page=await browser.newPage({viewport:{width:1280,height:720}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+  await page.goto((process.env.VIEWER_URL??'http://localhost:4296/')+'?view=village&static'+(process.argv.includes('--webgl')?'&webgl':''))
+  await page.waitForSelector('body[data-ready][data-buildings]',{timeout:30000})
+  const shot=async name=>{
+    await page.waitForTimeout(2400)
+    console.log(name,await page.locator('#stats').textContent(),await page.locator('#metrics').textContent())
+    await page.screenshot({path:dest+'/'+name+'.jpg',quality:94})
+  }
+  await shot('village')
+  await page.click('#buildings')
+  assert.equal(await page.getAttribute('#buildings','aria-pressed'),'false')
+  await shot('terrain')
+  await page.click('#buildings')
+  await page.evaluate(()=>document.body.classList.add('clean'))
+  for(const [key,label] of [['tavern','Marisco Tavern'],['church','St Helen’s Church'],['farm','Village farm']]){
+    await page.evaluate(name=>{
+      const places=document.querySelector('#places')
+      places.value=name;places.dispatchEvent(new Event('change'))
+    },label)
+
+    await shot(key)
+  }
+  assert.deepEqual(errors,[])
+}finally{await browser.close()}
