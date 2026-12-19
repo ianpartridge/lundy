@@ -34,7 +34,7 @@ try{
     await page.locator('#surface').selectOption(value,{force:true})
     await page.waitForTimeout(350)
   }
-  await page.locator('#places').selectOption({label:'Village and tavern'})
+  await page.locator('#places').selectOption({label:'Village overview'})
   await page.waitForTimeout(3500)
   await stats()
   await page.screenshot({path:'/tmp/lundy-village.jpg'})

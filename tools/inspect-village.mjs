@@ -27,8 +27,14 @@ try{
     await page.selectOption('#facades','2')
   }
   await page.evaluate(()=>document.body.classList.add('clean'))
-  const elevations=JSON.parse(await readFile('config/landmarks/views.json','utf8')).filter(v=>v.id&&Boolean(v.landmark)===island).map(v=>[v.id,v.name])
-  for(const [key,label] of island||process.argv.includes('--elevations')?elevations:[['tavern','Marisco Tavern'],['church','St Helen’s Church'],['farm','Village farm'],['pub','Tavern frontage'],['porch','Church entrance'],['stores','Shop arcade'],['manor','Old House']]){
+  const views=JSON.parse(await readFile('config/landmarks/views.json','utf8'))
+  const village=['tavern','church','farm','stores','manor']
+  const selected=views.filter(view=>{
+    if(island)return view.landmark
+    if(process.argv.includes('--elevations'))return !view.landmark && !village.includes(view.id) && !['overview','village'].includes(view.id)
+    return village.includes(view.id)
+  })
+  for(const {id:key,name:label} of selected){
     await page.evaluate(name=>{
       const places=document.querySelector('#places')
       places.value=name

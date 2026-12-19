@@ -64,7 +64,7 @@ async function benchmark(page,url){
  await sample('blank')
  await page.goto(url)
  await page.waitForSelector('body[data-ready]')
- for(const view of ['Island overview','North Lighthouse','Village and tavern']){
+ for(const view of ['Island overview','North Lighthouse','Village overview']){
    await page.selectOption('#places',{label:view})
    if(args.includes('--transitions'))await sample('Loading '+view)
    await page.waitForTimeout(1900)

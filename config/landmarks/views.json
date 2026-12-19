@@ -1,5 +1,6 @@
 [
   {
+    "id": "overview",
     "name": "Island overview",
     "easting": 213600,
     "northing": 145480,
@@ -11,6 +12,7 @@
     "reference": ""
   },
   {
+    "id": "north",
     "name": "North Lighthouse",
     "easting": 213060,
     "northing": 148132,
@@ -19,9 +21,12 @@
       100,
       -170
     ],
+    "landmark": true,
     "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1277976"
   },
   {
+    "id": "fog",
+    "alias": "battery",
     "name": "The Battery",
     "easting": 212851,
     "northing": 144912,
@@ -30,9 +35,11 @@
       105,
       135
     ],
-    "reference": "https://historicengland.org.uk/listing/heritage-gateway/results/record/c39bc47e-3b72-4a06-9863-681629e456a2/MDV46"
+    "reference": "https://historicengland.org.uk/listing/heritage-gateway/results/record/c39bc47e-3b72-4a06-9863-681629e456a2/MDV46",
+    "landmark": true
   },
   {
+    "id": "old",
     "name": "Old Light",
     "easting": 213194,
     "northing": 144288,
@@ -41,21 +48,26 @@
       120,
       150
     ],
+    "landmark": true,
     "reference": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102709"
   },
   {
+    "id": "church",
+    "alias": "porch",
     "name": "St Helen’s Church",
-    "easting": 213784,
-    "northing": 143951,
+    "easting": 213786,
+    "northing": 143962,
+    "focusHeight": 9.5,
     "offset": [
-      -52,
-      46,
-      70
+      19,
+      1,
+      -27
     ],
     "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1104955"
   },
   {
-    "name": "Village and tavern",
+    "id": "village",
+    "name": "Village overview",
     "easting": 213749,
     "northing": 144039,
     "offset": [
@@ -66,54 +78,9 @@
     "reference": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA103227"
   },
   {
+    "id": "tavern",
+    "alias": "pub",
     "name": "Marisco Tavern",
-    "easting": 213742,
-    "northing": 144055,
-    "offset": [22, 27, -47],
-    "reference": ""
-  },
-  {
-    "name": "Village farm",
-    "easting": 213686,
-    "northing": 144151,
-    "offset": [115, 93, 95],
-    "reference": ""
-  },
-  {
-    "name": "Landing Bay",
-    "easting": 214490,
-    "northing": 143730,
-    "offset": [
-      195,
-      107,
-      -130
-    ],
-    "reference": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104986"
-  },
-  {
-    "name": "Marisco Castle",
-    "easting": 214154,
-    "northing": 143777,
-    "offset": [
-      190,
-      115,
-      170
-    ],
-    "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1016034"
-  },
-  {
-    "name": "South Lighthouse",
-    "easting": 214399,
-    "northing": 143665,
-    "offset": [
-      150,
-      100,
-      185
-    ],
-    "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1326625"
-  },
-  {
-    "name": "Tavern frontage",
     "easting": 213742,
     "northing": 144059,
     "focusHeight": 3.4,
@@ -124,17 +91,60 @@
     ]
   },
   {
-    "name": "Church entrance",
-    "easting": 213786,
-    "northing": 143962,
-    "focusHeight": 9.5,
+    "id": "farm",
+    "name": "Village farm",
+    "easting": 213686,
+    "northing": 144151,
     "offset": [
-      19,
-      1,
-      -27
-    ]
+      115,
+      93,
+      95
+    ],
+    "reference": ""
   },
   {
+    "id": "landing",
+    "name": "Landing Bay",
+    "easting": 214522,
+    "northing": 143724,
+    "focusHeight": 3,
+    "offset": [
+      -27,
+      8,
+      4
+    ],
+    "landmark": true,
+    "reference": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104986"
+  },
+  {
+    "id": "castle",
+    "name": "Marisco Castle",
+    "easting": 214143,
+    "northing": 143776,
+    "focusHeight": 3.2,
+    "offset": [
+      -31,
+      10,
+      -4
+    ],
+    "landmark": true,
+    "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1016034"
+  },
+  {
+    "id": "south",
+    "name": "South Lighthouse",
+    "easting": 214399,
+    "northing": 143665,
+    "offset": [
+      150,
+      100,
+      185
+    ],
+    "landmark": true,
+    "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1326625"
+  },
+  {
+    "id": "stores",
     "name": "Shop arcade",
     "easting": 213710,
     "northing": 144110,
@@ -146,6 +156,7 @@
     ]
   },
   {
+    "id": "manor",
     "name": "Old House",
     "easting": 213762,
     "northing": 144040,
@@ -253,45 +264,6 @@
     ]
   },
   {
-    "id": "north",
-    "name": "North Light gallery",
-    "easting": 213060,
-    "northing": 148131,
-    "focusHeight": 7,
-    "offset": [
-      -41,
-      16,
-      37
-    ],
-    "landmark": true
-  },
-  {
-    "id": "south",
-    "name": "South Light gallery",
-    "easting": 214398,
-    "northing": 143666,
-    "focusHeight": 6,
-    "offset": [
-      -30,
-      10,
-      39
-    ],
-    "landmark": true
-  },
-  {
-    "id": "old",
-    "name": "Old Light gallery",
-    "easting": 213194,
-    "northing": 144283,
-    "focusHeight": 13,
-    "offset": [
-      7,
-      5,
-      54
-    ],
-    "landmark": true
-  },
-  {
     "id": "stoney",
     "name": "Stoneycroft",
     "easting": 213287,
@@ -318,45 +290,6 @@
     "landmark": true
   },
   {
-    "id": "castle",
-    "name": "Castle gate",
-    "easting": 214143,
-    "northing": 143776,
-    "focusHeight": 3.2,
-    "offset": [
-      -31,
-      10,
-      -4
-    ],
-    "landmark": true
-  },
-  {
-    "id": "landing",
-    "name": "Landing Bay jetty",
-    "easting": 214522,
-    "northing": 143724,
-    "focusHeight": 3,
-    "offset": [
-      -27,
-      8,
-      4
-    ],
-    "landmark": true
-  },
-  {
-    "id": "fog",
-    "name": "Battery cottages",
-    "easting": 212797,
-    "northing": 144895,
-    "focusHeight": 1,
-    "offset": [
-      -13,
-      11,
-      -19
-    ],
-    "landmark": true
-  },
-  {
     "id": "quarter",
     "name": "Quarter Wall cottages",
     "easting": 213800,
@@ -375,7 +308,11 @@
     "easting": 213783,
     "northing": 145063,
     "focusHeight": 1.7,
-    "offset": [9, 2, 6],
+    "offset": [
+      9,
+      2,
+      6
+    ],
     "landmark": true,
     "reference": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102333"
   },

@@ -11,9 +11,15 @@ const grid=json('public/terrain/manifest.json')
 const sites:Site[]=json('public/landmarks/survey.json')
 const views=json('config/landmarks/views.json')
 
-test('each traced site has a distinct close view and every roof fits the atlas',()=>{
-  const controls=json('config/landmarks/roofs.json')
+test('viewpoint names and direct links are unique',()=>{
+  const keys=views.flatMap(v=>[v.id,...(v.alias?[v.alias]:[])])
+  assert(keys.every(Boolean))
+  assert.equal(new Set(keys).size,keys.length)
   assert.equal(new Set(views.map(v=>v.name)).size,views.length)
+})
+
+test('each traced site has a distinct viewpoint and every roof fits the atlas',()=>{
+  const controls=json('config/landmarks/roofs.json')
   assert.deepEqual(controls.map(c=>c.site),sites.map(s=>s.site))
   for(const s of sites){
     const c=controls.find(c=>c.site===s.site)
