@@ -7,8 +7,19 @@ import {buildPatches} from '../src/terrain/geometry.ts'
 const time=Array.from({length:72},(_,i)=>i*3600)
 const heights=time.map((_,i)=>2*Math.cos(i*Math.PI/6))
 const sample={hourly_units:{time:'unixtime',sea_level_height_msl:'m'},hourly:{time,sea_level_height_msl:heights}}
-test('forecast uses UTC, smooth hourly samples and the next turning point',()=>{
+test('Lundy forecast delays the curve, both turns and playback by 33 minutes',()=>{
   const f=parseForecast(sample)
+  const delay=33*60_000
+  assert.equal(f.start,delay)
+  assert.deepEqual(f.levels,heights)
+  assert.equal(levelAt(f,24*hour+delay),2)
+  assert.equal(levelAt(f,24*hour),levelAt({start:0,levels:heights},24*hour-delay))
+  assert.equal(predict(f,27*hour).turn,30*hour+delay)
+  assert.equal(predict(f,33*hour).turn,36*hour+delay)
+  assert.deepEqual(tidalCycle(f,26*hour,33*hour),{start:24*hour+delay,end:36*hour+delay})
+})
+test('forecast uses UTC, smooth hourly samples and the next turning point',()=>{
+  const f={start:0,levels:heights}
   assert.equal(levelAt(f,24*hour),2)
   assert.ok(Math.abs(levelAt(f,24.5*hour)-2*Math.cos(Math.PI/12))<.01)
   assert.deepEqual(predict(f,27*hour),{height:heights[27],rising:false,turn:30*hour})
@@ -39,7 +50,7 @@ test('terrain retains low intertidal cells below the former cutoff',()=>{
 })
 
 test('playback picks a full cycle within the graph nearest the cursor',()=>{
-  const f=parseForecast(sample)
+  const f={start:0,levels:heights}
   const centre=26*hour
   assert.deepEqual(tidalCycle(f,centre,15*hour),{start:18*hour,end:30*hour})
   assert.deepEqual(tidalCycle(f,centre,33*hour),{start:24*hour,end:36*hour})

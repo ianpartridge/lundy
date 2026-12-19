@@ -3,6 +3,8 @@ export const lowestLevel=-2.5
 export const highestLevel=5
 export const forecastUrl='https://marine-api.open-meteo.com/v1/marine?latitude=51.175&longitude=-4.64&hourly=sea_level_height_msl&past_days=1&forecast_days=3&timeformat=unixtime&cell_selection=sea'
 export const hour=3600000
+// The model turns early at Lundy. Delay the whole series once, leaving the UK clock and heights unchanged.
+const lundyDelayMs=33*60_000
 export interface Forecast {start:number; levels:number[]}
 
 export function parseForecast(data:any):Forecast{
@@ -11,7 +13,7 @@ export function parseForecast(data:any):Forecast{
      !Array.isArray(times)||!Array.isArray(levels)||times.length!==levels.length||
      times.length<28||!times.every((t,i)=>Number.isFinite(t)&&t===times[0]+3600*i)||
      !levels.every(v=>Number.isFinite(v)&&Math.abs(v)<10))throw Error('Invalid marine forecast')
-  return {start:times[0]*1000,levels}
+  return {start:times[0]*1000+lundyDelayMs,levels}
 }
 
 // Hourly samples with centred slopes give a smooth curve through high and low water.
