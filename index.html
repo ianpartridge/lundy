@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Lundy • Island Atlas</title>  <script type="module" crossorigin src="/lundy/assets/index-DRew1Tyq.js"></script>
-  <link rel="stylesheet" crossorigin href="/lundy/assets/index-BEMyII47.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Lundy • Island Atlas</title>  <script type="module" crossorigin src="/lundy/assets/index-BoKF62rk.js"></script>
+  <link rel="stylesheet" crossorigin href="/lundy/assets/index-G4wLGtkp.css">
 </head><body>
 <main id="stage" aria-label="Interactive three-dimensional survey of Lundy"></main>
 <section class="heading"><div class="kicker">DEVON &nbsp; / &nbsp; 51°11′ N &nbsp; 04°40′ W</div><h1>Lundy Island</h1></section>
@@ -95,10 +95,11 @@
 </aside>
 <div id="mapbox"><div class="kicker">GRID NORTH ↑</div><canvas id="map" width="175" height="300" aria-label="North-up coastal map"></canvas><div class="scale">1 km</div></div>
 <div id="loading" role="status">Loading island survey…</div>
-<footer><div class="dock"><label>Viewpoint<select id="places"></select></label><label>Navigation<select id="mode"><option>Orbit</option><option>Drone</option></select></label><label>Terrain detail<select id="detail"><option value="adaptive">Adaptive</option><option value="full">Full island · 1 m</option></select></label><label>Surface<select id="surface"><option value="Aerial">Aerial</option><option>Satellite</option><option>Relief</option><option>Wireframe</option></select></label><label>Buildings<select id="facades"><option value="2">Façades</option><option value="1">Massing</option></select></label><button id="buildings" type="button" aria-pressed="true" title="Toggle island buildings">Buildings on</button><button id="capture" type="button" aria-label="Save still" title="Save still">
+<footer><div class="dock"><label>Viewpoint<select id="places"></select></label><label>Navigation<select id="mode"><option>Orbit</option><option>Drone</option></select></label><label>Terrain detail<select id="detail"><option value="adaptive">Adaptive</option><option value="full">Full island · 1 m</option></select></label><label>Surface<select id="surface"><option value="Aerial">Aerial</option><option>Satellite</option><option>Relief</option><option>Wireframe</option></select></label><label>Buildings<select id="facades"><option value="2">Façades</option><option value="1">Massing</option><option value="off">None</option></select></label><button id="capture" type="button" aria-label="Save still" title="Save still">
   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
     <path d="M3 6.5h4.4L9 4h6l1.6 2.5H21a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/>
     <circle cx="12" cy="13" r="4"/>
   </svg>
 </button></div>
-<div class="status"><span id="hint">Drag to orbit · Scroll to approach · Right-drag to pan</span><button aria-expanded="false" aria-controls="performance">Stats</button><button id="info" aria-expanded="false" aria-controls="notes">Credits</button></div></footer></body></html>
+<div class="status"><span id="hint">Drag to orbit · Scroll to approach · Right-drag to pan</span><button id="hide-interface" title="Hide interface (H)" aria-keyshortcuts="h">Hide interface</button><button aria-expanded="false" aria-controls="performance">Stats</button><button id="info" aria-expanded="false" aria-controls="notes">Credits</button></div></footer>
+<div id="restore-hint" role="status" hidden>Tap or click the view, or press Esc to show the interface</div></body></html>
