@@ -46,7 +46,8 @@ window.addEventListener('keydown',event=>{
 async function start(){
  const params=new URLSearchParams(location.search)
  document.body.classList.toggle('clean',params.has('clean'))
- const renderer=new T.WebGPURenderer({antialias:true,forceWebGL:params.has('webgl')})
+ // Resolve shallow coastal terrain against the sea even from several kilometres away.
+ const renderer=new T.WebGPURenderer({antialias:true,logarithmicDepthBuffer:true,forceWebGL:params.has('webgl')})
  await renderer.init()
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))
  renderer.toneMapping=T.ACESFilmicToneMapping
