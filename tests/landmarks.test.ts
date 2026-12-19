@@ -84,3 +84,15 @@ test('Battery retains open rooms, vaulted magazine and raised central chimney',(
   assert.equal(height(64.5,34.5),0) // open west cottage above bare terrain
   within(height(67.67,35.04),64.8,65.2)
 })
+
+test('Tibbetts keeps its wider north end, central stack and open east path in massing mode',()=>{
+  const site=sites.find(s=>s.site==='tibbetts')!
+  const {clearance,facades}=buildingSite(site,grid,new Texture(),new Texture(),site)
+  facades.visible=false
+  const height=(e:number,s:number)=>clearance(...local(grid,site.west+e,site.north-s))
+  for(const [e,s] of [[20.3,18.1],[26,19.4]])assert(height(e,s)>139)
+  for(const [e,s] of [[19.3,22.1],[25,23.3]])assert.equal(height(e,s),0)
+  assert(height(22.05,20.82)>140)
+  assert.equal(height(33.44,23.9),0)
+  assert(height(33.75,21.45)>136)
+})

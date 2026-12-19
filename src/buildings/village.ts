@@ -1,3 +1,4 @@
+import {tibbetts} from './tibbetts.ts'
 import {churchPart} from './church.ts'
 import {landingJetty} from './jetty.ts'
 import * as T from 'three/webgpu'
@@ -147,12 +148,16 @@ export function villageGeometry(survey:Survey,grid:Grid){
 export function buildingSite(survey:Survey,grid:Grid,map:T.Texture,stone:T.Texture,site?:Site){
   const group=new T.Group(),facades=new T.Group(),solid=new T.Group()
   group.add(solid,facades)
-  if(survey.parts.length){
+  if(site?.site==='tibbetts'){
+    const cottage=tibbetts(grid,site,stone)
+    solid.add(cottage.walls,cottage.roof)
+    facades.add(cottage.details)
+  }else if(survey.parts.length){
     const {roofs,walls}=villageGeometry(survey,grid)
     solid.add(roofs.mesh(map),walls.mesh(stone))
     facades.add(facadeGeometry(survey,grid,site))
   }
-  if(site&&(site.ruins||site.site==='castle'||site.site==='tibbetts'))solid.add(masonry(grid,site,stone))
+  if(site&&(site.ruins||site.site==='castle'))solid.add(masonry(grid,site,stone))
   if(site?.site==='landing'){
     const {structure,details}=landingJetty(grid)
     solid.add(structure)

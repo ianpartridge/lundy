@@ -100,7 +100,13 @@ export function beacon(batch:Detail,grid:Grid,light:Light,old:boolean,details:bo
 }
 
 // Project the repeated stone texture onto the dominant plane of each face.
-class Masonry extends Detail {
+export class Masonry extends Detail {
+  textured(map:T.Texture){
+    const mesh=this.finish()
+    mesh.geometry.setAttribute('uv',new T.Float32BufferAttribute(this.uv,2))
+    mesh.material.map=map
+    return mesh
+  }
   uv:number[]=[]
   tri(a:V,b:V,c:V,tint:number){
     const n=b.clone().sub(a).cross(c.clone().sub(a))
@@ -140,10 +146,6 @@ export function masonry(grid:Grid,site:Site,map:T.Texture){
     const east=site.parts.find(p=>p.name==='Keep east')!
     const [p,q]=east.points.map(([u,v])=>new T.Vector3(x+u,0,z+v))
     wall(p.clone().lerp(q,.4),p.clone().lerp(q,.6),2.3,95,105.42)
-  }
-  if(site.site==='tibbetts'){
-    const at=(j:number)=>new T.Vector3(x+23.93+10.02*Math.cos(j*tau/64),0,z+21.55+10.02*Math.sin(j*tau/64))
-    for(let j=0;j<64;j++)if(j!==2&&j!==3)wall(at(j-.025),at(j+1.025),.46,134.1,136.94)
   }
   if(site.site==='fog')battery(batch,site,x,z)
   else for(const ruin of site.ruins??[]){
@@ -186,10 +188,7 @@ export function masonry(grid:Grid,site:Site,map:T.Texture){
       run(a,b,[sample(edge,t),sample(edge+2,1-t)],4)
     }
   }
-  const mesh=batch.finish()
-  mesh.geometry.setAttribute('uv',new T.Float32BufferAttribute(batch.uv,2))
-  mesh.material.map=map
-  return mesh
+  return batch.textured(map)
 }
 
 // The patterns are read left to right looking at each wall from outdoors.
@@ -254,11 +253,6 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
       if(i%2)pattern('s')
       if(i%2)f.batch.tri(f.at(0,h,.012),f.at(l,h,.012),f.at(m,h+p.rise,.012),0xc3bcae)
     }else if(i===2&&h>2.1)pattern('s')
-  }else if(name.startsWith('Tibbetts')){
-    f.panel(m,h-.07,l+.07,.34,.025,granite,.29)
-    f.band(h+.23,.12)
-    if(name==='Tibbetts')pattern(['w','ww--','ww','wdw'][i])
-    else if(i===2)pattern('w')
   }else if(name==='Castle cottage'){
     if(i===2){
       for(const u of [.13,.34,.76])f.sash(l*u,.35,.91,1.04,3,3)
@@ -306,9 +300,5 @@ export function islandRidge(f:Face,p:Part){
   }
   if(p.name==='Old keepers')chimney(f.length/2,1.44)
   if(p.name==='Stoneycroft')for(const x of [.58,f.length-.58])chimney(x,.76)
-  if(p.name==='Tibbetts'){
-    chimney(f.length*.65,.74)
-    f.panel(f.length*.65,h+1.15,.16,.82,.08,iron,.16)
-  }
   if(p.name.startsWith('Keep '))chimney(f.length*.5,.94)
 }

@@ -311,9 +311,9 @@
     "northing": 146289,
     "focusHeight": 2,
     "offset": [
-      17,
-      4,
-      7
+      16,
+      1.7,
+      -3
     ],
     "landmark": true
   },
