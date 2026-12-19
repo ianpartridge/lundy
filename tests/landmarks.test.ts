@@ -96,3 +96,18 @@ test('Tibbetts keeps its wider north end, central stack and open east path in ma
   assert.equal(height(33.44,23.9),0)
   assert(height(33.75,21.45)>136)
 })
+
+test('Oldenburg follows the tide while the jetty stays fixed',()=>{
+  const landing=sites.find(s=>s.site==='landing')!
+  const {group,setLevel,clearance}=buildingSite(landing,grid,new Texture(),new Texture(),landing)
+  const hull=group.getObjectByName('MS Oldenburg')!
+  const centre=local(grid,214502,143809)
+  const deck=clearance(...centre)
+  assert(deck>5)
+  for(const level of [-2.5,5,0]){
+    setLevel!(level)
+    assert(Math.abs(new Box3().setFromObject(hull).min.y-level+1.65)<.001)
+    assert(Math.abs(clearance(...centre)-deck-level)<.001)
+    assert(Math.abs(clearance(...local(grid,214509,143775))-5.8)<.05)
+  }
+})

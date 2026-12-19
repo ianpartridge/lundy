@@ -1,6 +1,7 @@
-import {Vector3} from 'three/webgpu'
+import {CylinderGeometry,Mesh,MeshStandardNodeMaterial,Vector3} from 'three/webgpu'
 import {local,type Grid} from '../terrain/grid.ts'
 import {Detail} from './detail.ts'
+import {oldenburg} from './oldenburg.ts'
 
 // Chainage runs north from the apron to the ferry berth. Centreline traced
 // from the 2023 SWCM orthophoto. Dimensions from Grimes & Hearn, fig. 4.
@@ -71,5 +72,37 @@ export function landingJetty(grid:Grid){
   }
   post(fittings,2.6,89.6,.12,1,5,0xf0eee0)
   post(fittings,2.6,89.6,.25,4.3,4.9,0xba4332)
-  return {structure:solid.finish(),details:fittings.finish()}
+  const structure=solid.finish(),details=fittings.finish()
+  const ship=oldenburg()
+  for(const mesh of [ship.hull,ship.details]){
+    mesh.position.copy(at(-8.43,66,0))
+    mesh.rotation.y=-angle
+  }
+  structure.add(ship.hull)
+  details.add(ship.details)
+
+  const rope=new CylinderGeometry(.043,.043,1,6)
+  const fibre=new MeshStandardNodeMaterial({color:0xc7ad7e})
+  const vertical=new Vector3(0,1,0)
+  const lines=[[16.8,2,44.15],[-18,3,89.15]].map(([z,u,s])=>{
+    const line=new Mesh(rope,fibre)
+    details.add(line)
+    return {line,shipEnd:at(-8.43+u,66-z,3.8),pierEnd:at(-3,s,deck(s)+.35)}
+  })
+  let previous=NaN
+  function setLevel(level:number){
+    if(level===previous)return
+    previous=level
+    ship.hull.position.y=ship.details.position.y=level
+    for(const {line,shipEnd,pierEnd} of lines){
+      shipEnd.y=level+3.8
+      line.position.lerpVectors(shipEnd,pierEnd,.5)
+      const span=new Vector3().subVectors(shipEnd,pierEnd)
+      line.scale.y=span.length()
+      line.quaternion.setFromUnitVectors(vertical,span.normalize())
+    }
+    structure.updateMatrixWorld()
+  }
+  setLevel(0)
+  return {structure,details,setLevel}
 }

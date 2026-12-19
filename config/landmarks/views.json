@@ -145,6 +145,15 @@
     "reference": "https://lfs-resources.s3.eu-west-2.amazonaws.com/ar49/LFS_Annual_Report_Vol_49_Part_12.pdf"
   },
   {
+    "id": "oldenburg",
+    "name": "MS Oldenburg",
+    "easting": 214502,
+    "northing": 143809,
+    "focusElevation": 6,
+    "offset": [-36, 9, 16],
+    "reference": "https://commons.wikimedia.org/wiki/File:MS_Oldenburg_at_Lundy_Island_-_17_March_2013_-_(1).jpg"
+  },
+  {
     "id": "castle",
     "name": "Marisco Castle",
     "easting": 214143,

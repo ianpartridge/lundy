@@ -158,8 +158,10 @@ export function buildingSite(survey:Survey,grid:Grid,map:T.Texture,stone:T.Textu
     facades.add(facadeGeometry(survey,grid,site))
   }
   if(site&&(site.ruins||site.site==='castle'))solid.add(masonry(grid,site,stone))
+  let setLevel:((level:number)=>void)|undefined
   if(site?.site==='landing'){
-    const {structure,details}=landingJetty(grid)
+    const {structure,details,setLevel:update}=landingJetty(grid)
+    setLevel=update
     solid.add(structure)
     facades.add(details)
   }
@@ -175,7 +177,7 @@ export function buildingSite(survey:Survey,grid:Grid,map:T.Texture,stone:T.Textu
     ray.ray.origin.set(x,200,z)
     return ray.intersectObject(solid,true)[0]?.point.y??0
   }
-  return {group,facades,clearance}
+  return {group,facades,clearance,setLevel}
 }
 
 export async function loadBuildings(grid:Grid){
@@ -200,5 +202,5 @@ export async function loadBuildings(grid:Grid){
     for(const site of sites)site.facades.visible=value
   }
   const count=village.survey.parts.length+island.survey.reduce((n,s)=>n+s.parts.length+(s.light?1:0)+(s.ruins?.length??0),0)
-  return {group,showFacades,clearance,count}
+  return {group,showFacades,clearance,count,setLevel:sites.find(s=>s.setLevel)?.setLevel}
 }

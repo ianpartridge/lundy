@@ -100,7 +100,7 @@ async function start(){
  const jump=()=>{
    const {name,easting:e,northing:n,offset:[dx,dy,dz]}=views[places.selectedIndex]
    const [x,z]=local(terrain.g,e,n)
-   orbit.target.set(x,terrain.baseGround(x,z)+(views[places.selectedIndex].focusHeight??0),z)
+   orbit.target.set(x,views[places.selectedIndex].focusElevation??terrain.baseGround(x,z)+(views[places.selectedIndex].focusHeight??0),z)
    const overview=name==='Island overview'
    fog.density=overview ? 0.000014 : 0.000062
    const framing=overview?Math.max(1,1.4*innerHeight/innerWidth):1
@@ -185,6 +185,7 @@ async function start(){
    const {level,settled}=tide(dt)
    ocean.setLevel(level,settled)
    terrain.waterLevel.value=level
+   buildings?.setLevel?.(level)
    terrain.detail?.update(camera.position)
    const {x,z}=camera.position
    if(facades.value!=='off'&&!buildings&&!loadingBuildings)void requestBuildings()
