@@ -19,6 +19,53 @@ Open [the viewer](http://127.0.0.1:5173/). All scene data ships in `public/terra
 
 Use [clean output](http://127.0.0.1:5173/?clean), [fixed water time](http://127.0.0.1:5173/?static) or [forced WebGL 2](http://127.0.0.1:5173/?webgl). Combine query flags with `&`.
 
+## Publish manually to GitHub Pages
+
+The [live atlas](https://ianpartridge.github.io/lundy/) serves the root of `gh-pages`. Pushing `main` saves the source only. To publish from Terminal, run these commands from the repository root with GitHub write access. Start on `main` with your source changes committed. Check that `git status --short` shows no pending changes to the viewer or its public data.
+
+```sh
+git status --short
+git pull --ff-only origin main &&
+git fetch origin gh-pages:refs/remotes/origin/gh-pages &&
+npm ci &&
+npm test &&
+npm run build -- --base=/lundy/ &&
+touch dist/.nojekyll &&
+git push origin main
+```
+
+Continue only if all commands succeeded. The trailing slash in `/lundy/` keeps asset URLs under the project site. The following block stages only the contents of `dist/` in a temporary Git index. Paste the entire block including the parentheses so the temporary index stays local to the subshell.
+
+```sh
+(
+  set -e
+  temp=$(mktemp -d)
+  export GIT_INDEX_FILE="$temp/pages.index"
+  git read-tree origin/gh-pages
+  git --work-tree="$PWD/dist" add -f -A -- .
+  git diff --cached --stat origin/gh-pages
+  if git diff --cached --quiet origin/gh-pages; then
+    echo "Already up to date"
+    exit 0
+  fi
+  printf 'Publish these changes? [y/N] '
+  read -r answer
+  [ "$answer" = y ] || exit 0
+  tree=$(git write-tree)
+  release=$(git commit-tree "$tree" -p origin/gh-pages -m "Deploy Lundy from $(git rev-parse --short HEAD)")
+  git push origin "${release}:refs/heads/gh-pages"
+)
+```
+
+Review the file list before typing `y`. Stop if you see unexpected deletions. If Git rejects a push because the remote changed, fetch and review the new commits before rebuilding. Avoid force-pushing.
+
+Wait for [Pages deployment](https://github.com/ianpartridge/lundy/actions) to finish, then reload the [live atlas](https://ianpartridge.github.io/lundy/) with **Command–Shift–R**. To check the deployed JavaScript filename, compare the two lines printed below.
+
+```sh
+grep -o 'index-[A-Za-z0-9_-]*\.js' dist/index.html
+curl -fsSL https://ianpartridge.github.io/lundy/ | grep -o 'index-[A-Za-z0-9_-]*\.js'
+```
+
 ## Rebuild or validate
 
 ```sh
