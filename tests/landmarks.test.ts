@@ -45,7 +45,7 @@ test('landmark geometry is finite, including roofless ruins, and tower clearance
     const {group,facades,clearance}=buildingSite(site,grid,map,stone,site)
     const bounds=new Box3().setFromObject(group)
     assert(!bounds.isEmpty(),site.site)
-    assert(bounds.min.y>0 && bounds.max.y<180,site.site)
+    assert((site.site==='landing'?bounds.min.y===-6:bounds.min.y>0) && bounds.max.y<180,site.site)
     group.traverse(mesh=>{
       if(!(mesh instanceof Mesh))return
       const {normal,position,uv}=mesh.geometry.attributes
@@ -55,6 +55,12 @@ test('landmark geometry is finite, including roofless ruins, and tower clearance
       for(let j=0;j<normal.count;j+=3)assert(n.fromBufferAttribute(normal,j).lengthSq()>.99,site.site+' triangle '+j/3)
     })
     facades.visible=false
+    if(site.site==='landing'){
+      const height=(e:number,n:number)=>clearance(...local(grid,e,n))
+      assert(Math.abs(height(214509,143775)-5.8)<.05)
+      assert(Math.abs(height(214511,143832)-1.1)<.05)
+      assert.equal(height(214520,143775),0)
+    }
     if(site.light){
       const {e,n,h,ground,observed}=site.light
       assert(Math.abs(ground+h-observed)<2,site.site)

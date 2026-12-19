@@ -29,7 +29,7 @@ At a static 0 m ODN sea level, the emerged DTM defines the visible coast. Sample
 
 ## References for modelling
 
-The viewer’s site anchors use published grid references. An NGR for a listed site can lie away from the centre of the particular structure. The Battery records differ by about 100 m, and the Landing Bay anchor is a recorded diving-beach jetty site. Verify the intended fog battery structure and modern ferry jetty against footprints before placing hero geometry. [Viewpoint configuration and source per site](../config/landmarks/views.json)
+The viewer’s site anchors use published grid references. An NGR for a listed site can lie away from the centre of the particular structure. The Battery records differ by about 100 m. Landing Bay now targets the modern ferry jetty traced from the 2023 SWCM aerial imagery. The deck, slope and pile spacing follow [Grimes and Hearn’s design description](https://lfs-resources.s3.eu-west-2.amazonaws.com/ar49/LFS_Annual_Report_Vol_49_Part_12.pdf). The shore connection, fittings and exact heights are approximate. [Viewpoint configuration and source per site](../config/landmarks/views.json)
 
 | Subject | Architectural work to undertake | Reference |
 |---|---|---|

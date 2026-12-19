@@ -1,3 +1,4 @@
+import {landingJetty} from './jetty.ts'
 import * as T from 'three/webgpu'
 import {local,type Grid} from '../terrain/grid.ts'
 
@@ -149,6 +150,11 @@ export function buildingSite(survey:Survey,grid:Grid,map:T.Texture,stone:T.Textu
     facades.add(facadeGeometry(survey,grid,site))
   }
   if(site&&(site.ruins||site.site==='castle'||site.site==='tibbetts'))solid.add(masonry(grid,site,stone))
+  if(site?.site==='landing'){
+    const {structure,details}=landingJetty(grid)
+    solid.add(structure)
+    facades.add(details)
+  }
   if(site?.light){
     const batch=new Detail()
     beacon(batch,grid,site.light,site.site==='old',false)

@@ -105,16 +105,16 @@
   {
     "id": "landing",
     "name": "Landing Bay",
-    "easting": 214522,
-    "northing": 143724,
-    "focusHeight": 3,
+    "easting": 214509,
+    "northing": 143777,
+    "focusHeight": 8,
     "offset": [
-      -27,
-      8,
-      4
+      84,
+      40,
+      -67
     ],
     "landmark": true,
-    "reference": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104986"
+    "reference": "https://lfs-resources.s3.eu-west-2.amazonaws.com/ar49/LFS_Annual_Report_Vol_49_Part_12.pdf"
   },
   {
     "id": "castle",
