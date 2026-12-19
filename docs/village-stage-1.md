@@ -1,6 +1,6 @@
 # Village trial
 
-This local branch adds 63 roof sections, including attached wings and small outbuildings. Open `/?view=village` or use the Viewpoint menu. The other shortcuts are `?view=tavern`, `?view=farm` and `?view=church`. Toggle **Buildings on** to compare from the same camera or append `&buildings=off` to start without geometry. Aerial photography shows existing shadows in both views.
+This local branch adds 63 roof sections, including attached wings and small outbuildings. Open `/?view=village` or use the Viewpoint menu. The other shortcuts are `?view=tavern`, `?view=farm` and `?view=church`. Select **None** under Buildings to compare from the same camera or append `&buildings=off` to start without geometry. Aerial photography shows existing shadows in both views.
 
 ## Reversibility
 

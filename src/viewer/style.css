@@ -51,7 +51,24 @@ summary { cursor: pointer }
 
 .heading .kicker { color: inherit; font-weight: 600; }
 
-#buildings { align-self:end; min-width:100px; height:36px }
-#buildings[aria-pressed=true] { background:#ffce81;color:#17353d;border-color:#ffce81 }
 @media(max-width:1010px){.dock{flex-wrap:wrap;gap:7px}.dock label{font-size:10px}#mapbox{bottom:160px}}
 .status button[aria-expanded=true] { color: #ffce81 }
+
+#restore-hint {
+  position: absolute;
+  bottom: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  text-align: center;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #17353de8;
+  pointer-events: none;
+  animation: fade-hint 3s forwards;
+}
+@keyframes fade-hint {
+  0%, 80% { opacity: 1 }
+  100% { opacity: 0 }
+}

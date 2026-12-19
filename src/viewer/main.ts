@@ -20,8 +20,24 @@ function showPanel(active?:HTMLButtonElement){
 for(const button of panels){
  button.onclick=()=>showPanel(button.getAttribute('aria-expanded')==='true'?undefined:button)
 }
+const hideInterface=el('hide-interface')
+const restoreHint=el('restore-hint')
+const isClean=()=>document.body.classList.contains('clean')
+function setClean(clean:boolean){
+ showPanel()
+ document.body.classList.toggle('clean',clean)
+ restoreHint.hidden=!clean
+ if(!clean)hideInterface.focus({preventScroll:true})
+}
+hideInterface.onclick=()=>setClean(true)
+restoreHint.onanimationend=()=>{restoreHint.hidden=true}
 window.addEventListener('keydown',event=>{
- if(event.key==='Escape'){
+ if(event.repeat||event.metaKey||event.ctrlKey||event.altKey)return
+ if(event.key.toLowerCase()==='h'&&!(event.target instanceof HTMLSelectElement)){
+   setClean(!isClean())
+ }else if(event.key==='Escape'&&isClean()){
+   setClean(false)
+ }else if(event.key==='Escape'){
    document.querySelector<HTMLButtonElement>('.status button[aria-expanded="true"]')?.focus()
    showPanel()
  }
@@ -53,24 +69,18 @@ async function start(){
  scene.add(sky)
  const orbit=new OrbitControls(camera,renderer.domElement)
  orbit.enableDamping=true;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=4;orbit.maxDistance=10000
- const buildingButton=el<HTMLButtonElement>('buildings')
  const facades=el<HTMLSelectElement>('facades')
- if(params.get('stage')==='1')facades.value='1'
+ if(params.get('buildings')==='off')facades.value='off'
+ else if(params.get('stage')==='1')facades.value='1'
  let buildings:Awaited<ReturnType<typeof loadBuildings>>|undefined
- let buildingsEnabled=params.get('buildings')!=='off'
  let loadingBuildings=false
  function showBuildings(){
-   buildingButton.setAttribute('aria-pressed',String(buildingsEnabled))
-   buildingButton.textContent=buildingsEnabled?'Buildings on':'Buildings off'
-   facades.disabled=!buildingsEnabled
    if(buildings){
-     buildings.group.visible=buildingsEnabled
+     buildings.group.visible=facades.value!=='off'
      buildings.showFacades(facades.value==='2')
    }
  }
  facades.onchange=showBuildings
- buildingButton.onclick=()=>{buildingsEnabled=!buildingsEnabled;showBuildings()}
- showBuildings()
  async function requestBuildings(){
    loadingBuildings=true
    try{
@@ -78,8 +88,7 @@ async function start(){
      scene.add(buildings.group);showBuildings()
      document.body.dataset.buildings=String(buildings.count)
    }catch(error){
-     console.error(error);buildingsEnabled=false;showBuildings()
-     buildingButton.textContent='Retry buildings'
+     console.error(error);facades.value='off';showBuildings()
    }finally{loadingBuildings=false}
  }
  const places=el<HTMLSelectElement>('places'),mode=el<HTMLSelectElement>('mode')
@@ -124,8 +133,19 @@ async function start(){
    el('hint').textContent=orbit.enabled?'Drag to orbit · Scroll to approach · Right-drag to pan':'Drag to look · WASD to fly · Q/E down/up · Shift for speed'
  }
  const canvas=renderer.domElement
- canvas.onpointerdown=e=>{if(!orbit.enabled)canvas.setPointerCapture(e.pointerId)}
+ // A tap restores the interface. Ignore camera drags and multi-touch gestures.
+ let tap:PointerEvent|undefined
+ canvas.onpointerdown=e=>{
+   if(!orbit.enabled)canvas.setPointerCapture(e.pointerId)
+   tap=isClean()&&e.isPrimary&&e.button===0?e:undefined
+ }
+ canvas.onpointercancel=()=>{tap=undefined}
+ canvas.onpointerup=e=>{
+   if(tap?.pointerId===e.pointerId&&isClean())setClean(false)
+   tap=undefined
+ }
  canvas.onpointermove=e=>{
+   if(tap&&Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)>5)tap=undefined
    if(orbit.enabled||!e.buttons)return
    const rot=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ')
    rot.y-=e.movementX*.003;rot.x=T.MathUtils.clamp(rot.x-e.movementY*.003,-1.5,1.5);camera.quaternion.setFromEuler(rot)
@@ -161,7 +181,7 @@ async function start(){
    }
    terrain.detail?.update(camera.position)
    const {x,z}=camera.position
-   if(buildingsEnabled&&!buildings&&!loadingBuildings)void requestBuildings()
+   if(facades.value!=='off'&&!buildings&&!loadingBuildings)void requestBuildings()
    camera.position.y=Math.max(camera.position.y,Math.max(buildings?.clearance(x,z)??0,terrain.ground(x,z))+2)
    photos.update(camera)
    ocean.seconds.value=params.has('static')?0:now/1000

@@ -4,7 +4,7 @@ A navigable Three.js survey of Lundy in British National Grid metres. The bundle
 
 ## Buildings
 
-Use **Façades** for architectural details, **Massing** for the underlying shapes and **Buildings off** for the original terrain. Try [Old Light](http://127.0.0.1:5173/?view=old), [the castle gate](http://127.0.0.1:5173/?view=castle) or [the tavern](http://127.0.0.1:5173/?view=pub). Append `&stage=1` or `&buildings=off` for a comparison. The [village notes](docs/village-stage-2.md) and [island notes](docs/island-stage-2.md) describe the reference photographs, estimates, reproduction steps and limitations.
+Use **Façades** for architectural details, **Massing** for the underlying shapes and **None** for the original terrain. Try [Old Light](http://127.0.0.1:5173/?view=old), [the castle gate](http://127.0.0.1:5173/?view=castle) or [the tavern](http://127.0.0.1:5173/?view=pub). Append `&stage=1` or `&buildings=off` for a comparison. The [village notes](docs/village-stage-2.md) and [island notes](docs/island-stage-2.md) describe the reference photographs, estimates, reproduction steps and limitations.
 
 ## Run on macOS
 
@@ -16,6 +16,8 @@ npm run dev -- --port 5173
 ```
 
 Open [the viewer](http://127.0.0.1:5173/). All scene data ships in `public/terrain`. The browser makes no requests to mapping services. Drag to orbit, right-drag to pan and scroll to approach. In Drone mode, drag to look, use WASD to fly, Q/E to descend or climb and left Shift to accelerate. Camera clearance follows the measured terrain. The minimap ring marks the orbit focus or drone position. **Survey notes** shows credits and renderer-tracked resources. **Save still** exports the scene canvas without controls.
+
+Select **Hide interface** or press **H** to hide the title, map and controls. Drag and zoom as usual. Click or tap the view, press **H** again or press **Esc** to bring them back.
 
 Use [clean output](http://127.0.0.1:5173/?clean), [fixed water time](http://127.0.0.1:5173/?static) or [forced WebGL 2](http://127.0.0.1:5173/?webgl). Combine query flags with `&`.
 
