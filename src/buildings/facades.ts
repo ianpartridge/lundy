@@ -47,7 +47,7 @@ export class Face {
     const point=(i:number)=>this.at(x+r*Math.cos(i*Math.PI/16),y+r*Math.sin(i*Math.PI/16),z)
     for(let i=0;i<32;i++)this.batch.tri(this.at(x,y,z),point(i),point(i+1),tint)
   }
-  sash(x:number,y:number,w=1,h=1.2,cols=3,rows=4){
+  sash(x:number,y:number,w=1,h=1.2,cols=3,rows=4,sill=coping){
     this.panel(x,y-.045,w+.15,h+.135,.028,0x514e45,.04)
     this.panel(x,y,w,h,.048,cream)
     this.panel(x,y+.06,w-.13,h-.12,.063,0x233139)
@@ -58,7 +58,7 @@ export class Face {
       this.panel(x,y-.065,w+.09,.062,.105,cream,.108)
       return
     }
-    this.panel(x,y-.12,w+.26,.11,.18,coping,.195)
+    this.panel(x,y-.12,w+.26,.11,.18,sill,.195)
     this.panel(x,y+h+.01,w+.32,.18,.11,stone,.12)
   }
   groundAt(x:number){

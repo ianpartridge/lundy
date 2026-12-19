@@ -9,6 +9,7 @@ type Light={e:number;n:number;r:number;h:number;ground:number;observed:number}
 type Ruin={name:string;points:[number,number][];grade:number[][]}
 export type Site=Survey & {site:string;light?:Light;ruins?:Ruin[]}
 const white=0xf5f5ec,green=0x154d40,iron=0x333939,granite=0x998f7f,trim=0xb9b29e
+const trinityGreen=0x439477,plinthHeight=.6
 const tau=Math.PI*2
 const up=new T.Vector3(0,1,0)
 
@@ -37,7 +38,8 @@ export function beacon(batch:Detail,grid:Grid,light:Light,old:boolean,details:bo
   }
   const width=(y:number)=>r+(neck-r)*y/deck
   if(!details){
-    ring(-2,1.05,r+.19,r+.19,shell)
+    if(!old)ring(-2,plinthHeight,r+.19,r+.19,trinityGreen)
+    ring(old?-2:plinthHeight,1.05,r+.19,r+.19,shell)
     ring(1,1.28,r+.19,width(1.28),edge)
     for(let j=0;j<courses;j++){
       const y=deck*j/courses,t=deck*(j+1)/courses
@@ -208,19 +210,22 @@ export function masonry(grid:Grid,site:Site,map:T.Texture){
 // The patterns are read left to right looking at each wall from outdoors.
 export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
   const l=f.length,h=f.height,m=l/2,name=p.name
+  const station=name.startsWith('North ')||name.startsWith('South ')
+  const sill=station?trinityGreen:undefined
   const pattern=(s:string,base=.92)=>{
     for(let j=0;j<s.length;j++){
       const x=l*(j+.5)/s.length
-      if(s[j]==='w')f.sash(x,base,Math.min(1.02,l/s.length*.62),1.32,3,4)
-      if(s[j]==='d')f.door(x,1,2.1,green)
-      if(s[j]==='s')f.sash(x,base,.68,.77,2,2)
+      if(s[j]==='w')f.sash(x,base,Math.min(1.02,l/s.length*.62),1.32,3,4,sill)
+      if(s[j]==='d')f.door(x,1,2.1,station?trinityGreen:green)
+      if(s[j]==='s')f.sash(x,base,.68,.77,2,2,sill)
     }
   }
-  if(name.startsWith('North ')||name.startsWith('South ')){
+  if(station){
     const slope=p.kind==='lean'?[p.rise,p.rise,0,0]:[0,0,0,0]
     const j=(i+1)%4
     const a=f.at(0,h+slope[reverse?i:j],.012),b=f.at(l,h+slope[reverse?j:i],.012)
     f.batch.quad(f.at(0,-2.5,.012),f.at(l,-2.5,.012),b,a,white)
+    f.panel(m,-1.5,l,1.5+plinthHeight,.024,trinityGreen)
     if(p.kind==='lean')return
     if(p.kind==='gable'&&i%2)f.batch.tri(a,b,f.at(m,h+p.rise,.012),white)
     if(p.kind==='flat'){
@@ -228,11 +233,10 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
       f.band(h-.28,.16,0xdcdfd9)
       f.band(h+.21,.09,white)
     }
-    f.panel(m,-.5,l,.8,.04,0x919995)
     if(name.endsWith('keepers'))pattern(i%2?'wwww':'w-w')
     else if(name.endsWith('engine'))pattern(i%2?'wd':i===0?'wsw':'wdw')
-    else if(name.endsWith('porch')&&i===2)f.door(m,1,2,green)
-    else if(name==='South shelter'&&i===1)f.door(m,1.8,2.22,green)
+    else if(name.endsWith('porch')&&i===2)f.door(m,1,2,trinityGreen)
+    else if(name==='South shelter'&&i===1)f.door(m,1.8,2.22,trinityGreen)
     return
   }
   if(name==='Time hut'){
