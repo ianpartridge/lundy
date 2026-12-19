@@ -28,6 +28,34 @@
     "id": "fog",
     "alias": "battery",
     "name": "The Battery",
+    "easting": 212777,
+    "northing": 144888,
+    "focusHeight": 1,
+    "offset": [-23, 32, -43],
+    "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1016038",
+    "landmark": true
+  },
+  {
+    "id": "gun-house",
+    "name": "Battery gun house",
+    "easting": 212756,
+    "northing": 144878,
+    "focusHeight": 1,
+    "offset": [11, 7, 7],
+    "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1104917"
+  },
+  {
+    "id": "battery-cottages",
+    "name": "Battery cottages",
+    "easting": 212797,
+    "northing": 144896,
+    "focusHeight": 1,
+    "offset": [2, 10, -19],
+    "reference": "https://historicengland.org.uk/listing/heritage-gateway/results/record/c39bc47e-3b72-4a06-9863-681629e456a2/MDV45901"
+  },
+  {
+    "id": "battery-cliffs",
+    "name": "Battery Point offshore",
     "easting": 212851,
     "northing": 144912,
     "offset": [

@@ -1,4 +1,16 @@
-# Battery Point west-cliff comparison
+# The fog battery at Battery Point
+
+[Whole site](../output/battery/site-0.jpg) · [Gun house](../output/battery/site-1.jpg) · [Cottages](../output/battery/site-2.jpg)
+
+The [Three.js model](../src/buildings/battery.ts) depicts the ruins. The 2023 SWCM orthophoto at 10 cm per pixel gives the building axes, the projecting porch, the extent of the gun terrace and the diagonal access route. The EA terrain and surface grids give independent checks on levels. The gun room floor sits near 46.4 m ODN, the magazine ridge near 55.3 m and the cottage chimney near 65 m. The 1 m samples do not resolve individual lintels or steps.
+
+* The [gun house listing](https://historicengland.org.uk/listing/the-list/list-entry/1104917) distinguishes the sea-facing port and buttresses from the broad landward entrance. [Robert Irving’s photograph](https://lundympa.org.uk/images/basic-pages/The_Fog_Battery_Lundy_IMG2945_Robert_Irving.jpg) shows the shallow gable, square side opening and corroded gun. The floor, tracks and timber jambs follow the [National Trust survey](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104421). Both guns are modelled following the [scheduled monument description](https://historicengland.org.uk/listing/the-list/list-entry/1016038). The south gun is clearer in the imagery. The north carriage is inferred by symmetry.
+* The original magazine trace covers the eastern privies. The [listing](https://historicengland.org.uk/listing/the-list/list-entry/1326648) identifies three doors across two gables. The [National Trust record](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA100821) describes a pitched exterior over a brick vault with missing slates. The neighbouring privies remain open.
+* The [cottages record](https://historicengland.org.uk/listing/heritage-gateway/results/record/c39bc47e-3b72-4a06-9863-681629e456a2/MDV45901) and [National Trust photograph](https://nt.global.ssl.fastly.net/binaries/content/gallery/website/national/regions/devon/places/lundy/library/built-heritage-history-and-collections/remains-of-cottages-beside-the-old-battery-lundy-devon.jpg) informed the shared porch with side entries, recessed end rooms, central stack and surviving gables.
+
+Opening dimensions, stair count, wall thicknesses, masonry colours and gun profiles are estimates. The terrain still contains photographic shadows and softened cliff edges. The earlier comparison images and film below document the terrain experiment and predate this reconstruction.
+
+## Earlier west-cliff comparison
 
 Open the [wipe comparison](../output/battery/compare.html) directly in a browser or through [the local Vite server](http://127.0.0.1:5173/output/battery/compare.html). Use the slider or drag across the picture. The [matched flight](../output/battery/pass.mp4) covers a 36 m lateral camera path at 6 m/s, with the original Battery viewpoint at the midpoint. Each panel contains a 960 × 540 render. Both sides use identical times at 30 fps. The finished MP4 decoded as 180 frames in 6.00 s.
 

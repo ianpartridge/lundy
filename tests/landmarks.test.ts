@@ -72,3 +72,15 @@ test('landmark geometry is finite, including roofless ruins, and tower clearance
   }
   stone.dispose();map.dispose()
 })
+
+test('Battery retains open rooms, vaulted magazine and raised central chimney',()=>{
+  const site=sites.find(s=>s.site==='fog')!
+  const {clearance}=buildingSite(site,grid,new Texture(),new Texture(),site)
+  const height=(e:number,s:number)=>clearance(...local(grid,site.west+e,site.north-s))
+  const within=(y:number,lo:number,hi:number)=>assert(y>=lo&&y<=hi,`${y} outside ${lo}–${hi}`)
+  within(height(26.9,51.2),46,47) // gun room floor
+  within(height(40.5,40.1),55,55.5) // magazine ridge
+  within(height(43.1,39.5),52,53) // uncovered privy
+  assert.equal(height(64.5,34.5),0) // open west cottage above bare terrain
+  within(height(67.67,35.04),64.8,65.2)
+})

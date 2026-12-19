@@ -12,7 +12,7 @@ try{
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  await page.goto('http://127.0.0.1:5173/?static'+(mode==='before'?'&terrain=base':'&terrain=battery'))
  await page.waitForSelector('body[data-ready]',{timeout:90000})
- await page.locator('#places').selectOption({label:'The Battery'})
+ await page.locator('#places').selectOption({label:'Battery Point offshore'})
  await page.evaluate(()=>document.body.classList.add('clean'))
  await page.waitForTimeout(1600)
  if(errors.length)throw Error(errors.join('\n'))

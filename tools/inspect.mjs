@@ -24,7 +24,7 @@ try{
  }))
  const stats=await page.locator('#stats').textContent()
  await page.screenshot({path:'output/previews/'+id+'-viewer.jpg',quality:91})
- await page.locator('#places').selectOption({label:'The Battery'})
+ await page.locator('#places').selectOption({label:'Battery Point offshore'})
  await page.evaluate(()=>document.body.classList.add('clean'))
  await page.waitForTimeout(400)
  await page.screenshot({path:'output/previews/'+id+'-cliffs.jpg',quality:92})

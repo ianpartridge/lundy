@@ -162,7 +162,7 @@ async function start(){
    const a=document.createElement('a');a.download='Lundy-terrain.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})}
  function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
  window.addEventListener('resize',resize);resize()
- if(params.has('capturePass') && places.value==='The Battery'){
+ if(params.has('capturePass') && places.value==='Battery Point offshore'){
    const setPose=batteryPass(camera,orbit.target.clone())
    // Capture synchronously at a supplied time, without advancing OrbitControls.
    Object.assign(window,{renderBatteryFrame:(seconds:number)=>{

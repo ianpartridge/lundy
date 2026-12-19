@@ -1,3 +1,4 @@
+import {battery} from './battery.ts'
 import * as T from 'three/webgpu'
 import {local,type Grid} from '../terrain/grid.ts'
 import type {Part,Survey} from './village.ts'
@@ -144,10 +145,10 @@ export function masonry(grid:Grid,site:Site,map:T.Texture){
     const at=(j:number)=>new T.Vector3(x+23.93+10.02*Math.cos(j*tau/64),0,z+21.55+10.02*Math.sin(j*tau/64))
     for(let j=0;j<64;j++)if(j!==2&&j!==3)wall(at(j-.025),at(j+1.025),.46,134.1,136.94)
   }
-  for(const ruin of site.ruins??[]){
+  if(site.site==='fog')battery(batch,site,x,z)
+  else for(const ruin of site.ruins??[]){
     const pts=ruin.points.map(([a,b])=>new T.Vector3(x+a,0,z+b))
-    const cottages=ruin.name==='Battery cottages',gun=ruin.name==='Gun house'
-    const height:Record<string,number>={'Battery cottages':2.45,'Battery magazine':1.53,'Gun house':2.95,'Quarter Wall range':1.1,'Quarter Wall yard':.62,Hospital:1.54}
+    const height:Record<string,number>={'Quarter Wall range':1.1,'Quarter Wall yard':.62,Hospital:1.54}
     const ht=height[ruin.name]
     function run(a:V,b:V,g:number[],edge:number){
       const dir=b.clone().sub(a).normalize()
@@ -159,15 +160,11 @@ export function masonry(grid:Grid,site:Site,map:T.Texture){
         return T.MathUtils.lerp(g[j],g[j+1]??g[j],i-j)
       }
       function high(t:number){
-        const centre=1-Math.abs(2*t-1)
-        if(edge===-1)return base(t)+ht+centre*1.83
-        return base(t)+ht+.08*Math.sin(t*len*4.7)+.06*Math.cos(t*len*2.8)+(gun&&edge%2?centre*.37:0)
+        return base(t)+ht+.08*Math.sin(t*len*4.7)+.06*Math.cos(t*len*2.8)
       }
       for(let j=0;j<count;j++){
         const i=j/count,k=(j+1)/count,t=(i+k)/2
-        const gate=cottages?edge===0&&[.21,.79].some(u=>Math.abs(t-u)*len<.55):
-          gun?edge===1&&Math.abs(t-.5)*len<.65:edge===2&&Math.abs(t-.5)*len<.53
-        const window=cottages&&edge===0&&[.36,.64].some(u=>Math.abs(t-u)*len<.46)
+        const gate=edge===2&&Math.abs(t-.5)*len<.53
         const block=(low:(v:number)=>number,top:(v:number)=>number)=>{
           const a=p(i,1,top(i)),b=p(k,1,top(k)),c=p(k,-1,top(k)),d=p(i,-1,top(i))
           const e=p(i,1,low(i)),f=p(k,1,low(k)),u=p(k,-1,low(k)),v=p(i,-1,low(i))
@@ -175,30 +172,18 @@ export function masonry(grid:Grid,site:Site,map:T.Texture){
           batch.quad(e,f,b,a,granite);batch.quad(u,v,d,c,granite)
           batch.quad(v,e,a,d,granite);batch.quad(f,u,c,b,granite)
         }
-        if(!gate)block(v=>base(v)-1.25,window?v=>base(v)+.79:high)
-        if((gate||window)&&ht>2.1)block(v=>base(v)+1.97,high)
-      }
-      if(edge===-1){
-        const top=base(.5)+ht+1.36
-        for(let j=0;j<4;j++){
-          const d=(j<2 ? .61 : .42)/len,y=top+j*.56
-          const colour=j===3?0xca7650:granite
-          const corners=[p(.5-d,1.43,y),p(.5+d,1.43,y),p(.5+d,-1.43,y),p(.5-d,-1.43,y)]
-          const cap=corners.map(v=>v.clone().addScaledVector(up,.56))
-          batch.quad(cap[0],cap[1],cap[2],cap[3],colour)
-          corners.forEach((v,i)=>batch.quad(v,corners[(i+1)%4],cap[(i+1)%4],cap[i],colour))
-        }
+        if(!gate)block(v=>base(v)-1.25,high)
       }
     }
     pts.forEach((p,i)=>{
       if(ruin.name!=='Quarter Wall yard'||i!==3)run(p,pts[(i+1)%4],ruin.grade[i],i)
     })
-    const partitions=cottages?[.19,.5,.81]:ruin.name==='Quarter Wall range'?[.16,.46,.55,.7,.84]:[]
+    const partitions=ruin.name==='Quarter Wall range'?[.16,.46,.55,.7,.84]:[]
     for(const t of partitions){
-      const edge=cottages?0:1
+      const edge=1
       const a=pts[edge].clone().lerp(pts[edge+1],t),b=pts[(edge+3)%4].clone().lerp(pts[edge+2],t)
       const sample=(i:number,v:number)=>ruin.grade[i][Math.round(v*(ruin.grade[i].length-1))]
-      run(a,b,[sample(edge,t),sample(edge+2,1-t)],cottages&&t===.5?-1:4)
+      run(a,b,[sample(edge,t),sample(edge+2,1-t)],4)
     }
   }
   const mesh=batch.finish()

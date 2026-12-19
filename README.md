@@ -126,7 +126,7 @@ The present implementation covers the terrain and Stage 2 building trial. The fi
 
 ## Battery west-cliff pass
 
-[Compare the 1080p stills](output/battery/compare.html) or [play the matched six-second flight](output/battery/pass.mp4). The [native Battery view](http://127.0.0.1:5173/?view=battery) opens on the 1 m patch. [Survey details, image credits and reproduction commands](docs/battery.md)
+[Compare the 1080p stills](output/battery/compare.html) or [play the matched six-second flight](output/battery/pass.mp4). Explore [the Battery](http://127.0.0.1:5173/?view=battery), [gun house](http://127.0.0.1:5173/?view=gun-house) and [cottages](http://127.0.0.1:5173/?view=battery-cottages). The [offshore view](http://127.0.0.1:5173/?view=battery-cliffs) preserves the comparison camera. [Survey details, image credits and reproduction commands](docs/battery.md)
 
 ## Full-island native LiDAR
 
