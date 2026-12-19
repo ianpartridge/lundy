@@ -10,7 +10,7 @@ The 2023 overhead imagery supplies the roofs. The LiDAR provides ground and buil
 | --- | --- | --- |
 | Marisco Tavern, green side | [Geograph 7208582](https://www.geograph.org.uk/photo/7208582) | Two doorways, unevenly spaced windows, lamps, notice board and projecting wing. |
 | Shop range | [Geograph 3113855](https://www.geograph.org.uk/photo/3113855) | Six shallow brick arches and stone piers. The three bays per roof section and simplified dark doors are estimates. |
-| St Helen’s | [Historic England 1104955](https://historicengland.org.uk/listing/the-list/list-entry/1104955) and [south elevation](https://www.geograph.org.uk/photo/4429416) | Clock and niche over the entrance, paired belfry openings, battlements, nave and chancel windows. Tracery and turret are simplified. |
+| St Helen’s | [Historic England 1104955](https://historicengland.org.uk/listing/the-list/list-entry/1104955), [entrance and west end](https://www.geograph.org.uk/photo/7208774), [north elevation](https://tripbucket.com/dreams/dream/visit-st-helens-church-lundy-island-england/), [vestry and stair](https://www.geograph.org.uk/photo/4424467), [restored south and east elevations](https://www.mannwilliams.co.uk/projects/st-helens-church) | The model shows the church after the 2017 repairs. See the reconstruction notes below. |
 | Old House | [National Trust MNA104962](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104962) | Sash patterns, stone courses and chimney stacks. The front is modelled flat and the opposite elevation repeats the main arrangement. |
 
 ## Additional elevations
@@ -36,3 +36,11 @@ The remaining cottages, sheds, farm buildings and obscured elevations use inferr
 Edit the individual wall patterns in `src/buildings/facades.ts`. Wall coordinates run left to right viewed from outdoors. The survey generator in `tools/geoprocessing/village.py` samples terrain half a metre outside each wall at roughly metre intervals, relative to the section's ground datum. Changing the façade layout alone requires no survey rebuild. All details share one opaque mesh and material.
 
 Run `npm test`, `.venv/bin/python -m unittest discover -s tests` and `npm run build`. Serve the build on port 4296 and run `node tools/inspect-village.mjs` to capture comparisons and close views in `output/village-stage-2`. Run `node tools/inspect-village.mjs --elevations` for the eight additional views. Set VIEWER_URL to use another server and PREVIEWS to override the output directory.
+
+## St Helen’s Church
+
+Directions follow the church axis. The west gable faces roughly northwest. The [Lundy Field Society report for 2017](https://lfs-resources.s3.amazonaws.com/ar67/LFS_Annual_Report_Vol_67.pdf#page=15) records reinstatement of the east window. The rectangular opening in the earlier vestry photograph predates that work. The restoration photograph supplies the three lights and tracery, stepped sill, grouped south chancel lancets, buttress and rainwater pipes.
+
+The north wall has two nave windows between the tower and vestry, while the south has three. The west end has paired lancets, a rose and three narrow vents. The tower entrance has a gated arch, figure niche and clock in a diamond surround. The stair occupies part of the east belfry wall, leaving a single opening there.
+
+`src/buildings/church.ts` adjusts the roof traces for the lean-to porch, tower junction and raised stair in both viewing modes. The roof slopes use the village aerial imagery in both modes. The façade layer adds ridge tiles and stone copings. Turret height, opening dimensions, steps and mouldings are estimated from photographs. The niche carving, gargoyles, glass and tracery are simplified. The clock hands show a fixed illustrative time.

@@ -1,3 +1,4 @@
+import {church,churchPart,churchRidge} from './church.ts'
 import {Detail} from './detail.ts'
 import {islandWall,islandRidge,beacon,type Site} from './landmarks.ts'
 import * as T from 'three/webgpu'
@@ -82,92 +83,6 @@ export class Face {
     this.panel(x,y+.3,.32,.09,.39,wood,.31)
     this.panel(x,y-.05,.29,.065,.38,wood,.3)
   }
-  // Pointed head with concentric stone reveals.
-  lancet(x:number,y:number,w:number,h:number,z=.08,fill=0x243337){
-    const spring=y+h-w*.85
-    for(const [pad,ink,distance] of [[.14,coping,z],[.07,0x55524b,z+.018],[0,fill,z+.036]]){
-      this.panel(x,y,w+pad*2,spring-y+.015,distance,ink)
-      for(const side of [-1,1]){
-        const point=(t:number)=>this.at(x+side*(w/2+pad)*(1-t*t),spring+(w*.85+pad)*t,distance)
-        for(let i=0;i<8;i++){
-          const a=point(i/8),b=point((i+1)/8)
-          this.batch.tri(this.at(x,spring,distance),side>0?a:b,side>0?b:a,ink)
-        }
-      }
-    }
-  }
-  gothic(x:number,y:number,w:number,h:number,bells=false){
-    this.lancet(x,y,w,h)
-    for(const sign of [-1,1]){
-      const pos=x+sign*w*.23
-      this.lancet(pos,y,w*.35,h*.78,.145,bells?0x191c1c:0x34454a)
-      if(bells){
-        for(let i=0;i<7;i++)this.panel(pos,y+.11+i*h*.088,w*.34,.1,.235,0x655f54,.08)
-      }else{
-        for(let i=1;i<4;i++)this.panel(pos,y+i*h*.16,w*.35,.04,.2,dark)
-      }
-    }
-    this.panel(x,y,.12,h*.68,.22,stone,.12)
-    this.disk(x,y+h*.81,w*.115,.19,coping)
-    this.disk(x,y+h*.81,w*.075,.205,dark)
-    this.panel(x,y-.16,w+.52,.16,.26,coping,.28)
-  }
-  clock(x:number,y:number){
-    this.disk(x,y,1.08,.09,coping);this.disk(x,y,.97,.11,0x202825)
-    for(let i=0;i<12;i++){
-      const t=i*Math.PI/6
-      this.disk(x+.81*Math.sin(t),y+.81*Math.cos(t),.055,.13,0xe4d1a0)
-    }
-    this.panel(x,y,.052,.68,.16,cream)
-    this.panel(x+.22,y-.028,.47,.056,.17,cream)
-    this.disk(x,y,.09,.19,coping)
-  }
-}
-
-function tower(f:Face,edge:number,stair:boolean){
-  const mid=f.length/2,h=stair?20.45:f.height+.65
-  if(stair)f.panel(mid,f.height-.1,f.length,h-f.height+.1,0,0x928d80,f.length/2)
-  f.band(h-.22,.23)
-  const count=stair?2:5
-  for(let i=0;i<count;i++){
-    const x=.21+i*(f.length-.42)/(count-1)
-    f.panel(x,h-.02,.48,.58,.045,stone,.44)
-    f.panel(x,h+.54,.55,.095,.08,coping,.52)
-  }
-  if(stair){
-    for(const y of [4,8,12,16])f.panel(mid,y,.17,.84,.04,dark)
-    return
-  }
-  for(const y of [6.6,12.1,h-1.3])f.band(y,.2)
-  f.gothic(mid,13.1,2.65,4.95,true)
-  if(edge===0){
-    f.lancet(mid,0,2.5,4.4,.13,0x161817)
-    for(let j=-5;j<=5;j++)f.panel(mid+j*.2,0,.1,1.84,.2,wood,.08)
-    f.lancet(mid,4.8,.65,1.35)
-    f.clock(mid,9.4)
-  }else if(edge!==2){
-    f.lancet(mid,9,.5,1.9)
-  }
-}
-
-function church(f:Face,name:string,edge:number){
-  const l=f.length,mid=l/2
-  if(name==='Church tower'||name==='Tower stair'){
-    tower(f,edge,name==='Tower stair');return
-  }
-  if(name==='Vestry porch'){if(edge===0)f.door(mid,.87,1.96);return}
-  f.band(2.04,.13);f.band(f.height-.23,.21)
-  if(name==='St Helen’s nave'){
-    if(edge===2)for(const x of [.16,.5,.84])f.gothic(l*x,2.27,1.66,4.08)
-    if(edge===0)for(const x of [.16,.43])f.gothic(l*x,2.27,1.66,4.08)
-    if(edge===3){
-      for(const sign of [-1,1])f.lancet(mid+sign*.83,2.4,1.04,4.45)
-      f.disk(mid,8.16,1.19,.06,coping);f.disk(mid,8.16,1,.09,0x666358)
-    }
-  }else if(name==='St Helen’s chancel'){
-    if(edge===2){f.gothic(l*.27,2.26,1.42,3.79);f.lancet(l*.76,2.26,.91,3.5)}
-    if(edge===1)f.sash(mid,3.24,2.39,2.86,3,5)
-  }else if(edge===3)f.gothic(mid,2,1.48,3.23)
 }
 
 function tavern(f:Face){
@@ -402,7 +317,7 @@ const secondary:Record<string,string[]>={
 function decorate(f:Face,part:Part,i:number){
   const name=part.name,l=f.length
   if(/^(St Helen|Church tower|Tower stair|Vestry)/.test(name)){
-    church(f,name,i);return
+    church(f,part,i);return
   }
   if(cladElevation(f,part,i))return
   if(i%2===0&&part.kind!=='lean'){
@@ -463,7 +378,8 @@ function decorate(f:Face,part:Part,i:number){
 export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
   const batch=new Detail()
   const [west,top]=local(grid,survey.west,survey.north)
-  for(const part of survey.parts){
+  for(const raw of survey.parts){
+    const part=churchPart(raw)
     if(part.kind==='bay')continue
     const corners=part.points.map(([x,z])=>new T.Vector3(west+x,part.ground,top+z))
     const [a,b,c,d]=corners
@@ -477,6 +393,7 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
     }
     const ridge=new Face(batch,a.clone().lerp(d,.5),b.clone().lerp(c,.5),part.eave-part.ground)
     if(site){islandRidge(ridge,part);continue}
+    churchRidge(ridge,part)
     const h=ridge.height+part.rise
     if(part.name==='Tavern wing')stack(ridge,.47,h)
     if(part.name==='East cottages'){

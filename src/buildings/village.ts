@@ -1,3 +1,4 @@
+import {churchPart} from './church.ts'
 import {landingJetty} from './jetty.ts'
 import * as T from 'three/webgpu'
 import {local,type Grid} from '../terrain/grid.ts'
@@ -71,7 +72,8 @@ class Batch{
 export function villageGeometry(survey:Survey,grid:Grid){
   const roofs=new Batch(),walls=new Batch()
   const [west,top]=local(grid,survey.west,survey.north)
-  for(const part of survey.parts){
+  for(const raw of survey.parts){
+    const part=churchPart(raw)
     const {eave,rise,kind,bottom,offset}=part
     const corners=part.points.map(([x,z])=>new T.Vector3(west+x,eave,top+z))
     const centre=corners.reduce((sum,p)=>sum.add(p),new T.Vector3()).multiplyScalar(.25)
@@ -124,7 +126,8 @@ export function villageGeometry(survey:Survey,grid:Grid){
         roof(b,c,q);perimeter([a,b,c,d,p])
       }else perimeter([a,b,q,c,d,p])
     }else{
-      if(kind==='lean'){a.y+=rise;b.y+=rise}
+      if(part.name==='Vestry porch'){a.y+=rise;d.y+=rise}
+      else if(kind==='lean'){a.y+=rise;b.y+=rise}
       quad(a,b,c,d);perimeter([a,b,c,d])
       if(kind==='tower'){
         // Narrow raised parapet around the flat tower roof.

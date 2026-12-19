@@ -69,3 +69,15 @@ test('wall grades cover each edge and façade triangles are finite and non-degen
   mesh.geometry.dispose()
   mesh.material.dispose()
 })
+
+test('St Helen’s stair rises above the tower and the vestry porch falls away from the vestry',()=>{
+  const roof=(name:string)=>{
+    const parts=survey.parts.filter((p:{name:string})=>p.name===name)
+    const {roofs}=villageGeometry({...survey,parts},grid)
+    return roofs.positions.filter((_,i)=>i%3===1)
+  }
+  assert(Math.max(...roof('Tower stair'))>Math.max(...roof('Church tower')))
+  const porch=roof('Vestry porch')
+  assert.equal(porch.length,6)
+  assert(porch[0]>porch[1] && porch[1]===porch[2] && porch[0]===porch[4])
+})

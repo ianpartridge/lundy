@@ -55,13 +55,13 @@
     "id": "church",
     "alias": "porch",
     "name": "St Helen’s Church",
-    "easting": 213786,
-    "northing": 143962,
+    "easting": 213789,
+    "northing": 143952,
     "focusHeight": 9.5,
     "offset": [
-      19,
-      1,
-      -27
+      28,
+      0,
+      -26
     ],
     "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1104955"
   },
