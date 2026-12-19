@@ -1,3 +1,4 @@
+import {tidePanel} from './tide-panel'
 import {loadBuildings} from '../buildings/village'
 import {batteryPass} from './battery-pass'
 import views from '../../config/landmarks/views.json'
@@ -10,11 +11,12 @@ import {sea} from '../ocean/sea'
 import './style.css'
 
 const el=<E extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as E
-const panels=document.querySelectorAll<HTMLButtonElement>('.status button[aria-controls]')
+const panels=document.querySelectorAll<HTMLButtonElement>('footer button[aria-controls]')
 function showPanel(active?:HTMLButtonElement){
  for(const button of panels){
    el(button.getAttribute('aria-controls')!).hidden=button!==active
    button.setAttribute('aria-expanded',String(button===active))
+   if(button===active&&button.id==='tide')el('close-tide').focus({preventScroll:true})
  }
 }
 for(const button of panels){
@@ -38,7 +40,7 @@ window.addEventListener('keydown',event=>{
  }else if(event.key==='Escape'&&isClean()){
    setClean(false)
  }else if(event.key==='Escape'){
-   document.querySelector<HTMLButtonElement>('.status button[aria-expanded="true"]')?.focus()
+   document.querySelector<HTMLButtonElement>('footer button[aria-expanded="true"]')?.focus()
    showPanel()
  }
 })
@@ -56,7 +58,8 @@ async function start(){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(44,1,1,60000)
  const fog=new T.FogExp2(0xc2ced0)
  scene.background=new T.Color(0xb6cbd0);scene.fog=fog
- const terrain=await loadTerrain(params.get('terrain')==='base'?'base':params.get('terrain')==='battery'?'battery':'island'),ocean=await sea()
+ const terrain=await loadTerrain(params.get('terrain')==='base'?'base':params.get('terrain')==='battery'?'battery':'island'),ocean=sea(terrain.base)
+ const tide=tidePanel()
  const lod=el<HTMLSelectElement>('detail')
  lod.parentElement!.hidden=!terrain.detail
  lod.value=params.get('detail')==='full'?'full':'adaptive'
@@ -179,10 +182,13 @@ async function start(){
      camera.translateX((Number(keys.has('KeyD'))-Number(keys.has('KeyA')))*step)
      camera.position.y+=(Number(keys.has('KeyE'))-Number(keys.has('KeyQ')))*step
    }
+   const {level,settled}=tide(dt)
+   ocean.setLevel(level,settled)
+   terrain.waterLevel.value=level
    terrain.detail?.update(camera.position)
    const {x,z}=camera.position
    if(facades.value!=='off'&&!buildings&&!loadingBuildings)void requestBuildings()
-   camera.position.y=Math.max(camera.position.y,Math.max(buildings?.clearance(x,z)??0,terrain.ground(x,z))+2)
+   camera.position.y=Math.max(camera.position.y,Math.max(level,buildings?.clearance(x,z)??0,terrain.ground(x,z))+2)
    photos.update(camera)
    ocean.seconds.value=params.has('static')?0:now/1000
    renderer.render(scene,camera);count++

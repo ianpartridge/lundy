@@ -35,7 +35,10 @@ export async function loadTerrain(mode:'base'|'battery'|'island'='island'){
   const grainMix=mx_noise_float(p.mul(.18)).mul(.34).add(grain).add(.55)
   const stone=mix(color('#57595a'),color('#ada395'),grainMix).mul(joints.mul(.32).add(.68))
   const overviewNode=texture(tex)
-  const surveyColor=mix(overviewNode.rgb,stone,rockWeight.mul(.89))
+  const waterLevel=uniform(0)
+  const wet=smoothstep(0,1.6,p.y.sub(waterLevel)).oneMinus()
+  const brightness=wet.mul(-.32).add(1)
+  const surveyColor=mix(overviewNode.rgb,stone,rockWeight.mul(.89)).mul(brightness)
   mat.colorNode=surveyColor
   const group=new T.Group()
   const overview=new Map<string,T.Object3D>()
@@ -105,7 +108,7 @@ export async function loadTerrain(mode:'base'|'battery'|'island'='island'){
       const transform=uniform(new T.Vector3(left,top,side))
       const coords=positionWorld.xz.sub(transform.xy).div(transform.z)
       const material=new T.MeshStandardNodeMaterial({roughness:.94})
-      material.colorNode=mix(texture(tile,coords).rgb,stone,rockWeight.mul(.89))
+      material.colorNode=mix(texture(tile,coords).rgb,stone,rockWeight.mul(.89)).mul(brightness)
       return material
     })
     let surface=''
@@ -126,5 +129,5 @@ export async function loadTerrain(mode:'base'|'battery'|'island'='island'){
     }
     return {update,select,status:stream.status}
   }
-  return {detail,group,ground,baseGround,g:base.g,photography,nativeBattery:!!fine}
+  return {base,waterLevel,detail,group,ground,baseGround,g:base.g,photography,nativeBattery:!!fine}
 }

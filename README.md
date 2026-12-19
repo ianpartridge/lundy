@@ -2,6 +2,16 @@
 
 A navigable Three.js survey of Lundy in British National Grid metres. The bundled scene includes the island’s measured relief, streamed 2023 aerial photography and a September 2024 satellite image, mapped tidal lines and an animated sea. The viewer includes switchable 3D buildings, an island overview and close viewpoints.
 
+## Tide
+
+Open **Tide** in the bottom toolbar at [Landing Bay](http://127.0.0.1:5173/?view=landing). **Mid** starts at the original 0 m ODN. **Low** (−1.90 m) and **High** (+3.00 m) use the [median terrain heights at mapped water marks](docs/sources.md) as visual presets. Drag the slider for a custom level. All three presets and manual adjustment work offline.
+
+**Now** requests the [Open-Meteo Marine forecast](https://open-meteo.com/en/docs/marine-weather-api) near Lundy (51.175° N, 4.64° W) only when selected. It interpolates hourly Copernicus Marine sea levels, updates once a minute and refreshes data after six hours. The graph spans 12 hours either side of now. Times use the UK clock. If the forecast fails, the viewer holds the selected height and allows retry. No key is required for non-commercial use. Review [service terms](https://open-meteo.com/en/terms) before deploying.
+
+Drag or tap the graph to hold a forecast time and change the water level. With the graph focused, the arrow keys step five minutes, Page Up and Page Down step an hour, and Home and End go to the edges. **Play cycle** chooses the nearest starting high or low water with a complete cycle visible and runs to the next matching tide in 30 seconds. Pause and resume with the same button. Dragging stops playback. Select **Now** to return to the current forecast.
+
+The forecast includes weather effects. It is a model estimate, unsuitable for navigation. Global mean sea level is treated as approximately 0 m ODN without a surveyed local correction. The scene limits water to −2.5 through +5 m and reports any prediction beyond those bounds. Extensive water returns below the intertidal zone make deeper exposure unreliable. The 4 m overview supplies moving shoreline foam and fills gaps in native tile coverage. Aerial photographs retain the waterline at capture time.
+
 ## Buildings
 
 Use **Façades** for architectural details, **Massing** for the underlying shapes and **None** for the original terrain. Try [Old Light](http://127.0.0.1:5173/?view=old), [the castle gate](http://127.0.0.1:5173/?view=castle) or [the tavern](http://127.0.0.1:5173/?view=pub). Append `&stage=1` or `&buildings=off` for a comparison. The [village notes](docs/village-stage-2.md) and [island notes](docs/island-stage-2.md) describe the reference photographs, estimates, reproduction steps and limitations.
@@ -122,7 +132,7 @@ The present implementation covers the terrain and Stage 2 building trial. The fi
 
 [Open all 58 native 1 m tiles](http://127.0.0.1:5173/?detail=full) or choose **Full island · 1 m** in Terrain detail. The default Adaptive mode uses up to 12 nearby native tiles within 760 m and a 4 m overview farther away. **Stats** shows tile loading progress, frame timing and renderer counters. **Credits** lists datasets, licences and modelling references. Relief mode shows the measured shape without photographic colour. [Captured relief view](output/previews/island-1m-relief.png)
 
-The build uses the Environment Agency 2022 1 m composite DTM in EPSG:27700 and ODN. Six previously cached, native north-up strips cover the 3.5 × 6 km study area. The local index verifies 1 m coverage; a fresh search for finer time-stamped coverage could not be completed. The importer skips entirely submerged tiles below −1.2 m ODN. All 4,379,999 unique positive centimetre-quantised heights are represented. The highest sample is 144.03 m ODN. Meshes fit the outermost vertex ring of each native tile to the neighbouring overview edges for mixed-resolution rendering. The existing 4 m shore foam mask and 10 m backup satellite colour are independent layers.
+The build uses the Environment Agency 2022 1 m composite DTM in EPSG:27700 and ODN. Six previously cached, native north-up strips cover the 3.5 × 6 km study area. The local index verifies 1 m coverage; a fresh search for finer time-stamped coverage could not be completed. The importer skips entirely submerged tiles below −1.2 m ODN. All 4,379,999 unique positive centimetre-quantised heights are represented. The highest sample is 144.03 m ODN. Meshes fit the outermost vertex ring of each native tile to the neighbouring overview edges for mixed-resolution rendering. The viewer derives foam from the overview heights at runtime. The 10 m backup satellite colour is an independent layer.
 
 The [island inventory](public/terrain/island/manifest.json) records exact source requests, checksums, resolution, tile origins and licence. To regenerate from the source service, run `.venv/bin/python tools/geoprocessing/island.py`. To reuse previously downloaded strips, append `--source "/path/to/strips"`. The acquisition used the cached strips in the sibling Lundy - Cinematic Digital Twin project. Regeneration from the published source requests is independent of that checkout.
 

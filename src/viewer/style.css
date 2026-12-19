@@ -72,3 +72,28 @@ summary { cursor: pointer }
   0%, 80% { opacity: 1 }
   100% { opacity: 0 }
 }
+
+.dock { flex-wrap: wrap; max-width: 100% }
+.tide-control { display: grid; gap: 5px; color: #b8cfcb; font: 10px ui-monospace,monospace; letter-spacing: 1.5px }
+#tide { min-width: 85px; padding: 6px 8px; color: white; font: 13px Arial; border-color: #628082 }
+#tide::after { content: '⌃'; margin-left: 8px }
+#tide[aria-expanded=true] { border-color: #ffce81 }
+#tides { inset: auto auto calc(100% - 6px) 3vw; width: min(334px,94vw); max-height: calc(100dvh - var(--footer-height,150px)); font-variant-numeric: tabular-nums }
+.tide-row, #presets { display:flex; align-items:center; justify-content:space-between }
+#height { color:#ffce81; margin-left:auto; font-size:16px }
+#close-tide { margin-left:14px; padding:0 4px; border:none; background:transparent; font-size:21px }
+#presets { gap:5px; margin:14px 0 }
+#presets button { flex:1; padding:7px 0 }
+#presets [aria-pressed=true] { background:#ffce81; color:#102c36; border-color:transparent }
+#level { width:100%; margin:0; accent-color:#ffce81; cursor:pointer }
+.ends { font:11px ui-monospace,monospace; color:#c6dad6 }
+#forecast { margin-top:16px }
+#forecast svg { display:block; width:100%; margin-bottom:4px }
+#turn, #tide-note { margin-top:12px }
+#tide-note { line-height:1.4 }
+#mapbox { bottom:var(--footer-height,150px) }
+.playback { margin-bottom: 10px }
+#play-tide { min-width: 106px; padding: 7px 10px; color: #ffce81 }
+#tide-time { font-size: 13px; color: #deebe9 }
+#tide-chart { touch-action: none; cursor: ew-resize; overflow: visible; user-select: none }
+#tide-chart:focus-visible { outline: 1px solid #ffce81; outline-offset: 4px }

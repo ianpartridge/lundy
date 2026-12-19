@@ -1,3 +1,4 @@
+import {lowestLevel} from '../ocean/tides.ts'
 import {centre} from './grid.ts'
 import {tileWindow,boundaryHeight} from './patch.ts'
 import type {TerrainLayer} from './island'
@@ -25,7 +26,7 @@ export function buildPatches(base:TerrainLayer,layer:TerrainLayer,isFine:boolean
     const coastal=new Uint8Array(data.length)
     for(let r=0;r<g.height;r++)for(let c=0;c<g.width;c++){
       const v=at(c,r)
-      if(v===g.nodata||v*g.scale < -1.2)continue
+      if(v===g.nodata||v*g.scale < lowestLevel)continue
       for(let row=Math.max(0,r-1);row<=Math.min(g.height-1,r+1);row++)
         coastal.fill(1,row*g.width+Math.max(0,c-1),row*g.width+Math.min(g.width,c+2))
     }
