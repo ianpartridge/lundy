@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Lundy • Island Atlas</title>  <script type="module" crossorigin src="/lundy/assets/index-CH4Sy6lo.js"></script>
-  <link rel="stylesheet" crossorigin href="/lundy/assets/index-G4wLGtkp.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Lundy • Island Atlas</title>  <script type="module" crossorigin src="/lundy/assets/index-D0VJ5f7T.js"></script>
+  <link rel="stylesheet" crossorigin href="/lundy/assets/index-DwnIKFJs.css">
 </head><body>
 <main id="stage" aria-label="Interactive three-dimensional survey of Lundy"></main>
 <section class="heading"><div class="kicker">DEVON &nbsp; / &nbsp; 51°11′ N &nbsp; 04°40′ W</div><h1>Lundy Island</h1></section>
@@ -9,8 +9,10 @@
   <a target="_blank" rel="noopener" href="https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc">Environment Agency LiDAR</a> terrain and surface models. <span id="spacing"></span>
   <small>© Environment Agency copyright and/or database right 2022. All rights reserved.</small>
   <h3>Coastline</h3>
-  OS OpenMap Local high and low water marks on the inset map. The sea surface is fixed at 0 m ODN.
+  OS OpenMap Local high and low water marks on the inset map. Tide presets are illustrative heights in metres ODN.
   <small>Contains Ordnance Survey data © Crown copyright and database right 2026.</small>
+  <h3>Tide forecast</h3>
+  Hourly sea levels from <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener">Open-Meteo</a> and Copernicus Marine, interpolated near Lundy. Global mean sea level is approximated as 0 m ODN. The model includes weather effects. For visualisation only.
   <h3>Aerial imagery and roofs</h3>
   Contains <a target="_blank" rel="noopener" href="https://southwest.coastalmonitoring.org/data/aerial-photography/">Southwest Coastal Monitoring</a> aerial photography 2023 at up to 10 cm per pixel.
   <p>These three sources are licensed under the <a target="_blank" rel="noopener" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
@@ -95,7 +97,32 @@
 </aside>
 <div id="mapbox"><div class="kicker">GRID NORTH ↑</div><canvas id="map" width="175" height="300" aria-label="North-up coastal map"></canvas><div class="scale">1 km</div></div>
 <div id="loading" role="status">Loading island survey…</div>
-<footer><div class="dock"><label>Viewpoint<select id="places"></select></label><label>Navigation<select id="mode"><option>Orbit</option><option>Drone</option></select></label><label>Terrain detail<select id="detail"><option value="adaptive">Adaptive</option><option value="full">Full island · 1 m</option></select></label><label>Surface<select id="surface"><option value="Aerial">Aerial</option><option>Satellite</option><option>Relief</option><option>Wireframe</option></select></label><label>Buildings<select id="facades"><option value="2">Façades</option><option value="1">Massing</option><option value="off">None</option></select></label><button id="capture" type="button" aria-label="Save still" title="Save still">
+<footer>
+<aside id="tides" hidden aria-labelledby="tide-title">
+  <div class="tide-row"><h2 id="tide-title">Tide</h2><output id="height" for="level"></output><button id="close-tide" aria-label="Close tide panel">×</button></div>
+  <div id="presets">
+    <button data-tide="Low">Low</button><button data-tide="Mid" aria-pressed="true">Mid</button><button data-tide="High">High</button><button data-tide="Now">Now</button>
+  </div>
+  <input type="range" id="level" aria-label="Sea level in metres ODN" step="0.01" value="0">
+  <div class="tide-row ends"><span>−2.5 m</span><span>+5 m</span></div>
+  <div id="forecast" hidden>
+    <div class="tide-row playback">
+      <button id="play-tide" title="Play one full tidal cycle in 30 seconds">▶ Play cycle</button>
+      <span id="tide-time"></span>
+    </div>
+    <svg id="tide-chart" viewBox="0 0 288 72" role="slider" tabindex="0" aria-label="Forecast time in the UK" aria-valuemin="-720" aria-valuemax="720" aria-valuenow="0">
+      <path d="M0 36H288 M144 0V72" stroke="#ffffff44" stroke-dasharray="3 3"/>
+      <path id="curve" stroke="#96e1d6" stroke-width="2" fill="none"/>
+      <path id="playhead" d="M0 0V72" stroke="#ffce81" opacity=".7"/>
+      <circle id="current" cx="144" r="4.5" stroke="#17353d" stroke-width="1.5" fill="#ffce81"/>
+    </svg>
+    <div class="tide-row ends"><span>−12 h</span><span id="chart-centre">Now</span><span>+12 h</span></div>
+    <div id="turn"></div>
+    <small>Forecast by <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener">Open-Meteo</a> · Copernicus Marine</small>
+  </div>
+  <small id="tide-note" role="status"></small>
+</aside>
+<div class="dock"><label>Viewpoint<select id="places"></select></label><label>Navigation<select id="mode"><option>Orbit</option><option>Drone</option></select></label><label>Terrain detail<select id="detail"><option value="adaptive">Adaptive</option><option value="full">Full island · 1 m</option></select></label><label>Surface<select id="surface"><option value="Aerial">Aerial</option><option>Satellite</option><option>Relief</option><option>Wireframe</option></select></label><label>Buildings<select id="facades"><option value="2">Façades</option><option value="1">Massing</option><option value="off">None</option></select></label><div class="tide-control"><span>Tide</span><button aria-expanded="false" aria-controls="tides" id="tide">Mid</button></div><button id="capture" type="button" aria-label="Save still" title="Save still">
   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
     <path d="M3 6.5h4.4L9 4h6l1.6 2.5H21a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/>
     <circle cx="12" cy="13" r="4"/>
