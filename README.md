@@ -1,4 +1,4 @@
-# Lundy Island Atlas
+# Lundy Island
 
 A navigable Three.js survey of Lundy in British National Grid metres. The bundled scene includes the island’s measured relief, streamed 2023 aerial photography and a September 2024 satellite image, mapped tidal lines and an animated sea. The viewer includes switchable 3D buildings, an island overview and close viewpoints.
 
