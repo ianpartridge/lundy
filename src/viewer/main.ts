@@ -35,9 +35,16 @@ hideInterface.onclick=()=>setClean(true)
 restoreHint.onanimationend=()=>{restoreHint.hidden=true}
 window.addEventListener('keydown',event=>{
  if(event.repeat||event.metaKey||event.ctrlKey||event.altKey)return
- if(event.key.toLowerCase()==='h'&&!(event.target instanceof HTMLSelectElement)){
-   setClean(!isClean())
- }else if(event.key==='Escape'&&isClean()){
+ const key=event.key.toLowerCase()
+ if(!(event.target instanceof HTMLSelectElement)){
+   if(key==='h')setClean(!isClean())
+   else if(!isClean()){
+     for(const button of panels){
+       if(button.getAttribute('aria-keyshortcuts')===key)button.click()
+     }
+   }
+ }
+ if(event.key==='Escape'&&isClean()){
    setClean(false)
  }else if(event.key==='Escape'){
    document.querySelector<HTMLButtonElement>('footer button[aria-expanded="true"]')?.focus()

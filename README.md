@@ -25,7 +25,7 @@ npm ci
 npm run dev -- --port 5173
 ```
 
-Open [the viewer](http://127.0.0.1:5173/). All scene data ships in `public/terrain`. The browser makes no requests to mapping services. Drag to orbit, right-drag to pan and scroll to approach. In Drone mode, drag to look, use WASD to fly, Q/E to descend or climb and left Shift to accelerate. Camera clearance follows the measured terrain. The minimap ring marks the orbit focus or drone position. **Survey notes** shows credits and renderer-tracked resources. **Save still** exports the scene canvas without controls.
+Open [the viewer](http://127.0.0.1:5173/). All scene data ships in `public/terrain`. The browser makes no requests to mapping services. Drag to orbit, right-drag to pan and scroll to approach. In Drone mode, drag to look, use WASD to fly, Q/E to descend or climb and left Shift to accelerate. Camera clearance follows the measured terrain. The minimap ring marks the orbit focus or drone position. In either mode, press P to toggle **Stats** or C to toggle **Credits**. **Save still** exports the scene canvas without controls.
 
 Select **Hide interface** or press **H** to hide the title, map and controls. Drag and zoom as usual. Click or tap the view, press **H** again or press **Esc** to bring them back.
 
