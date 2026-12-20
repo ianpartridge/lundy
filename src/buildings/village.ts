@@ -157,7 +157,7 @@ export function buildingSite(survey:Survey,grid:Grid,map:T.Texture,stone:T.Textu
     solid.add(roofs.mesh(map),walls.mesh(stone))
     facades.add(facadeGeometry(survey,grid,site))
   }
-  if(site&&(site.ruins||site.site==='castle'))solid.add(masonry(grid,site,stone))
+  if(site&&(site.ruins||site.site==='castle'))solid.add(masonry(grid,site,stone,facades))
   let setLevel:((level:number)=>void)|undefined
   if(site?.site==='landing'){
     const {structure,details,setLevel:update}=landingJetty(grid)

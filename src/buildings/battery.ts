@@ -1,4 +1,5 @@
 import {Vector3} from 'three/webgpu'
+import {batteryVisitors} from './battery-visitors.ts'
 import type {Detail} from './detail.ts'
 import type {Site} from './landmarks.ts'
 
@@ -8,6 +9,8 @@ type Opening=[centre:number,width:number,sill:number,head:number]
 const stone=0xe6dfd0,cap=0xfff9e9,brick=0xc87c55,iron=0x664538
 
 export function battery(mesh:Detail,site:Site,x:number,z:number){
+  const gunHouse=frame('Gun house',46.39)
+  const port:Opening=[1.95,1.18,.47,1.57]
   function frame(name:string,level:number){
     const [a,b]=site.ruins!.find(r=>r.name===name)!.points
     const u=new Vector3(b[0]-a[0],0,b[1]-a[1]).normalize()
@@ -67,7 +70,7 @@ export function battery(mesh:Detail,site:Site,x:number,z:number){
   }
 
   {
-    const {wall,slab,point}=frame('Gun house',46.39)
+    const {wall,slab,point}=gunHouse
     // Granite apron and parapets. West is the low end of the recoil tracks.
     slab(-4.35,5.3,-2.65,6.45,-4.6,-.22,stone,-1.1,.04)
     slab(5.29,7.78,1.26,6.31,-2,.041,stone,-2,.17)
@@ -77,7 +80,7 @@ export function battery(mesh:Detail,site:Site,x:number,z:number){
       wall(false,d,-.22,4.74,2.52,[[2.25,.62,1.02,1.64]])
       slab(-1.62,-.2,d-.29,d+.29,-.55,.15,stone,-.55,2.36)
     }
-    wall(true,0,.24,3.66,2.52,[[1.95,.86,.91,1.77]],.73)
+    wall(true,0,.24,3.66,2.52,[port],.73)
     wall(true,4.52,.24,3.66,2.52,[[1.95,1.37,0,2.04]],.73)
     // Surviving timber jambs sit inside the masonry openings.
     const oak=0x866043
@@ -201,4 +204,6 @@ export function battery(mesh:Detail,site:Site,x:number,z:number){
       })
     }
   }
+  // The projecting cap finishes 10 mm above the masonry sill.
+  return batteryVisitors((right,up,out)=>gunHouse.point(-.2-out,port[0]+right,port[2]+.01+up))
 }

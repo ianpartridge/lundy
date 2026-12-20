@@ -45,6 +45,14 @@
     "reference": "https://historicengland.org.uk/listing/the-list/list-entry/1104917"
   },
   {
+    "id": "battery-window",
+    "name": "Battery window",
+    "easting": 212754.32,
+    "northing": 144878.0,
+    "focusElevation": 47.1,
+    "offset": [-2.6, 1.27, 2.97]
+  },
+  {
     "id": "battery-cottages",
     "name": "Battery cottages",
     "easting": 212797,

@@ -119,7 +119,7 @@ export class Masonry extends Detail {
   }
 }
 
-export function masonry(grid:Grid,site:Site,map:T.Texture){
+export function masonry(grid:Grid,site:Site,map:T.Texture,facades:T.Group){
   const batch=new Masonry()
   const [x,z]=local(grid,site.west,site.north)
   function wall(a:V,b:V,width:number,bottom:number,top:number){
@@ -147,7 +147,7 @@ export function masonry(grid:Grid,site:Site,map:T.Texture){
     const [p,q]=east.points.map(([u,v])=>new T.Vector3(x+u,0,z+v))
     wall(p.clone().lerp(q,.4),p.clone().lerp(q,.6),2.3,95,105.42)
   }
-  if(site.site==='fog')battery(batch,site,x,z)
+  if(site.site==='fog')facades.add(battery(batch,site,x,z))
   else for(const ruin of site.ruins??[]){
     const pts=ruin.points.map(([a,b])=>new T.Vector3(x+a,0,z+b))
     const height:Record<string,number>={'Quarter Wall range':1.1,'Quarter Wall yard':.62,Hospital:1.54}
