@@ -1,0 +1,14 @@
+import {castlePart} from './castle.ts'
+import {churchPart} from './church.ts'
+import {radioParts} from './radio.ts'
+import {stJohnsPart} from './st-johns.ts'
+import type {Part} from './village.ts'
+
+// Keep roof geometry, façade coordinates and clearance in the same frame.
+// The original survey stays intact, including its atlas offsets and labels.
+export function modelParts(p:Part):Part|Part[]{
+  if(p.name==='Radio Room')return radioParts(p)
+  if(p.name==='Lane shed'||p.name==='Lane shed annex')return stJohnsPart(p)
+  if(p.name.startsWith('Keep '))return castlePart(p)
+  return churchPart(p)
+}

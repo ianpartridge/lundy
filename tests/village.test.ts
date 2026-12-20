@@ -1,3 +1,4 @@
+import {modelParts} from '../src/buildings/parts.ts'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -80,4 +81,38 @@ test('St Helen’s stair rises above the tower and the vestry porch falls away f
   const porch=roof('Vestry porch')
   assert.equal(porch.length,6)
   assert(porch[0]>porch[1] && porch[1]===porch[2] && porch[0]===porch[4])
+})
+
+test('roundhouse rises to the observed peak and the Millcombe bank roof falls towards the yard',()=>{
+  const heights=(name:string)=>{
+    const part=survey.parts.find((p:{name:string})=>p.name===name)
+    const {roofs}=villageGeometry({...survey,parts:[part]},grid)
+    return {part,ys:roofs.positions.filter((_,i)=>i%3===1)}
+  }
+  const round=heights('Roundhouse')
+  assert.equal(Math.max(...round.ys),round.part.observed)
+  assert.equal(Math.min(...round.ys),round.part.eave)
+  assert(round.part.observed>round.part.eave)
+  const {part,ys}=heights('Eastern bank range')
+  assert.deepEqual(ys.map(y=>y-part.eave>.01),[true,false,true,true,false,false])
+})
+
+test('St John’s roof falls east while grades follow their original survey corners',()=>{
+  const p=survey.parts.find((p:any)=>p.name==='Lane shed')
+  const original=structuredClone(p)
+  const [roof]=[p].flatMap(modelParts)
+  assert.equal(roof.kind,'lean')
+  assert.deepEqual(roof.points,[2,3,0,1].map(i=>original.points[i]))
+  assert.deepEqual(roof.grade,[2,3,0,1].map(i=>original.grade[i]))
+  assert.deepEqual(p,original)
+})
+
+test('Radio Room has a lower, recessed north bay with a shared rear junction',()=>{
+  const p=survey.parts.find((p:any)=>p.name==='Radio Room')
+  const [south,north]=[p].flatMap(modelParts)
+  assert.equal(south.kind,'gable')
+  assert.equal(north.kind,'gable')
+  assert.deepEqual(south.points[3],north.points[2])
+  assert(north.eave+north.rise<south.eave+south.rise)
+  assert(south.points[0][0]-north.points[1][0]>.4)
 })

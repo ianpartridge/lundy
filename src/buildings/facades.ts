@@ -1,4 +1,8 @@
-import {church,churchPart,churchRidge} from './church.ts'
+import {modelParts} from './parts.ts'
+import {radioRoof,radioWall} from './radio.ts'
+import {stJohns} from './st-johns.ts'
+import {shed,shedRidge,folly,roundhouseArc} from './outbuildings.ts'
+import {church,churchRidge} from './church.ts'
 import {Detail} from './detail.ts'
 import {islandWall,islandRidge,beacon,type Site} from './landmarks.ts'
 import * as T from 'three/webgpu'
@@ -85,6 +89,48 @@ export class Face {
   }
 }
 
+// Segmental heads with individually angled stones above the opening.
+function arch(f:Face,x:number,y:number,w:number,rise:number,brick=false){
+  const n=brick?21:11
+  const point=(j:number,outer:boolean)=>{
+    const t=2*j/n-1
+    return f.at(x+t*(w/2+(outer?.12:0)),y+rise*(1-t*t)+(outer?.24:0),.175)
+  }
+  for(let j=0;j<n;j++){
+    const a=j+.026,b=j+.974
+    f.batch.quad(point(a,false),point(b,false),point(b,true),point(a,true),
+      brick?[0x995c41,0xa26950,0x884e37][j%3]:j%2?stone:coping)
+  }
+}
+
+function graniteStack(f:Face,x:number,y:number,w:number,depth:number){
+  f.panel(x,y-.72,w,1.87,depth/2,0x948977,depth)
+  f.panel(x,y+.88,w+.21,.18,depth/2+.1,coping,depth+.2)
+  f.panel(x,y+1.15,w*.6,.025,depth*.31,dark,depth*.62)
+}
+
+function gableCoping(f:Face,rise:number){
+  const top=(j:number,z:number)=>f.at(f.length*j/2,f.height+(j===1?rise:0)+.14,z)
+  for(let i=0;i<2;i++){
+    const a=top(i,.1),b=top(i+1,.1)
+    f.batch.quad(a,b,top(i+1,-.24),top(i,-.24),coping)
+    f.batch.quad(a.clone().addScaledVector(up,-.22),b.clone().addScaledVector(up,-.22),b,a,stone)
+  }
+}
+
+function tavernBay(f:Face){
+  const x=f.length*.68
+  f.panel(x,-1.15,2.45,1.86,.79,stone,.81)
+  f.panel(x,.71,2.45,1.83,.79,0x948b79,.81)
+  f.panel(x,2.54,2.69,.2,.91,coping,.93)
+  f.panel(x,2.74,2.68,.048,.9,0x777a78,.92)
+  const left=f.at(x-1.225,0,.79),right=f.at(x+1.225,0,.79)
+  new Face(f.batch,left,right,f.height).sash(1.225,.83,1.93,1.48,3,4)
+  new Face(f.batch,f.at(x-1.225,0,0),left,f.height).sash(.4,.83,.45,1.48,1,4)
+  new Face(f.batch,right,f.at(x+1.225,0,0),f.height).sash(.4,.83,.45,1.48,1,4)
+  f.door(f.length*.24,1,2.14)
+}
+
 function tavern(f:Face){
   const l=f.length
   // North elevation, left to right from the green.
@@ -102,10 +148,10 @@ function shop(f:Face){
     const x=step*(i+.5),w=step-.59,h=f.height-.94
     const base=f.groundAt(x)-.65
     f.panel(x,base,w,h-base,.045,0x292723)
-    for(let j=0;j<12;j++){
-      const dx=w*((j+.5)/12-.5),rise=.27*(1-(dx*2/w)**2)
-      f.panel(x+dx,h-.015,w/12+.01,rise+.025,.06,0x292723)
-      f.panel(x+dx,h+rise,w/12-.012,.28,.14,0x945d44,.15)
+    arch(f,x,h,w,.3,true)
+    for(let j=0;j<16;j++){
+      const edge=(k:number)=>f.at(x+w*(k/16-.5),h+.3*(1-(k/8-1)**2),.06)
+      f.batch.tri(f.at(x,h-.01,.06),edge(j+1),edge(j),dark)
     }
     for(const a of [-1,1]){
       const centre=x+a*w*.24
@@ -126,7 +172,7 @@ function stack(f:Face,x:number,y:number){
 
 // Positions below are fractions of individual wall runs. The manor and pub
 // have bespoke elevations. Secondary ranges use estimated bay patterns.
-function openings(f:Face,pattern:string,upper=false){
+function openings(f:Face,pattern:string){
   const width=f.length/pattern.length
   for(let i=0;i<pattern.length;i++){
     const x=(i+.5)*width,kind=pattern[i]
@@ -134,13 +180,6 @@ function openings(f:Face,pattern:string,upper=false){
     if(kind==='d')f.door(x,Math.min(1.08,width*.66),Math.min(f.height-.38,2.1))
     if(kind==='w')f.sash(x,.86,Math.min(1.1,width*.6),Math.min(1.31,f.height-1.26))
     if(kind==='s')f.sash(x,1,.72,.87,2,2)
-    if(kind==='b'){
-      const h=Math.min(3.15,f.height-.21),w=Math.min(width-.45,3.25)
-      f.panel(x,-1,w,h+1,.035,dark,.045)
-      for(let j=0;j<10;j++)f.panel(x+(j-4.5)*w/10,-.7,w/10-.021,h+.64,.07,wood)
-      f.panel(x,h,w+.31,.16,.13,stone,.14)
-    }
-    if(upper)f.sash(x,f.height-1.81,.89,1.26,3,3)
   }
 }
 
@@ -151,7 +190,25 @@ function manor(f:Face,side:number){
     for(const u of [.1,.9])f.sash(f.length*u,.94,1.17,1.68,3,4)
     for(const u of [.34,.66])f.sash(f.length*u,1.08,.92,1.43,2,3)
     for(const u of [.1,.34,.5,.66,.9])f.sash(f.length*u,3.74,.94,1.46,2,3)
-    f.door(f.length/2,1.31,2.45)
+    const m=f.length/2
+    f.door(m,1.31,2.45)
+    if(side===0){
+      // Paired three-panel leaves and the 2–4–2 supports below the string.
+      const y=f.groundAt(m)
+      for(const sign of [-1,1]){
+        const x=m+sign*.32
+        f.panel(x,y,.62,2.36,.08,wood)
+        for(let j=0;j<3;j++){
+          f.panel(x,y+.12+j*.76,.47,.6,.09,0x212d2b)
+          f.panel(x,y+.16+j*.76,.39,.52,.1,0x44544f)
+        }
+        f.disk(m+sign*.09,y+1.03,.039,.115,0xc6aa70)
+        for(const u of [.05,.078,.21,.238]){
+          f.panel(m+sign*u*f.length,2.79,.27,.28,.21,stone,.23)
+        }
+      }
+      f.panel(m,3.05,f.length*.51,.17,.24,coping,.26)
+    }
   }else if(side===1){
     f.sash(f.length*.5,.94,1.1,1.68,3,4)
     f.sash(f.length*.5,3.74,.94,1.46,2,3)
@@ -164,8 +221,12 @@ function manor(f:Face,side:number){
 function boarding(f:Face,part:Part,i:number,blue=false,horizontal=false){
   const l=f.length,h=f.height,base=part.bottom-part.ground
   f.timber=true
-  const palette=horizontal?[0x272931,0x252731,0x2b2e37]:blue?[0x386197,0x315889,0x3b659b]:[0x807569,0x766e62,0x72685d,0x8c8275]
-  if(blue)f.panel(l/2,base,l,.11-base,.027,0x8b8270,.05)
+  const quarters=part.name.startsWith('Long range')||part.name==='Rear cottages'
+  const palette=quarters?[0x86847c,0x89877f,0x797870,0x928e84]:horizontal?[0x272931,0x252731,0x2b2e37]:blue?[0x386197,0x315889,0x3b659b]:[0x807569,0x766e62,0x72685d,0x8c8275]
+  if(blue||horizontal){
+    f.panel(l/2,base,l,.11-base,.027,0x8b8270,.05)
+    if(blue)for(const y of [.11,.185])f.panel(l/2,y,l,.074,.044,0x956953,.06)
+  }
   const count=Math.ceil((horizontal?h-base:l)/(blue ? .105 : .185))
   for(let j=0;j<count;j++){
     const tint=palette[(j*17+Math.floor(j/5))%palette.length]
@@ -174,6 +235,12 @@ function boarding(f:Face,part:Part,i:number,blue=false,horizontal=false){
   }
   if(part.kind==='gable'&&i%2){
     f.batch.tri(f.at(0,h,.017),f.at(l,h,.017),f.at(l/2,h+part.rise,.017),palette[1])
+    // Sloping bargeboards, including the exposed shingled ends of the Quarters.
+    for(const side of [-1,1]){
+      const a=f.at(l/2+side*l/2,h,.075),b=f.at(l/2,h+part.rise,.075)
+      const [p,q]=side<0?[a,b]:[b,a]
+      f.batch.quad(p.clone().addScaledVector(up,-.14),q.clone().addScaledVector(up,-.14),q,p,dark)
+    }
   }
   for(const x of [.05,l-.05])f.panel(x,base,.1,h-base,.038,palette[1],.06)
   if(i%2===0)f.panel(l/2,h-.14,l+.14,.14,.115,blue?0x294a78:dark,.16)
@@ -185,32 +252,68 @@ function millcombe(f:Face,i:number,front:boolean){
   if(!front&&i===2)return
   f.panel(m,-1.6,l,1.6+h+.56,.014,render,.06)
   f.band(.02,.27,trim);f.band(h-.34,.14,trim);f.band(h+.52,.12,trim)
-  function blind(x:number,y:number,w:number){
-    f.panel(x,y,w,1.46,.032,0xb4b0a3)
-    f.panel(x,y,w-.08,1.39,.044,render)
-    f.panel(x,y-.08,w+.15,.1,.13,trim,.12)
+  function blind(x:number,y:number,w:number,face:Face=f){
+    face.panel(x,y,w,1.46,.032,0xb4b0a3)
+    face.panel(x,y,w-.08,1.39,.044,render)
+    face.panel(x,y-.08,w+.15,.1,.13,trim,.12)
   }
   if(front&&i===2){
-    const span=l*.45
-    f.batch.tri(f.at(m-span/2,h+.6,.11),f.at(m+span/2,h+.6,.11),f.at(m,h+1.79,.11),render)
+    // The centre three bays break forward as a single rendered block.
+    const span=l*.45,c=span/2
+    const centre=new Face(f.batch,f.at(m-c,0,.38),f.at(m+c,0,.38),h)
+    f.panel(m,-1.6,span,1.6+h+.56,.38,render,.42)
+    for(const [y,t] of [[.02,.27],[h-.34,.14],[h+.52,.12]])f.panel(m,y,span+.12,t,.47,trim,.45)
+    centre.batch.tri(centre.at(0,h+.6,.01),centre.at(span,h+.6,.01),centre.at(c,h+1.79,.01),render)
     for(const side of [-1,1]){
-      const a=f.at(m+side*span/2,h+.6,.13),b=f.at(m,h+1.79,.13)
+      const a=centre.at(c+side*span/2,h+.6,.13),b=centre.at(c,h+1.79,.13)
       const [p,q]=side<0?[a,b]:[b,a]
       f.batch.quad(p,q,q.clone().addScaledVector(up,.14),p.clone().addScaledVector(up,.14),trim)
       for(const y of [.74,3.78]){
-        f.sash(m+side*l*.36,y,1.42,1.69,4,4)
-        f.sash(m+side*1.85,y,.81,1.69,2,4)
+        const x=m+side*l*.36
+        f.panel(x,y-.14,1.97,2.05,.022,trim)
+        f.sash(x,y,1.42,1.69,4,4,trim)
+        centre.sash(c+side*1.85,y,.81,1.69,1,1,trim)
+        for(const j of [-1,1]){
+          centre.panel(c+side*1.85+j*.26,y,.035,1.69,.08,cream)
+          centre.panel(c+side*1.85,y+.84+j*.67,.81,.035,.08,cream)
+        }
       }
-      f.panel(m+side*.79,.08,.19,2.6,.24,trim,.24)
+      centre.panel(c+side*.79,.08,.19,2.6,.24,trim,.24)
+      centre.panel(c+side*.32,.04,.62,2.12,.06,0x385678)
+      centre.panel(c+side*.32,.95,.46,1.08,.07,0x34474e)
+      centre.panel(c+side*.32,.17,.46,.64,.07,0x294563)
+      centre.panel(c+side*.74,2.39,.23,.28,.37,trim,.4)
+      // Axial stacks with square buff pots.
+      const sx=m+side*l*.225,sy=h+.31
+      f.panel(sx,sy,1.17,1.44,-1.78,render,.83)
+      f.panel(sx,sy+1.4,1.33,.17,-1.7,trim,.99)
+      for(const dx of [-.28,.28])f.panel(sx+dx,sy+1.57,.32,.47,-2.04,0xc1a569,.32)
     }
-    blind(m,3.78,1.3)
-    f.door(m,1.22,2.42,0x385678)
-    f.panel(m,2.67,2.08,.18,.44,render,.45)
-    f.panel(m,2.85,2.28,.1,.49,trim,.52)
+    blind(c,3.78,1.3,centre)
+    centre.panel(c,2.19,1.26,.36,.07,0x374b53)
+    for(const side of [-1,1])for(const dy of [-.17,.17]){
+      const a=centre.at(c,2.37+dy,.08),b=centre.at(c+side*.49,2.37,.08)
+      const [p,q]=side<0?[a,b]:[b,a]
+      f.batch.quad(p,q,q.clone().addScaledVector(up,.03),p.clone().addScaledVector(up,.03),cream)
+    }
+    centre.panel(c,2.67,2.18,.15,.44,render,.45)
+    f.batch.tri(centre.at(c-1.13,2.82,.44),centre.at(c+1.13,2.82,.44),centre.at(c,3.14,.44),trim)
+    centre.panel(c,-.52,2,.57,.72,stone,.77)
   }else if(front&&i%2){
     f.sash(m,.74,1.42,1.69,4,4);blind(m,3.78,1.42)
   }else if(!front){
-    if(i===0)openings(f,'wdw',true)
+    if(i===0){
+      for(const u of [.15,.85])f.sash(l*u,3.78,1.42,1.69,4,4,trim)
+      for(const u of [.37,.63])f.sash(l*u,3.78,.81,1.69,2,4,trim)
+      blind(m,3.78,1.15)
+      for(const u of [.1,.21])f.sash(l*u,.56,1.07,1.93,3,6,trim)
+      for(const u of [.35,.65,.77,.89]){
+        blind(l*u,.94,1.08)
+        f.sash(l*u+.21,.94,.64,1.46,2,4,trim)
+      }
+      f.door(m,1.12,2.14,0x385678)
+      f.sash(m,2.39,1.12,.38,2,1,trim)
+    }
     else if(i===1){f.sash(m,.74,1.42,1.69,4,4);f.sash(m,4,.59,.8,1,2)}
     else for(const u of [.22,.5,.78]){
       f.sash(l*u,.74,.81,1.69,2,4)
@@ -228,27 +331,55 @@ function barn(f:Face,i:number){
     const landing=.27
     f.panel(x,landing,1.38,2.37,.06,dark,.08)
     for(let j=0;j<8;j++)f.panel(x+(j-3.5)*.15,landing,.143,2.25,.09,wood)
-    f.panel(x,landing+2.35,1.73,.19,.14,stone,.16)
+    arch(f,x,landing+2.35,1.52,.24)
     for(let j=0;j<6;j++)f.panel(x,-1.45,1.75,1.72-j*.17,.84+j*.33,stone,j===0 ? .9 : .34)
     f.sash(l*.52,4.02,.76,1.43,2,1)
   }else if(i===2){
     f.sash(l*.77,.8,1.24,1.42,4,1)
     f.door(l*.48,1.25,2.13)
     f.sash(l*.23,1.47,.92,1.22,4,1)
-  }else if(i===0)f.door(l*.12,1.38,2.72)
+    arch(f,l*.48,Math.min(f.groundAt(l*.48)+2.13,f.height-.24)+.14,1.53,.21)
+  }else if(i===0){
+    const x=l*.12,y=f.groundAt(x)+2.72
+    f.door(x,1.38,2.72)
+    f.sash(x,y+.24,1.39,.7,6,1)
+    arch(f,x,y+1.05,1.61,.23)
+  }else if(i===3){
+    // The north chimney is external and runs down to grade.
+    f.panel(l/2,-1,1.28,f.height+1,.82,0x948977,.86)
+    f.panel(l/2,f.height,1.04,2.32,.72,0x948977,.74)
+  }
 }
 
 function cladElevation(f:Face,part:Part,i:number){
   const name=part.name,l=f.length,m=l/2
+  // Simple framed timber door, avoiding the masonry surround of the stone ranges.
+  function timberDoor(x:number,y:number,tint:number,glazed=true){
+    f.panel(x,y,.99,2.13,.071,wood,.078)
+    f.panel(x,y+.04,.86,2.02,.086,tint)
+    if(glazed){
+      f.panel(x,y+.94,.72,1.04,.094,0x394c54)
+      f.panel(x,y+.13,.72,.69,.094,wood)
+    }else for(let j=1;j<11;j++)f.panel(x,y+j*.185,.86,.015,.094,dark)
+    f.disk(x+.32,y+.92,.042,.108,dark)
+    f.panel(x,y-.32,1.14,.34,.32,0x827c70,.35)
+  }
   if(name==='Eastern house front'||name==='Eastern house rear'){
     millcombe(f,i,name.endsWith('front'))
   }else if(name==='Lane cottage'||name==='Lane cottage return'){
     boarding(f,part,i,true)
     if(name==='Lane cottage'&&i===0){
-      for(const u of [.19,.81])f.sash(l*u,1.04,1.14,1.06,4,3)
+      for(const u of [.19,.81])f.sash(l*u,1.04,1.14,1.06,3,2)
       // Projecting blue entrance porch, facing east.
       f.panel(m,-.55,1.58,3.06,1.1,0x31588b,1.12)
       f.panel(m,.02,1.02,2.16,1.13,0x234772)
+      for(const dx of [-.22,.22])for(const y of [.16,1.13]){
+        f.panel(m+dx,y,.37,.88,1.145,0x426799)
+        f.panel(m+dx,y+.04,.31,.80,1.16,0x274a79)
+      }
+      f.disk(m+.44,1.02,.046,1.17,0xbca36a)
+      f.panel(m,.04,1.02,.08,1.19,0x234772,.1)
+      f.panel(m,3.08,.09,.08,1.24,dark,1.26)
       f.batch.tri(f.at(m-.9,2.5,1.15),f.at(m+.9,2.5,1.15),f.at(m,3.09,1.15),0x31588b)
       for(const s of [-1,1]){
         const a=f.at(m+s*.92,2.5,1.22),b=f.at(m,3.12,1.22)
@@ -256,28 +387,43 @@ function cladElevation(f:Face,part:Part,i:number){
         f.batch.quad(p,q,q.clone().addScaledVector(f.normal,-1.25),p.clone().addScaledVector(f.normal,-1.25),dark)
       }
       for(let j=0;j<4;j++)f.panel(m,-1,1.32,1-j*.14,1.4+j*.31,stone,.32)
-    }else if(name.endsWith('return')&&i===2){
-      for(const u of [.24,.76])f.sash(l*u,1,.64,.72,2,2)
+    }else if(name==='Lane cottage'&&i===3)f.sash(m,1.12,.58,1.18,1,3)
+    else if(name.endsWith('return')&&i%2){
+      f.sash(m,.96,i===1 ? .83 : .57,.8,1,1)
+      f.panel(m,1.48,i===1 ? .83 : .57,.05,.085,cream)
+      if(i===3)f.panel(m,.99,.46,.48,.08,0x8d9b9f)
     }
   }else if(name.startsWith('Woodland ')){
     boarding(f,part,i)
     if(name==='Woodland house'&&i===0){
+      // The surveyed wings leave an offset gap from -4.1 to +1.25 m.
+      const c=m-1.43
       for(const side of [-1,1]){
-        f.door(m+side*.87,.85,2.08)
-        for(const x of [m+side*.52,m+side*2.3])f.panel(x,-.45,.11,2.94,1.45,wood,.12)
-        f.panel(m+side*1.41,.86,1.87,.095,1.46,wood,.12)
+        timberDoor(c+side*1.07,.08,0x706455)
+        for(const x of [c+side*.59,c+side*2.53])f.panel(x,.08,.11,2.37,1.45,wood,.12)
+        for(const y of [.24,1])f.panel(c+side*1.56,y,1.97,.095,1.46,wood,.12)
+        for(let j=1;j<9;j++)f.panel(c+side*(.59+j*.215),.33,.05,.67,1.43,wood,.06)
       }
-      f.panel(m,-.46,4.74,.54,1.56,0x766958,1.59)
-      f.panel(m,2.43,4.74,.13,1.54,0x625951,1.57)
+      f.panel(c,-.46,5.4,.54,1.56,0x766958,1.59)
+      f.panel(c,-.46,1.21,.37,1.91,0x706454,.37)
+      f.panel(c,2.33,5.4,.13,1.64,0x625951,.18)
+      f.batch.quad(f.at(c-2.7,2.46,1.64),f.at(c+2.7,2.46,1.64),
+        f.at(c+2.7,f.height,.01),f.at(c-2.7,f.height,.01),0x5b544c)
     }else if(name!=='Woodland house'&&i===1)f.sash(m,.92,1.46,1.19,2,1)
-    else if((name.includes('south')&&i===0)||(name.includes('north')&&i===2)){
+    else if((name.includes('south')&&i===2)||(name.includes('north')&&i===0)){
       for(const u of [.24,.75])f.sash(l*u,1,1.28,1.12,2,1)
     }
   }else if(name.startsWith('Lower road')){
     boarding(f,part,i,false,true)
     if(name.endsWith('wing')){
-      if(i===1)f.door(m)
-      if(i===0)for(const u of [.21,.5,.79])f.sash(l*u,.79,.65,1.58,1,2)
+      if(i===1)timberDoor(m,f.groundAt(m),0x31333a,false)
+      if(i===0){
+        for(const u of [.21,.5,.79])f.sash(l*u,.79,.65,1.58,1,2)
+        // Retaining wall and its raised lip below the seaward windows.
+        f.panel(m,-2.2,l,2.64,1.61,0x91897b,.41)
+        f.panel(m,.44,l+.08,.11,1.65,stone,.49)
+        f.panel(m,-2.2,l,2.18,1.24,0x706c60,1.26)
+      }
     }
   }else if(name.startsWith('Long range')||name==='Rear cottages'){
     boarding(f,part,i)
@@ -286,46 +432,124 @@ function cladElevation(f:Face,part:Part,i:number){
       for(const u of [.036,.11,.173,.241,.317,.391,.456,.525,.59,.652,.72,.9,.963]){
         f.sash(l*u,1.01,u===.11?1.78:1.23,1.16,u===.11?3:2,1)
       }
-    }else if(i===0&&name==='Long range')openings(f,'wdwwdwwdwwdwwdww')
-    else if(name==='Rear cottages')openings(f,['wswwswswws','s','wdwwwdwwwdw','s'][i])
-    else if(name.endsWith('porch'))openings(f,['w','d','s',''][i])
+    }else{
+      const pattern=name==='Rear cottages'?['wswwswswws','s','wdwwwdwwwdw','s'][i]
+        :name.endsWith('porch')?['w','d','s',''][i]:i===0?'wdwwdwwdwwdwwdww':''
+      for(let j=0;j<pattern.length;j++){
+        const x=(j+.5)*l/pattern.length
+        if(pattern[j]==='d')timberDoor(x,f.groundAt(x),0x756f63)
+        if(pattern[j]==='w')f.sash(x,1.01,1.23,1.16,2,1)
+        if(pattern[j]==='s')f.sash(x,1.31,.74,.86,1,1)
+      }
+    }
   }else return false
   return true
 }
 
-const secondary:Record<string,string[]>={
-  'Tavern rear':['s','','sds','s'],
-  'Tavern annex':['-d-','','','s'],
-  'West hall':['s--b--s','b','--b--','b'],
-  'Range corner':['wdwww','','wdwww',''],
-  'Barn flats':['wdw','w','wwd','w'],
-  'Road store':['sw','d','ws',''],
-  'Farm east':['b-b-b-b','b-b','',''],
-  'Farm west':['','b-b','-b-b-',''],
-  'Farm cross range':['b-b-b','','',''],
-  'Stock shed':['bbbb','','',''],
-  'Upper east shed':['-b-b--','b','bbbbbb',''],
-  'Upper west shed':['bbbb','b','--b--',''],
-  'North barn':['-b-','b-b','-b-',''],
-  'Lane shed':['--b--','b','b-b-b',''],
-  'Bend store':['sd','','',''],
-  'Yard west':['wd','s','',''],
-  'Yard east':['dw','s','',''],
-  'Yard office':['wwd','','','']
+function blackShed(f:Face,i:number,rise:number){
+  const l=f.length,h=f.height,m=l/2
+  const count=Math.ceil(l/.24)
+  for(let j=0;j<count;j++){
+    const x=(j+.5)*l/count
+    const top=h+(i%2?rise*(1-Math.abs(x/m-1)):0)
+    const light=i===2&&Math.abs(Math.abs(x/l-.5)-.2)<.023
+    f.panel(x,-1,l/count,top+1,.018,light?0x888b80:j%2?0x343737:0x2c2e2d)
+  }
+  if(i===3){
+    f.panel(m,3.37,l-.15,.12,.2,dark,.21)
+    for(const sign of [-1,1])f.panel(m+sign*1.05,-.48,2.07,3.84,.12,0x434645,.13)
+  }
+  if(i===0)for(const u of [.27,.36])f.door(l*u,.88,2.05,0x4b4940)
 }
 
-function decorate(f:Face,part:Part,i:number){
+function decorate(f:Face,part:Part,i:number,reverse:boolean){
   const name=part.name,l=f.length
   if(/^(St Helen|Church tower|Tower stair|Vestry)/.test(name)){
     church(f,part,i);return
   }
-  if(cladElevation(f,part,i))return
+  if(name==='Lane shed'||name==='Lane shed annex'){stJohns(f,part,i);return}
+  if(cladElevation(f,part,i)||shed(f,part,i,reverse))return
+  if(name==='Bend store'){
+    folly(f,part,i)
+    if(i===3)arch(f,l/2,1.81,1.37,.21)
+    return
+  }
+  if(name==='Eastern bank range'){
+    if(i===2){
+      for(const u of [.13,.48,.86])f.door(l*u,.97,2.05)
+      for(const u of [.3,.68])f.sash(l*u,-.6,.94,1.34,3,4)
+      f.band(f.height-.12,.12,dark)
+    }else if(i===0)f.band(f.height+part.rise-.06,.12,0x777a7c)
+    return
+  }
+  if(name==='Radio south'||name==='Radio north'){
+    if(i===3||i===1&&name==='Radio south')gableCoping(f,part.rise)
+    radioWall(f,name==='Radio south',i)
+    return
+  }
   if(i%2===0&&part.kind!=='lean'){
     f.panel(l/2,f.height-.11,l+.06,.11,.13,dark,.17)
     if(l>6)f.panel(.14,-.5,.087,f.height+.43,.11,0x414440,.12)
   }
+  if(i%2&&['Tavern','Tavern wing','Old House','Barn'].includes(name))gableCoping(f,part.rise)
+  if(name==='West hall'){blackShed(f,i,part.rise);return}
+  if(name.startsWith('West yard ')){
+    // Low yard structures have little exposed wall on the uphill side.
+    if(i%2===0){
+      const top=f.height+(i===0?part.rise:0)
+      f.panel(l/2,top-.13,l,.13,.1,0x56544e,.12)
+      if(i===0)f.panel(.18,-.42,.09,top+.38,.09,dark,.1)
+    }
+    return
+  }
+  if(name==='Barn link'){
+    if(i===1)f.door(l*.57,.96,2.02)
+    if(i===3)f.sash(l*.77,1.09,.93,.75,2,2)
+    return
+  }
+  if(name==='Barn flats'){
+    // Leave the western portion of the south wall clear for the link.
+    if(i===0)openings(f,'wdw')
+    if(i===1)f.sash(l*.55,.85,1.4,1.16,2,1)
+    if(i===2){f.sash(l*.68,.78,1.32,1.15,2,1);f.door(l*.88)}
+    if(i===3)f.sash(l*.43,1.35,1.21,1,2,1)
+    return
+  }
+  if(name==='Range corner'){
+    if(i%2===0){
+      const x=l*(i===0?.32:.72)
+      f.door(x)
+      for(const u of i===0?[.12,.51,.69,.87]:[.12,.32,.52,.9]){
+        f.sash(l*u,.94+f.groundAt(l*u),1.22,1.19,2,1)
+      }
+    }
+    return
+  }
   if(name==='Tavern'){
     if(i===0)tavern(f)
+    if(i===3){
+      for(const y of [1.84,4.02])f.sash(l/2,y,1.06,1.23,3,4)
+      f.panel(l*.73,2.17,.42,.64,.1,0x992a21,.13)
+      f.panel(l*.73,2.64,.31,.047,.12,dark)
+      f.panel(l*.73,2.34,.22,.16,.12,cream)
+    }
+    return
+  }
+  if(name==='Tavern lean-to'){
+    if(i===3){
+      f.panel(l*.37,2.68,1.21,1.36,.04,dark)
+      for(let j=-3;j<=3;j++)f.panel(l*.37+j*.16,2.72,.15,1.27,.06,wood)
+    }
+    return
+  }
+  if(name==='Tavern rear'){
+    if(i===2)openings(f,'-sds')
+    if(i===3)f.sash(l/2,2.2,.82,.64,2,2)
+    return
+  }
+  if(name==='Tavern annex'){
+    if(i===0)f.door(l*.5,1,1.8)
+    if(i===3)f.sash(l*.5,.85,.69,.68,2,2)
     return
   }
   if(name==='Tavern wing'){
@@ -333,35 +557,46 @@ function decorate(f:Face,part:Part,i:number){
       f.sash(l*.28,3.32,.93,1.32,3,4)
       f.sash(l*.82,2.68,.79,.85,3,2)
     }
-    if(i===0)openings(f,'s-w')
+    if(i===0)for(const u of [.22,.76])f.sash(l*u,1.26,1.03,1.42,3,4)
+    if(i===1)tavernBay(f)
     return
   }
   if(name==='Old House'){manor(f,i);return}
   if(name==='Barn'){barn(f,i);return}
-  if(name==='Radio Room'){
-    if(i===0){
-      f.door(l*.48,.94,2.08)
-      for(const u of [.2,.79])f.sash(l*u,1,1.12,1.08,4,3)
-    }else if(i===3)f.sash(l*.5,1.18,.56,.65,2,2)
-    return
-  }
   if(name==='Square Cottage'){
+    f.band(f.height-.29,.19,0xcfc9b9)
+    if(i===3){
+      f.panel(l*.78,1.12,.89,1.17,.018,0x968e80)
+      f.panel(l*.78,2.29,1.18,.17,.12,stone,.14)
+    }
     if(i===2){
       f.sash(l*.23,1.63,1.03,1.09,4,3)
       f.sash(l*.23,4.18,.86,.79,2,2)
     }
-    if(i===0)f.door(l*.24)
+    if(i===0){f.door(l*.24);f.door(l*.86)}
     if(i<3){
       const x=l*[.67,.53,.63][i]
       for(const y of [1,3.86])f.sash(x,y,1.06,1.67,3,4)
     }
     return
   }
+  if(name==='East porch'){
+    if(i===1)f.sash(l*.66,.75,.69,.69,2,2)
+    if(i===2)f.band(f.height-.13,.12,0x494945)
+    return
+  }
   if(name==='East cottages'){
     f.band(f.height-.22,.18,coping)
     if(i===0){
       for(const u of [.074,.2,.326,.436,.564,.674,.8,.926])f.sash(l*u,.55,1.05,1.66,3,4)
-      f.door(l*.5,1,2.18,cream)
+      const x=l*.5,y=f.groundAt(x)
+      f.door(x,1,2.18,cream)
+      f.panel(x,y,.94,2.04,.08,cream)
+      for(const sign of [-1,1])for(const h of [.14,1.09]){
+        f.panel(x+sign*.21,y+h,.35,.82,.095,0xbdbdb2)
+        f.panel(x+sign*.21,y+h+.055,.26,.71,.102,cream)
+      }
+      f.disk(x+.35,y+1,.047,.115,dark)
     }else if(i===2)openings(f,'wwdwwwdww')
     return
   }
@@ -370,47 +605,99 @@ function decorate(f:Face,part:Part,i:number){
     if(i===2)openings(f,'s--s')
     return
   }
-  const pattern=secondary[name]?.[i]
-  if(pattern)openings(f,pattern,name.startsWith('Eastern house'))
-  else if(!secondary[name]&&i===0&&l>2.8&&f.height>1.96&&part.kind!=='lean')openings(f,'d')
+  if(name==='Yard west'||name==='Yard east'){
+    // The sheds abut along the ridge-parallel seam.
+    if(i===(name==='Yard west'?2:0)){
+      const x=l*.32
+      f.door(x,.91,2)
+      f.sash(l*.73,f.groundAt(l*.73)+.76,.86,.91,2,2)
+    }else if(i===1)f.sash(l*.5,.94,.71,.72,2,2)
+  }else if(name==='Yard office'){
+    f.band(f.height-.16,.18,0x756f63)
+    if(i===2){
+      f.door(.77*l,.98,2.06)
+      for(const u of [.17,.44])f.sash(l*u,.75,1.44,1.02,2,1)
+    }
+  }else if(name==='Road store'){
+    if(i%2)gableCoping(f,part.rise)
+    if(i===1)f.door(l*.5,1.39,2.13)
+    if(i===2)openings(f,'ws')
+    if(i===0)openings(f,'sw')
+  }
 }
 
 export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
   const batch=new Detail()
   const [west,top]=local(grid,survey.west,survey.north)
-  for(const raw of survey.parts){
-    const part=churchPart(raw)
-    if(part.kind==='bay')continue
+  for(const part of survey.parts.flatMap(modelParts)){
     const corners=part.points.map(([x,z])=>new T.Vector3(west+x,part.ground,top+z))
     const [a,b,c,d]=corners
+    if(part.kind==='bay'){
+      // The horse engine house is a half ellipse against the barn. Use the
+      // same sixteen chords as the roof for the projecting eaves and vents.
+      const {centre,arc:vertices}=roundhouseArc(corners)
+      const h=part.eave-part.ground
+      // Four-pane rooflight on the north pitch.
+      const peak=centre.setY(part.observed??part.eave)
+      function glazing(t:number,r:number,offset:number){
+        const eave=vertices[2].clone().lerp(vertices[3],t).setY(part.eave)
+        return peak.clone().lerp(eave,r).addScaledVector(up,offset)
+      }
+      function pane(a:number,b:number,c:number,d:number,offset:number,tint:number){
+        batch.quad(glazing(a,c,offset),glazing(b,c,offset),glazing(b,d,offset),glazing(a,d,offset),tint)
+      }
+      pane(.02,.98,.44,.76,.035,0x827e75)
+      for(const t of [.09,.53])for(const r of [.46,.61])pane(t,t+.38,r,r+.13,.046,0x334148)
+      for(let j=0;j<vertices.length-1;j++){
+        const arc=new Face(batch,vertices[j+1],vertices[j],h)
+        arc.band(h-.12,.13,dark)
+        if(j===1||j===14){
+          arc.panel(arc.length/2,h-.67,.38,.23,.04,0x815546)
+          for(const y of [h-.62,h-.54])arc.panel(arc.length/2,y,.31,.036,.05,dark)
+        }
+        if(j===12){
+          arc.grade=[-.2,-.2]
+          arc.door(arc.length/2,.92,2.13)
+          arc.panel(arc.length/2,.89,.38,.43,.08,0x686155,.03)
+        }
+      }
+      continue
+    }
     const reverse=(b.x-a.x)*(d.z-a.z)-(d.x-a.x)*(b.z-a.z)<0
     for(let i=0;i<4;i++){
       const first=corners[i],last=corners[(i+1)%4]
       const f=new Face(batch,reverse?first:last,reverse?last:first,part.eave-part.ground)
       f.grade=part.grade?.[i]
       if(site)islandWall(f,part,i,reverse)
-      else decorate(f,part,i)
+      else decorate(f,part,i,reverse)
     }
     const ridge=new Face(batch,a.clone().lerp(d,.5),b.clone().lerp(c,.5),part.eave-part.ground)
     if(site){islandRidge(ridge,part);continue}
     churchRidge(ridge,part)
+    shedRidge(ridge,part)
     const h=ridge.height+part.rise
-    if(part.name==='Tavern wing')stack(ridge,.47,h)
+    if(part.name==='Tavern wing')graniteStack(ridge,.47,h,.89,.92)
+    if(part.name==='Radio south'||part.name==='Radio north')radioRoof(ridge,part)
+    if(part.name==='Barn'||part.name==='Old House'){
+      const tint=part.name==='Barn'?dark:0x666969
+      ridge.panel(ridge.length/2,h-.07,ridge.length,.14,.11,tint,.22)
+    }
     if(part.name==='East cottages'){
       const inset=a.distanceTo(d)/2
       for(const x of [inset,ridge.length-inset])stack(ridge,x,h)
     }
-    if(part.name==='Barn')stack(ridge,.41,h)
+    if(part.name==='Barn')graniteStack(ridge,-.32,h,.78,1.04)
     if(part.name==='Lower road wing'){
       const x=ridge.length-1.8
-      ridge.panel(x,h-.45,1.02,2,.42,0xae9278,.85)
-      for(const dx of [-.25,.25])ridge.panel(x+dx,h+1.55,.27,.29,.14,coping,.29)
+      ridge.panel(x,h-.45,1.02,2,.42,0x946951,.85)
+      ridge.panel(x,h+1.5,1.16,.15,.49,0xafa797,.99)
+      for(const dx of [-.25,.25])ridge.panel(x+dx,h+1.65,.27,.35,.14,0xa97b5c,.29)
     }
     if(part.name==='Old House'){
-      for(const x of [.66,ridge.length-.66])stack(ridge,x,h)
+      for(const x of [.66,ridge.length-.66])graniteStack(ridge,x,h,1.12,1.53)
     }
-    if(part.name==='Square Cottage')stack(ridge,ridge.length*.5,h)
-    if(part.name==='Tavern')ridge.panel(ridge.length/2,h-.04,ridge.length,.12,.09,0x885540,.18)
+    if(part.name==='Square Cottage')graniteStack(ridge,ridge.length*.5,h,1.06,1.06)
+    if(part.name==='Tavern'||part.name==='Tavern wing')ridge.panel(ridge.length/2,h-.04,ridge.length,.12,.09,0x885540,.18)
   }
   if(site?.light)beacon(batch,grid,site.light,site.site==='old',true)
   return batch.finish()

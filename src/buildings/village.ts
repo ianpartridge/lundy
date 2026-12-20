@@ -1,5 +1,6 @@
+import {modelParts} from './parts.ts'
+import {roundhouseArc} from './outbuildings.ts'
 import {tibbetts} from './tibbetts.ts'
-import {churchPart} from './church.ts'
 import {landingJetty} from './jetty.ts'
 import * as T from 'three/webgpu'
 import {local,type Grid} from '../terrain/grid.ts'
@@ -12,7 +13,7 @@ export type Part={
   grade?:number[][]
   name:string;kind:'gable'|'hip'|'lean'|'flat'|'tower'|'bay'
   points:[number,number][];offset:[number,number]
-  bottom:number;eave:number;rise:number;ground:number
+  bottom:number;observed?:number;eave:number;rise:number;ground:number
 }
 export type Survey={west:number;north:number;size:number;parts:Part[]}
 type V=T.Vector3
@@ -73,9 +74,10 @@ class Batch{
 export function villageGeometry(survey:Survey,grid:Grid){
   const roofs=new Batch(),walls=new Batch()
   const [west,top]=local(grid,survey.west,survey.north)
-  for(const raw of survey.parts){
-    const part=churchPart(raw)
-    const {eave,rise,kind,bottom,offset}=part
+  for(const part of survey.parts.flatMap(modelParts)){
+    const {eave,rise,bottom,offset}=part
+    // The bank behind Millcombe carries the high edge of a single pitch.
+    const kind=part.name==='Eastern bank range'?'lean':part.kind
     const corners=part.points.map(([x,z])=>new T.Vector3(west+x,eave,top+z))
     const centre=corners.reduce((sum,p)=>sum.add(p),new T.Vector3()).multiplyScalar(.25)
     const [a,b,c,d]=corners
@@ -106,14 +108,10 @@ export function villageGeometry(survey:Survey,grid:Grid){
       path.forEach((p,i)=>wall(p,path[(i+1)%path.length],floor))
     }
     if(kind==='bay'){
-      const centre=between(a,b)
-      const radius=between(d,c).sub(centre)
-      const edge=b.clone().sub(centre)
-      const arc=Array.from({length:17},(_,i)=>{
-        const t=Math.PI*i/16
-        return centre.clone().addScaledVector(edge,-Math.cos(t)).addScaledVector(radius,Math.sin(t))
-      })
-      for(let i=1;i<arc.length;i++)roof(centre,arc[i-1],arc[i])
+      const {centre,arc}=roundhouseArc(corners)
+      // The original flat fit averaged the conical roundhouse into one plane.
+      const peak=centre.clone().setY(part.observed??eave)
+      for(let i=1;i<arc.length;i++)roof(peak,arc[i-1],arc[i])
       perimeter(arc.reverse())
     }else if(kind==='gable'||kind==='hip'){
       const left=between(a,d),right=between(b,c)
@@ -125,6 +123,17 @@ export function villageGeometry(survey:Survey,grid:Grid){
         roof(a,p,d);roof(b,c,q);perimeter([a,b,c,d])
       }else if(part.name==='Old keepers'){
         roof(b,c,q);perimeter([a,b,c,d,p])
+      }else if(part.name==='Bend store'){
+        // The folly has two square-ended parapets above the gable slopes.
+        wall(a,b);wall(c,d)
+        for(const [first,last] of [[b,c],[d,a]]){
+          const top=eave+rise+.15
+          const start=first.clone().setY(top),end=last.clone().setY(top)
+          const inset=centre.clone().sub(between(first,last)).setLength(.36)
+          const returns=[start,end,end.clone().add(inset),start.clone().add(inset)]
+          wall(start,end)
+          for(let j=1;j<4;j++)wall(returns[j],returns[(j+1)%4],eave)
+        }
       }else perimeter([a,b,q,c,d,p])
     }else{
       if(part.name==='Vestry porch'){a.y+=rise;d.y+=rise}

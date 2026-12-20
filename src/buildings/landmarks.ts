@@ -1,3 +1,5 @@
+import {eastTower,castleWall} from './castle.ts'
+import {hospital} from './hospital.ts'
 import {battery} from './battery.ts'
 import * as T from 'three/webgpu'
 import {local,type Grid} from '../terrain/grid.ts'
@@ -17,6 +19,7 @@ const up=new T.Vector3(0,1,0)
 // One coloured triangle batch per site. Angle zero is east, increasing south.
 export function beacon(batch:Detail,grid:Grid,light:Light,old:boolean,details:boolean){
   const {e,n,ground,r,h}=light
+  const north=!old&&n>146000
   const [x,z]=local(grid,e,n)
   const point=(a:number,radius:number,y:number)=>new T.Vector3(x+radius*Math.cos(a),ground+y,z+radius*Math.sin(a))
   const deck=h-(old?5.7:6.8),neck=r*(old ? .69 : .81),rim=neck+.62
@@ -47,7 +50,10 @@ export function beacon(batch:Detail,grid:Grid,light:Light,old:boolean,details:bo
       if(old)ring(y,y+.019,width(y),width(y+.019),0x6f695d)
       ring(y+(old ? .019 : 0),t,width(y+(old ? .019 : 0)),width(t),shell,old?j:-1)
     }
-    ring(deck-.85,deck-.22,neck, rim,edge)
+    ring(deck-.98,deck-.81,width(deck-.98),neck+.21,edge)
+    ring(deck-.81,deck-.69,neck+.21,neck+.21,shell)
+    ring(deck-.69,deck-.29,neck+.21,rim-.08,edge)
+    ring(deck-.29,deck-.22,rim-.08,rim,shell)
     ring(deck-.22,deck,rim,rim,edge)
     ring(deck,deck,rim,glass,iron)
     ring(deck,deck+1.21,glass,glass,white)
@@ -59,8 +65,17 @@ export function beacon(batch:Detail,grid:Grid,light:Light,old:boolean,details:bo
       const y=(i:number)=>h-1.92+1.29*Math.sin(i*1.43/8)
       ring(y(j),y(j+1),rad(j),rad(j+1),white)
     }
-    ring(h-.83,h-.34,.35,.34,metal)
-    ring(h-.34,h-.01,.34,.012,metal)
+    if(old){
+      for(let j=0;j<8;j++){
+        const radius=(i:number)=>.36*Math.cos((i-4)*.36)
+        const level=(i:number)=>h-.44+.38*Math.sin((i-4)*.36)
+        ring(level(j),level(j+1),radius(j),radius(j+1),0xb99756)
+      }
+    }else{
+      ring(h-.83,h-.21,.35,.35,metal)
+      ring(h-.21,h-.16,.35,.43,metal)
+      ring(h-.16,h-.01,.43,.012,metal)
+    }
     return
   }
   for(const level of old?[2.35,16.45]:[1.08]){
@@ -84,18 +99,47 @@ export function beacon(batch:Detail,grid:Grid,light:Light,old:boolean,details:bo
     }
   }
   for(const y of [deck+1.2,(deck+1.2+h-2.1)/2,h-2.12])ring(y,y+.07,glass+.05,glass+.05,metal)
-  for(const [a,y] of old?[[1.28,5],[Math.PI,14.24],[4.8,9.5],[.3,18.2]]:[[1.3,5.1],[3.35,4.6],[5.15,5.4]]){
+  for(const [a,y] of old?[[1.28,5],[4.8,9.5],[.3,18.2]]:north?[[.22,5.1],[3.35,4.6],[5.15,5.4]]:[[1.3,5.1],[3.35,4.6],[5.15,5.4]]){
     const at=(dx:number,dy:number,d:number)=>point(a+dx/width(y),width(y+dy)+d,y+dy)
     const panel=(w:number,b:number,t:number,d:number,c:number)=>batch.quad(at(-w,b,d),at(-w,t,d),at(w,t,d),at(w,b,d),c)
     panel(.51,-.12,1.31,.099,edge);panel(.34,0,1.12,.135,0x29373a)
     panel(.57,-.13,.02,.19,edge);panel(.57,1.15,1.35,.19,edge)
     panel(.023,0,1.13,.16,metal);panel(.34,.55,.59,.165,metal)
   }
-  if(old){
-    rod(point(0,0,h-.65),point(0,0,h+.6),.045,iron)
-    rod(point(0,-.63,h+.35),point(0,.63,h+.35),.043,iron)
+  if(old||north){
+    // Tangent plane for the partly infilled west light and the station arms.
+    const a=old?Math.PI:1.39
+    const at=(u:number,y:number,d:number)=>point(a,width(y)+d,y).addScaledVector(new T.Vector3(Math.sin(a),0,-Math.cos(a)),u)
+    function slab(w:number,y:number,t:number,d:number,tint:number){
+      const corners=(z:number)=>[at(-w,y,z),at(w,y,z),at(w,t,z),at(-w,t,z)]
+      const front=corners(d),back=corners(-.35)
+      batch.quad(front[0],front[1],front[2],front[3],tint)
+      for(let j=0;j<4;j++){
+        const k=(j+1)%4
+        batch.quad(front[j],back[j],back[k],front[k],tint)
+      }
+    }
+    if(old){
+      slab(1.08,13.47,16.13,.06,trim)
+      slab(.87,13.69,16,.09,0x726c61)
+      slab(.52,14.31,15.65,.12,0x273539)
+      slab(.03,14.31,15.65,.15,iron)
+      slab(.52,14.93,15,.17,iron)
+      slab(1.18,13.41,13.67,.25,trim)
+      slab(1.32,16.11,16.46,.6,trim)
+      slab(1.42,16.46,16.59,.68,granite)
+    }else{
+      slab(.47,6.16,7.2,.082,edge)
+      slab(.34,6.32,7.05,.1,0xabb0a7)
+      slab(.055,6.36,7,.12,white)
+      slab(.31,6.67,6.77,.13,white)
+    }
+  }
+  if(!north){
+    rod(point(0,0,h-.65),point(0,0,h+.6),.045,metal)
+    rod(point(0,-.63,h+.35),point(0,.63,h+.35),.043,metal)
     const a=point(0,-.7,h+.15),b=point(0,-.7,h+.57),c=point(0,-.15,h+.35)
-    batch.tri(a,b,c,iron);batch.tri(c,b,a,iron)
+    batch.tri(a,b,c,metal);batch.tri(c,b,a,metal)
   }
 }
 
@@ -141,17 +185,61 @@ export function masonry(grid:Grid,site:Site,map:T.Texture,facades:T.Group){
     wall(at(.48,.04),at(.48,2.1),.62,96,101.1)
     wall(at(.6,.04),at(.6,2.1),.62,96,101.1)
     for(let j=0;j<7;j++)wall(at(j/7),at((j+.52)/7),.93,104.45,105.08)
-    wall(at(-.04),at(.1),1.47,96,105.38)
-    wall(at(.91),at(1.04),1.47,96,105.38)
+    // The corner turrets rise from the parapet on a projecting slate course.
+    for(const [u,v] of [[21.38,41],[26.13,27.5],[41.75,30.6],[37.55,45.1]]){
+      const centre=new T.Vector3(x+u,0,z+v)
+      function drum(bottom:number,top:number,r:number,tint:number,broken=false){
+        const point=(j:number,y:number)=>centre.clone().add(new T.Vector3(r*Math.cos(j*tau/18),y,r*Math.sin(j*tau/18)))
+        for(let j=0;j<18;j++){
+          if(broken&&j%6>=3)continue
+          const a=point(j,bottom),b=point(j+1,bottom),c=point(j+1,top),d=point(j,top)
+          batch.quad(b,a,d,c,tint)
+          const peak=centre.clone().setY(top)
+          batch.tri(peak,c,d,tint)
+          if(broken){
+            const base=centre.clone().setY(bottom)
+            batch.quad(base,peak,d,a,tint)
+            batch.quad(b,c,peak,base,tint)
+          }
+        }
+      }
+      drum(103.5,104.62,.85,granite)
+      drum(104.62,104.76,.94,0x797977)
+      drum(104.76,105.09,.84,granite)
+      if(v<32){
+        drum(105.09,105.49,.84,granite)
+        drum(105.49,105.62,.71,trim)
+      }else drum(105.09,105.43,.84,granite,true)
+    }
+    // Side entry. The west wall faces away from the courtyard (negative d).
+    wall(at(.41,-2.1),at(.67,-2.1),.79,95,104.46)
+    wall(at(.43,-2.1),at(.43),.62,95,104.46)
+    wall(at(.65,-2.1),at(.65),.62,101.1,104.46)
+    wall(at(.43,-1.08),at(.65,-1.08),1.36,101.1,104.39)
+    // Iron gate on the north return, inside the stone jambs.
+    const gate=new Detail()
+    const bar=(d:number,y:number)=>at(.65,d).setY(y)
+    for(let j=0;j<10;j++){
+      const d=-1.69+j*.13
+      gate.quad(bar(d,97.7),bar(d+.04,97.7),bar(d+.04,100.65),bar(d,100.65),iron)
+    }
+    for(const y of [99,100.39]){
+      gate.quad(bar(-1.73,y),bar(-.44,y),bar(-.44,y+.09),bar(-1.73,y+.09),iron)
+    }
+    const grille=gate.finish()
+    grille.material.side=T.DoubleSide
+    facades.add(grille)
+    for(const t of [.44,.59])wall(at(t,-2.1),at(t+.062,-2.1),.79,104.45,105.08)
     const east=site.parts.find(p=>p.name==='Keep east')!
-    const [p,q]=east.points.map(([u,v])=>new T.Vector3(x+u,0,z+v))
-    wall(p.clone().lerp(q,.4),p.clone().lerp(q,.6),2.3,95,105.42)
+    eastTower(batch,east,x,z)
   }
   if(site.site==='fog')facades.add(battery(batch,site,x,z))
   else for(const ruin of site.ruins??[]){
     const pts=ruin.points.map(([a,b])=>new T.Vector3(x+a,0,z+b))
-    const height:Record<string,number>={'Quarter Wall range':1.1,'Quarter Wall yard':.62,Hospital:1.54}
-    const ht=height[ruin.name]
+    if(ruin.name==='Hospital'){hospital(batch,pts,ruin.grade);continue}
+    const yard=ruin.name==='Quarter Wall yard'
+    // Edge order N, E, S, W. Locations along each run follow the aerial trace.
+    const ht=yard ? .86 : 1.66
     function run(a:V,b:V,g:number[],edge:number){
       const dir=b.clone().sub(a).normalize()
       const side=dir.clone().cross(up).multiplyScalar(.29)
@@ -162,11 +250,22 @@ export function masonry(grid:Grid,site:Site,map:T.Texture,facades:T.Group){
         return T.MathUtils.lerp(g[j],g[j+1]??g[j],i-j)
       }
       function high(t:number){
-        return base(t)+ht+.08*Math.sin(t*len*4.7)+.06*Math.cos(t*len*2.8)
+        let crown=ht
+        if(edge===4)crown=.92
+        if(edge%2===1)crown*=Math.min(1,.24+Math.abs(t-.5)*4)
+        return base(t)+crown+.08*Math.sin(t*len*4.7)+.06*Math.cos(t*len*2.8)
       }
       for(let j=0;j<count;j++){
         const i=j/count,k=(j+1)/count,t=(i+k)/2
-        const gate=edge===2&&Math.abs(t-.5)*len<.53
+        const near=(u:number,w=1)=>Math.abs(t-u)*len<w/2
+        if(yard){
+          if(edge===1&&(near(.43,.95)||near(.56,.9)||near(.76,.9)))continue
+        }else{
+          if(edge===1&&(near(.16)||near(.5,6.5)||near(.84)))continue
+          if(edge===3&&(near(.5,2.8)||near(.16)||near(.84)))continue
+          if(edge===4&&t>.52)continue
+        }
+        const window=!yard&&edge===1&&[.065,.265,.735,.935].some(u=>near(u))
         const block=(low:(v:number)=>number,top:(v:number)=>number)=>{
           const a=p(i,1,top(i)),b=p(k,1,top(k)),c=p(k,-1,top(k)),d=p(i,-1,top(i))
           const e=p(i,1,low(i)),f=p(k,1,low(k)),u=p(k,-1,low(k)),v=p(i,-1,low(i))
@@ -174,18 +273,20 @@ export function masonry(grid:Grid,site:Site,map:T.Texture,facades:T.Group){
           batch.quad(e,f,b,a,granite);batch.quad(u,v,d,c,granite)
           batch.quad(v,e,a,d,granite);batch.quad(f,u,c,b,granite)
         }
-        if(!gate)block(v=>base(v)-1.25,high)
+        block(v=>base(v)-1.25,window?v=>base(v)+.56:high)
       }
     }
     pts.forEach((p,i)=>{
       if(ruin.name!=='Quarter Wall yard'||i!==3)run(p,pts[(i+1)%4],ruin.grade[i],i)
     })
-    const partitions=ruin.name==='Quarter Wall range'?[.16,.46,.55,.7,.84]:[]
+    const partitions=yard?[.33,.67]:[.11,.22,.33,.67,.78,.89]
     for(const t of partitions){
       const edge=1
       const a=pts[edge].clone().lerp(pts[edge+1],t),b=pts[(edge+3)%4].clone().lerp(pts[edge+2],t)
       const sample=(i:number,v:number)=>ruin.grade[i][Math.round(v*(ruin.grade[i].length-1))]
-      run(a,b,[sample(edge,t),sample(edge+2,1-t)],4)
+      const grade=[sample(1,t),sample(3,1-t)]
+      if(yard)run(a,b,grade,4)
+      else run(b,a,grade.reverse(),4)
     }
   }
   return batch.textured(map)
@@ -210,71 +311,158 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
     const a=f.at(0,h+slope[reverse?i:j],.012),b=f.at(l,h+slope[reverse?j:i],.012)
     f.batch.quad(f.at(0,-2.5,.012),f.at(l,-2.5,.012),b,a,white)
     f.panel(m,-1.5,l,1.5+plinthHeight,.024,trinityGreen)
-    if(p.kind==='lean')return
+    if(p.kind==='lean'){
+      // Follow the ramp, including the reversed winding of the North link.
+      if(i%2){
+        const at=(v:V,y:number,z:number)=>v.clone().addScaledVector(up,y).addScaledVector(f.normal,z)
+        for(const [y,t,d] of [[-.23,.12,.14],[.03,.1,.09]]){
+          const c=at(a,y+t,d),e=at(b,y+t,d)
+          f.batch.quad(at(a,y,d),at(b,y,d),e,c,white)
+          f.batch.quad(c,e,at(b,y+t,-.04),at(a,y+t,-.04),white)
+        }
+      }
+      return
+    }
     if(p.kind==='gable'&&i%2)f.batch.tri(a,b,f.at(m,h+p.rise,.012),white)
     if(p.kind==='flat'){
       f.panel(m,h-.1,l+.06,.36,.031,white,.24)
       f.band(h-.28,.16,0xdcdfd9)
       f.band(h+.21,.09,white)
     }
-    if(name.endsWith('keepers'))pattern(i%2?'wwww':'w-w')
-    else if(name.endsWith('engine'))pattern(i%2?'wd':i===0?'wsw':'wdw')
-    else if(name.endsWith('porch')&&i===2)f.door(m,1,2,trinityGreen)
-    else if(name==='South shelter'&&i===1)f.door(m,1.8,2.22,trinityGreen)
+    if(name==='North engine'&&i===0){
+      // The curved seaward extension crosses the north edge of the traced roof.
+      const x=l-5.2
+      const arc=(k:number,y:number)=>f.at(x-1.95*Math.cos(k*Math.PI/16),y,1.28*Math.sin(k*Math.PI/16))
+      for(let k=0;k<16;k++){
+        for(const [lo,hi,tint] of [[-2,plinthHeight,trinityGreen],[plinthHeight,h+.31,white]]){
+          f.batch.quad(arc(k,lo),arc(k+1,lo),arc(k+1,hi),arc(k,hi),tint)
+        }
+        f.batch.tri(f.at(x,h+.31,0),arc(k,h+.31),arc(k+1,h+.31),0xb8bbb9)
+      }
+      f.sash(2.4,1.1,1,1.24,3,4,trinityGreen)
+    }else if(name.endsWith('keepers')){
+      // Long sides at South meet the porch and the enclosed link centrally.
+      pattern(name==='South keepers'?(i%2?'ww--ww':'ww'):i%2?'wwww':'w-w')
+    }else if(name.endsWith('engine')){
+      if(name==='North engine'&&i===2)pattern('w-w')
+      else if(name==='South engine'&&i===3)pattern('---s')
+      else pattern(i%2?'wd':i===0?'wsw':'wdw')
+    }else if(name.endsWith('porch')&&i===(name==='North porch'?2:0))f.door(m,1,2,trinityGreen)
+    else if(name==='South store'&&i===2){
+      f.panel(m,.2,1.22,.84,.048,iron)
+      for(let j=0;j<7;j++)f.panel(m,.24+j*.11,1.2,.065,.092,white,.06)
+    }else if(name==='South shelter'){
+      if(i===1)f.door(m,1.8,2.22,trinityGreen)
+      if(i%2===0)f.band(h-.09,.12,0x828886)
+    }
     return
   }
   if(name==='Time hut'){
     if(i===0){
       f.sash(l*.36,1.1,1.2,1.02,3,2)
-      f.panel(l*.8,1.27,.77,.79,.092,trim,.115)
-      f.disk(l*.8,1.67,.29,.117,0x434543)
-      for(const dy of [-.09,0,.09])f.panel(l*.8,1.66+dy,.28,.02,.122,trim)
+      for(let j=0;j<3;j++)f.panel(l*.8,1.25+j*.28,.84,.272,.092,trim,.115)
+      f.disk(l*.8,1.67,.34,.11,0x796f61)
+      f.disk(l*.8,1.67,.3,.126,0xd3cbb8)
+      f.disk(l*.8,1.67,.273,.14,0x434543)
+      for(const dy of [-.09,0,.09])f.panel(l*.8,1.66+dy,.28,.02,.155,trim)
     }else if(i===1)f.door(m,.94,2.06,0x414643)
     else if(i===3)f.sash(m,1.46,.52,.48,1,1)
-    if(i===0||i===2)f.band(h+(i===0?p.rise:0)-.06,.18)
-  }else if(name==='Old keepers'){
-    f.band(3.18,.18);f.band(h-.26,.19)
-    if(i%2===0){
-      for(const u of [.17,.5,.83]){
-        f.sash(l*u,4.08,1.49,1.2,3,3)
-        if(u===.5&&i===2)f.door(l*u)
-        else f.sash(l*u,1,1.25,1.42,3,4)
-      }
-    }else if(i===3)f.sash(m,4.5,1.01,1.35)
-  }else if(name==='Old passage'){
-    if(i%2===0)pattern('ss')
-  }else if(name.startsWith('Old ')){
-    if(i===1)f.door(m,2.34,2.26)
-    if(i===2)pattern('s-s')
-  }else if(name.startsWith('Stoneycroft')){
-    f.panel(m,-1.8,l,h+1.8,.012,0xc3bcae)
-    if(name==='Stoneycroft'){
-      if(i===2)pattern('wdw',.83)
-      if(i%2)pattern('s')
-      if(i%2)f.batch.tri(f.at(0,h,.012),f.at(l,h,.012),f.at(m,h+p.rise,.012),0xc3bcae)
-    }else if(i===2&&h>2.1)pattern('s')
-  }else if(name==='Castle cottage'){
-    if(i===2){
-      for(const u of [.13,.34,.76])f.sash(l*u,.35,.91,1.04,3,3)
-      f.door(l*.55,.97,1.99,green)
-    }else if(i===3)f.sash(m,.47,1.49,1.17,2,2)
-  }else if(name.startsWith('Keep ')){
-    if(i===0){
-      const top=h+p.rise
-      f.panel(m,top-.17,l+.09,.51,.04,granite,.57)
-      const n=Math.round(l/1.67)
-      for(let j=0;j<n;j++)f.panel((j+.5)*l/n,top+.3,.87,.57,.048,granite,.55)
-      for(const u of [.24,.72])f.sash(l*u,2.46,.49,.79,2,2)
-    }else if(i===2){
-      f.door(m,1.04,2.1,0xd9cba8)
-      for(const u of [.12,.32,.68,.88])f.sash(l*u,.88,.96,1.29,3,3)
-      for(const u of [.32,.5,.68])f.sash(l*u,2.85,.77,.94,2,3)
-      for(let j=0;j<5;j++){
-        const x=l*(j+.5)/5
-        f.panel(x,2.26,1.4,.17,.15,0x985f46,.17)
-        for(const s of [-1,1])f.panel(x+s*.6,j===2?0:.83,.16,j===2?2.26:1.43,.1,0x985f46,.11)
+    if(i===0||i===2)f.band(h+(i===0?p.rise:0)-.06,.13,0x484f52)
+    if(i===1){
+      // Corrugated iron ribs along the fall, interpolated across the actual roof.
+      const [a,b,c,d]=p.points
+      const rib=(t:number,y:number)=>f.at(l,h+p.rise+y,0)
+        .add(new T.Vector3(a[0]-b[0],0,a[1]-b[1]).multiplyScalar(t))
+      const end=(t:number,y:number)=>f.at(0,h+y,0)
+        .add(new T.Vector3(d[0]-c[0],0,d[1]-c[1]).multiplyScalar(t))
+      for(let j=0;j<22;j++){
+        const t=(j+.5)/22
+        f.batch.quad(rib(t-.011,.01),rib(t,.045),end(t,.045),end(t-.011,.01),0x636b6e)
+        f.batch.quad(rib(t,.045),rib(t+.011,.01),end(t+.011,.01),end(t,.045),0x3f4648)
       }
     }
+  }else if(name==='Old keepers'){
+    f.panel(m,3.55,l+.42,.19,.25,trim,.32)
+    f.panel(m,h-.26,l+.42,.19,.25,trim,.32)
+    function mullions(x:number,y:number,count:number){
+      const width=.74*count
+      f.panel(x,y-.09,width+.32,1.43,.023,0x6f695f)
+      for(let j=0;j<count;j++)f.sash(x+(j-(count-1)/2)*.74,y,.6,1.16,2,4)
+      for(let j=0;j<=count;j++)f.panel(x+(j-count/2)*.74,y,.14,1.2,.15,trim,.17)
+      f.panel(x,y+1.18,width+.36,.2,.21,trim,.24)
+    }
+    if(i%2===0){
+      for(const u of [.17,.5,.83])for(const y of [.96,3.86]){
+        mullions(l*u,y,(i===0?u>.8:u<.2)?3:2)
+      }
+      for(let j=0;j<18;j++)f.panel((j+.5)*l/18,h-.08,.14,.14,.29,0x625c50,.3)
+      for(const u of i===0?[.67,.976]:[.024,.33])f.panel(l*u,-.54,.46,h+.27,.2,granite,.24)
+    }else if(i===3){
+      for(const x of [.25,l-.25]){
+        f.panel(x,-.54,.55,h+.32,.25,granite,.32)
+        f.panel(x,h-.4,.77,.43,.37,trim,.39)
+      }
+      const arch=(k:number,r:number,z:number)=>f.at(m+r*Math.cos(k*Math.PI/24),4.42+r*Math.sin(k*Math.PI/24),z)
+      for(let k=0;k<24;k++){
+        f.batch.tri(f.at(m,4.42,.014),arch(k,1.42,.014),arch(k+1,1.42,.014),0x867e70)
+        f.batch.quad(arch(k,1.42,.1),arch(k,1.69,.1),arch(k+1,1.69,.1),arch(k+1,1.42,.1),k%2?granite:trim)
+      }
+      f.panel(m,3.75,2.84,.67,.014,0x867e70)
+      mullions(m,3.87,2)
+      const apex=f.at(m,h+p.rise,.24)
+      for(const [a,b] of [[f.at(0,h,.24),apex],[apex,f.at(l,h,.24)]]){
+        const c=b.clone().addScaledVector(up,.21),d=a.clone().addScaledVector(up,.21)
+        f.batch.quad(a,b,c,d,trim)
+        const back=(v:V)=>v.clone().addScaledVector(f.normal,-.45)
+        f.batch.quad(d,c,back(c),back(d),trim)
+        f.batch.quad(b,a,back(a),back(b),granite)
+      }
+    }
+  }else if(name==='Old passage'){
+    f.band(h-.16,.22,trim)
+    if(i===2){
+      const x=l-1.63
+      f.door(x,1.37,2.24,0x38443f)
+      f.panel(x,0,.06,2.2,.095,iron)
+      for(const side of [-1,1]){
+        f.sash(x+side*1.05,.79,.38,1.37,1,4)
+        for(const y of [.22,1.14])f.panel(x+side*.33,y,.48,.79,.083,0x45544d,.04)
+      }
+    }else if(i===0)f.sash(1.5,1.04,.68,.86,2,2)
+  }else if(name.startsWith('Old ')){
+    // Both service ranges face in towards the lighthouse yard.
+    const west=name==='Old west store'
+    if(i===(west?0:2))pattern(west?'s-d-s-d-s':'s-d-s')
+    if(i===1&&west)f.door(m,2.34,2.26)
+    if(i%2===0)f.band(h-.13,.14,0x585956)
+  }else if(name.startsWith('Stoneycroft')){
+    const render=0xdad6c8
+    const slope=(j:number)=>p.kind==='lean'&&j<2?p.rise:0
+    const a=f.at(0,h+slope(reverse?i:(i+1)%4),.012)
+    const b=f.at(l,h+slope(reverse?(i+1)%4:i),.012)
+    f.batch.quad(f.at(0,-1.8,.012),f.at(l,-1.8,.012),b,a,render)
+    if(name==='Stoneycroft'){
+      if(i%2)f.batch.tri(a,b,f.at(m,h+p.rise,.012),render)
+      if(i===2){
+        for(const u of [.2,.8])f.sash(l*u,.94,1.09,1.46,2,2,white)
+        f.door(m,1,2.33,green)
+        for(let k=0;k<2;k++)f.panel(m,f.groundAt(m)-.18,1.57-k*.16,.34+k*.15,.72-k*.31,granite,.74-k*.31)
+        f.band(h-.12,.13,iron)
+      }
+      if(i===3)f.sash(m,.94,1.09,1.46,2,2,white)
+    }else if(name.endsWith('rear')&&i===2){
+      f.sash(.79*l,.49,.96,1.02,5,4,white)
+      for(const u of [.16,.41])f.sash(u*l,.68,1.02,.81,2,2,white)
+    }else if(name.endsWith('porch')){
+      if(i===2){
+        f.door(m,.94,2.1,green)
+        f.timber=true
+        f.sash(m,f.groundAt(m)+.65,.74,1.23,4,5)
+      }
+      if(i===3)f.sash(m,1.1,1.54,.88,3,1,white)
+    }
+  }else if(name==='Castle cottage'||name.startsWith('Keep ')){
+    castleWall(f,p,i)
   }else if(name==='Jetty shed'){
     const boards=Math.ceil(l/.24)
     for(let j=0;j<boards;j++)f.panel((j+.5)*l/boards,-1.1,l/boards,h+1.1,.02,j%3?0x6e685c:0x81786b)
@@ -287,18 +475,41 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
       f.panel(x,-.5,l/5-.44,3.24,.065,0x505655,.09)
       for(let k=0;k<15;k++)f.panel(x,.18*k,l/5-.44,.024,.078,0x858985)
     }
-    if(i%2===0)f.band(h-.19,.23)
+    if(i%2===0){
+      f.band(h-.13,.16,iron)
+      for(const x of [.15,m,l-.15])f.panel(x,-.4,.12,h+.29,.19,iron,.13)
+      if(i===2)for(let j=0;j<=5;j++){
+        const x=j*l/5
+        f.panel(x,-.46,.17,h+.32,.131,0x675c4d,.15)
+      }
+    }else{
+      f.panel(m,-.5,.085,3.34,.092,iron)
+      f.panel(m,2.82,4.14,.16,.15,iron,.18)
+      for(const side of [-1,1])f.panel(m+side*1.98,-.55,.13,3.4,.14,iron,.15)
+    }
   }
 }
 
 export function islandRidge(f:Face,p:Part){
   const h=f.height+p.rise
-  function chimney(x:number,w:number){
-    f.panel(x,h-.66,w,1.73,.45,granite,.91)
-    f.panel(x,h+1,w+.17,.19,.54,trim,1.08)
-    for(const s of [-1,1])f.panel(x+s*.22,h+1.17,.28,.31,.16,granite,.32)
+  if(p.name==='Old keepers'){
+    const x=f.length/2
+    f.panel(x,h-.96,1.56,2.02,.68,granite,1.36)
+    f.panel(x,h+.9,1.77,.22,.78,trim,1.56)
+    for(const dx of [-.48,0,.48])for(const z of [-.27,.27]){
+      f.panel(x+dx,h+1.12,.34,.31,z+.17,trim,.34)
+      f.panel(x+dx,h+1.434,.23,.008,z+.115,iron,.23)
+    }
   }
-  if(p.name==='Old keepers')chimney(f.length/2,1.44)
-  if(p.name==='Stoneycroft')for(const x of [.58,f.length-.58])chimney(x,.76)
-  if(p.name.startsWith('Keep '))chimney(f.length*.5,.94)
+  if(p.name==='Stoneycroft'){
+    for(const x of [.58,f.length-.58]){
+      f.panel(x,h-.51,.78,1.34,.4,0xdad6c8,.8)
+      f.panel(x,h+.83,.92,.14,.47,trim,.94)
+      if(x<1)f.panel(x,h+.97,.29,.44,.15,0xe0bc7d,.3)
+      else{
+        const corners=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([dx,dz])=>f.at(x+dx*.48,h+.97,dz*.48))
+        corners.forEach((v,j)=>f.batch.tri(v,corners[(j+1)%4],f.at(x,h+1.21,0),iron))
+      }
+    }
+  }
 }

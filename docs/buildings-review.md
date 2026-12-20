@@ -1,0 +1,71 @@
+# Lundy building review
+
+This pass covers the village and outlying sites in the two roof surveys. The Battery, Tibbetts, St Helen’s and MS Oldenburg retain their previous models. Footprints and levels come from the existing survey. The [2023 orthophotography](sources.md) was checked again for roof forms, surviving walls and junctions. Historic descriptions can predate repairs. The images below are renders, not reference photographs.
+
+## Photographic comparisons
+
+Pages 2–8 of the private comparison PDF show the updated buildings beside the reference photographs, with credits and source links. The camera angles are approximate.
+
+- [St John’s cottages](../output/buildings-review/st-johns.jpg) occupy the survey parts labelled Lane shed and Lane shed annex. Their identification is inferred from their position beside Old School and the former barn described by the Landmark Trust for [Big](https://www.landmarktrust.org.uk/properties/st-johns-big/) and [Little](https://www.landmarktrust.org.uk/properties/st-johns-little/). The model uses a shallow eastward roof fall, pale wings and a projecting granite centre.
+- [Radio Room](../output/buildings-review/radio.jpg) has a recessed north bay, two roof heights, a pale door and a raised terrace. The depth of the terrace is estimated.
+- [Quarry Hospital](../output/buildings-review/hospital.jpg) shows the south gable and projecting privy beside the east wall. Three lintels span open windows. The northern opening has a broken crown.
+- [Marisco Castle](../output/buildings-review/castle.jpg) includes a stepped east projection, a tapered base, brick-trimmed windows at [Keep East](../output/buildings-review/keep-east.jpg) and a north-facing entrance and rooflights at [Castle Cottage](../output/buildings-review/castle-cottage.jpg).
+
+## Comparing the models
+
+Select a thumbnail for a closer view. The left column uses the saved Stage 2 previews. Changes to the terrain, lighting or imagery between captures are incidental.
+
+| Building | Stage 2 | Revised |
+| --- | --- | --- |
+| Quarry Hospital | [![Quarry Hospital](../output/island-stage-2/hospital.jpg)](../output/island-stage-2/hospital.jpg) | [![Quarry Hospital](../output/buildings-review/hospital.jpg)](../output/buildings-review/hospital.jpg) |
+| Quarter Wall | [![Quarter Wall](../output/island-stage-2/quarter.jpg)](../output/island-stage-2/quarter.jpg) | [![Quarter Wall](../output/buildings-review/quarter.jpg)](../output/buildings-review/quarter.jpg) |
+| Marisco Castle | [![Marisco Castle](../output/island-stage-2/castle.jpg)](../output/island-stage-2/castle.jpg) | [![Marisco Castle](../output/buildings-review/castle.jpg)](../output/buildings-review/castle.jpg) |
+| Stoneycroft | [![Stoneycroft](../output/island-stage-2/stoney.jpg)](../output/island-stage-2/stoney.jpg) | [![Stoneycroft](../output/buildings-review/stoney.jpg)](../output/buildings-review/stoney.jpg) |
+| Marisco Tavern | [![Marisco Tavern](../output/village-stage-2/tavern.jpg)](../output/village-stage-2/tavern.jpg) | [![Marisco Tavern](../output/buildings-review/tavern.jpg)](../output/buildings-review/tavern.jpg) |
+| Old House | [![Old House](../output/village-stage-2/manor.jpg)](../output/village-stage-2/manor.jpg) | [![Old House](../output/buildings-review/manor.jpg)](../output/buildings-review/manor.jpg) |
+| Shop | [![Shop](../output/village-stage-2/stores.jpg)](../output/village-stage-2/stores.jpg) | [![Shop](../output/buildings-review/stores.jpg)](../output/buildings-review/stores.jpg) |
+| Millcombe House | [![Millcombe House](../output/village-stage-2/millcombe.jpg)](../output/village-stage-2/millcombe.jpg) | [![Millcombe House](../output/buildings-review/millcombe.jpg)](../output/buildings-review/millcombe.jpg) |
+| Old School | [![Old School](../output/village-stage-2/school.jpg)](../output/village-stage-2/school.jpg) | [![Old School](../output/buildings-review/school.jpg)](../output/buildings-review/school.jpg) |
+| Bramble Villas | [![Bramble Villas](../output/village-stage-2/bramble.jpg)](../output/village-stage-2/bramble.jpg) | [![Bramble Villas](../output/buildings-review/bramble.jpg)](../output/buildings-review/bramble.jpg) |
+
+## Building records
+
+- [Village core](buildings-core.md) covers the tavern, shops, farm accommodation, Black Shed, Old House, Radio Room, Square Cottage and Government House.
+- [Millcombe and the timber cottages](buildings-cottages.md) covers the main house, Old School, Bramble Villas, Hanmers and the Quarters.
+- [Lighthouse stations and the Timekeeper’s Hut](buildings-lights.md) includes the keepers’ houses, passages and stores. See the close views of [North Light](../output/buildings-review/lights1.jpg), [South Light](../output/buildings-review/lights2.jpg) and [Old Light](../output/buildings-review/lights3.jpg).
+
+### Castle
+
+[Historic England 1104957](https://historicengland.org.uk/listing/the-list/list-entry/1104957) and the [National Trust keep survey](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA103997) describe the round turrets, slate course, mostly blind outer walls and [side entrance](../output/buildings-review/entrance.jpg). The east retains small lights and putlog holes. The projection depth, gate alignment, merlons and turret proportions are estimates. The inner ranges use the surveyed lean-to footprints with small adjustments at the courtyard junctions.
+
+The [north](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102008), [east](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA103627) and [south](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102588) cottages have separate courtyard layouts. Paired casements, timber versus brick surrounds and high-side chimney positions follow those inventories. The [former cable hut](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102664) has two single lights to the north and a square four-pane east window. Its entrance position is approximate.
+
+### Quarry ruins
+
+The [infirmary survey](https://historicengland.org.uk/listing/heritage-gateway/results/record/c39bc47e-3b72-4a06-9863-681629e456a2/MDV20638) identifies four east openings, a northwest doorway, a north window, a northeast hearth and a south privy. The large western breach and privy position are visible on the mosaic. The model estimates the lintel heights and shows one low transverse division. The [National Trust](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA101941) also mentions a second division whose course is uncertain.
+
+At [Quarter Wall](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA103569), three east-facing cottages explain the yard divisions. The aerial trace shows a collapsed middle, short western partitions and breaks in the long walls. The roofless model keeps the central gap. Sills, wall heights, uneven crowns and the surviving lengths of the partitions are approximate.
+
+### Stoneycroft and the landing
+
+[Stoneycroft’s building inventory](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA100372) distinguishes the capped east stack from the single yellow pot to the west. It records two front steps, two panes per sash, different rear windows and a glazed east entrance. The model interprets the porch layout and the later render. The aerial roof colour includes baked sunlight.
+
+The [shore building engineer](https://www.johngrimes.co.uk/case-studies/lundy-island-bristol-channel/) confirms a timber skin over a steel frame. The [landing view](https://www.geograph.org.uk/photo/7990179) and aerial trace constrain the massing. The split doors, posts, rainwater goods and shutter spacing remain estimates. The jetty and vessel are unchanged.
+
+### Auxiliary buildings
+
+| Survey parts | Changes and evidence |
+| --- | --- |
+| Roundhouse | [MNA105178](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA105178) describes a curved slate roof, north rooflight, shuttered door and vents. The [revised roof](../output/buildings-review/barnrear.jpg) rises to the survey peak. Its slope, door position and vent sizes are estimates. |
+| Eastern bank range | The [rear range at Millcombe](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104346) has one pitch, plank doors and twelve-pane sashes. The low side faces the cobbled yard. Bay spacing is inferred. |
+| Bend store | Position and footprint match [the garden folly](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA103168). The [render](../output/buildings-review/folly.jpg) shows raised stone ends with slate caps, barred west and north openings and an east door. The front arch and crenellations are schematic. |
+| Farm east and west, cross range, Stock shed | The mosaic shows adjoining roofs, vents and the open yard to the north. Paired doors avoid shared walls. Vent positions and counts are approximate. |
+| North barn and porch, upper east and west sheds, east and south extensions, Paddock shed, stock yard cabin | Light and dark sheet colours, road access and the red paddock roof guide these individually sized ranges. The upper east ridge carries three vents. |
+| Yard hut and store, Garden shed, Garden south shed and Garden hut | The aerial outline and terrain grades guide the cladding, openings and drainage. Small buildings use narrower door sets. |
+| Yard west, east and office, Road store | The paired yard buildings open away from their shared edge. The office faces the open yard. The gabled Road store has end copings and a wider door. |
+
+No independent elevation survey was located for the modern sheds and minor yard buildings. Their materials, door types and window layouts are inferred. Survey labels identify mesh parts and do not establish current use.
+
+## Verification
+
+Run `npm test`, `.venv/bin/python -m unittest discover -s tests` and `npm run build`. The tests cover the two revised roof profiles, the hospital breach, door and privy, and the central gap at Quarter Wall. Use the [existing inspection script](village-stage-2.md#maintenance) with a fresh PREVIEWS directory to keep the baseline images. The close views use temporary camera positions.

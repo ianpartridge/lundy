@@ -111,3 +111,20 @@ test('Oldenburg follows the tide while the jetty stays fixed',()=>{
     assert(Math.abs(clearance(...local(grid,214509,143775))-5.8)<.05)
   }
 })
+
+test('quarry ruins retain the northwest hospital door, southern privy and collapsed centre of the cottages',()=>{
+  function probe(name:string){
+    const site=sites.find(s=>s.site===name)!
+    const {clearance}=buildingSite(site,grid,new Texture(),new Texture(),site)
+    return (e:number,s:number)=>clearance(...local(grid,site.west+e,site.north-s))
+  }
+  const hospital=probe('hospital')
+  assert.equal(hospital(28.4,4.1),0)
+  assert(hospital(31,4.27)>131)
+  assert(hospital(29.6,17.2)>131)
+  assert.equal(hospital(26.2,13),0)
+  const cottages=probe('quarter')
+  assert.equal(cottages(59,77),0)
+  assert(cottages(59.7,64)>124)
+  assert(cottages(58.4,89)>124)
+})
