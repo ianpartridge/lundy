@@ -12,7 +12,7 @@ const sites:Site[]=json('public/landmarks/survey.json')
 const views=json('config/landmarks/views.json')
 
 test('viewpoint names and direct links are unique',()=>{
-  const keys=views.flatMap(v=>[v.id,...(v.alias?[v.alias]:[])])
+  const keys=views.flatMap(v=>[v.id,...(v.alias?[v.alias]:[]),...(v.legacyLinks??[])])
   assert(keys.every(Boolean))
   assert.equal(new Set(keys).size,keys.length)
   assert.equal(new Set(views.map(v=>v.name)).size,views.length)

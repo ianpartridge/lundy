@@ -13,7 +13,7 @@ const browser=await chromium.launch({channel:'chrome'})
 try {
  for(const mode of ['before','after']){
    const page=await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:1})
-   await page.goto('http://127.0.0.1:5173/?clean&view=battery-cliffs&capturePass'+(mode==='before'?'&terrain=base':'&terrain=battery'))
+   await page.goto('http://127.0.0.1:5173/?clean&view=battery&capturePass'+(mode==='before'?'&terrain=base':'&terrain=battery'))
    await page.waitForSelector('body[data-ready]',{timeout:90000})
    const encoder=spawn(ffmpeg,['-hide_banner','-loglevel','error','-f','image2pipe','-framerate','30','-i','-','-c:v','ffv1',join(temp,mode+'.mkv')],{stdio:['pipe','ignore','inherit']})
    const finished=once(encoder,'close')

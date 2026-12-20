@@ -106,9 +106,14 @@ async function start(){
  const views=[...configuredViews].sort((a,b)=>a.name.localeCompare(b.name,'en-GB'))
  for(const {name} of views)places.add(new Option(name))
  const jump=()=>{
-   const {name,easting:e,northing:n,offset:[dx,dy,dz]}=views[places.selectedIndex]
+   const view=views[places.selectedIndex]
+   // Keep the original terrain comparison camera for the still and film exporters.
+   const comparison=view.id==='fog' && (params.has('capturePass') || params.has('captureComparison'))
+   const {name,easting:e,northing:n,offset:[dx,dy,dz],focusElevation,focusHeight}=comparison
+     ? {...view,easting:212851,northing:144912,offset:[-265,105,135],focusElevation:undefined}
+     : view
    const [x,z]=local(terrain.g,e,n)
-   orbit.target.set(x,views[places.selectedIndex].focusElevation??terrain.baseGround(x,z)+(views[places.selectedIndex].focusHeight??0),z)
+   orbit.target.set(x,focusElevation??terrain.baseGround(x,z)+(focusHeight??0),z)
    const overview=name==='Island overview'
    fog.density=overview ? 0.000014 : 0.000062
    const framing=overview?Math.max(1,1.4*innerHeight/innerWidth):1
@@ -117,7 +122,7 @@ async function start(){
    el('stage').dataset.pose=JSON.stringify({position:camera.position.toArray(),target:orbit.target.toArray(),quaternion:camera.quaternion.toArray(),verticalFov:camera.fov})
  }
  const requested=params.get('view')??''
- const initialView=views.find(view=>view.id===requested || view.alias===requested)
+ const initialView=views.find(view=>view.id===requested || view.alias===requested || view.legacyLinks?.includes(requested))
    ??views.find(view=>view.id==='overview')
  if(initialView)places.value=initialView.name
  places.onchange=jump;jump()
@@ -223,7 +228,7 @@ async function start(){
    const a=document.createElement('a');a.download='Lundy-terrain.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})}
  function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
  window.addEventListener('resize',resize);resize()
- if(params.has('capturePass') && places.value==='Battery Point offshore'){
+ if(params.has('capturePass') && places.value==='Battery'){
    const setPose=batteryPass(camera,orbit.target.clone())
    // Capture synchronously at a supplied time, without advancing OrbitControls.
    Object.assign(window,{renderBatteryFrame:(seconds:number)=>{
