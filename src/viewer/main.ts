@@ -1,7 +1,7 @@
 import {tidePanel} from './tide-panel'
 import {loadBuildings} from '../buildings/village'
 import {batteryPass} from './battery-pass'
-import views from '../../config/landmarks/views.json'
+import configuredViews from '../../config/landmarks/views.json'
 import * as T from 'three/webgpu'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {loadTerrain} from '../terrain/mesh'
@@ -96,6 +96,7 @@ async function start(){
    }finally{loadingBuildings=false}
  }
  const places=el<HTMLSelectElement>('places'),mode=el<HTMLSelectElement>('mode')
+ const views=[...configuredViews].sort((a,b)=>a.name.localeCompare(b.name,'en-GB'))
  for(const {name} of views)places.add(new Option(name))
  const jump=()=>{
    const {name,easting:e,northing:n,offset:[dx,dy,dz]}=views[places.selectedIndex]
@@ -110,22 +111,52 @@ async function start(){
  }
  const requested=params.get('view')??''
  const initialView=views.find(view=>view.id===requested || view.alias===requested)
+   ??views.find(view=>view.id==='overview')
  if(initialView)places.value=initialView.name
  places.onchange=jump;jump()
  const coast=await (await fetch('./terrain/tidal.json')).json() as {kind:{CLASSIFICA:string},points:[number,number][]}[]
  const map=el<HTMLCanvasElement>('map'),ctx=map.getContext('2d')!
- const base=document.createElement('canvas');base.width=175;base.height=300
+ const base=document.createElement('canvas');base.width=map.width;base.height=map.height
  const pen=base.getContext('2d')!
  for(const line of coast){
    pen.beginPath();line.points.forEach(([e,n],i)=>{const x=(e-212000)/20,y=(149000-n)/20;i?pen.lineTo(x,y):pen.moveTo(x,y)})
    pen.strokeStyle=line.kind.CLASSIFICA.includes('High')?'#f0e9bd':'#709396';pen.lineWidth=1.25;pen.stroke()
  }
+ const forward=new T.Vector3()
+ const cone=ctx.createRadialGradient(0,0,6,0,0,35)
+ cone.addColorStop(0,'#ffce81cc')
+ cone.addColorStop(1,'#ffce8126')
+ let lastMapX=NaN,lastMapY=NaN,lastHeading=NaN
  function drawMap(){
-   ctx.clearRect(0,0,175,300);ctx.drawImage(base,0,0)
-   const focus=mode.value==='Orbit'?orbit.target:camera.position
-   const x=(focus.x+terrain.g.origin[0]-212000)/20,y=(149000-terrain.g.origin[1]+focus.z)/20
-   ctx.strokeStyle='#ffce81';ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.stroke()
-   ctx.fillStyle='#ffce81';ctx.fillRect(x-1.5,y-1.5,3,3)
+   const x=(camera.position.x+terrain.g.origin[0]-212000)/20
+   const y=(149000-terrain.g.origin[1]+camera.position.z)/20
+   camera.getWorldDirection(forward)
+   const heading=Math.atan2(forward.z,forward.x)
+   if(x===lastMapX&&y===lastMapY&&heading===lastHeading)return
+   lastMapX=x;lastMapY=y;lastHeading=heading
+   const cx=map.width/2,cy=map.height/2
+   ctx.clearRect(0,0,map.width,map.height);ctx.drawImage(base,0,0)
+   ctx.fillStyle=ctx.strokeStyle='#ffce81';ctx.lineWidth=2
+   // Intersect the bearing to a distant camera with the inset map border.
+   const dx=x-cx,dy=y-cy
+   const ratio=Math.max(Math.abs(dx)/(cx-9),Math.abs(dy)/(cy-9))
+   ctx.save()
+   ctx.translate(cx+dx/Math.max(1,ratio),cy+dy/Math.max(1,ratio))
+   // The cone follows the view independently of the off-map position arrow.
+   ctx.save()
+   ctx.rotate(heading)
+   ctx.fillStyle=cone
+   ctx.beginPath();ctx.arc(0,0,35,-.5,.5);ctx.arc(0,0,7,.5,-.5,true)
+   ctx.closePath();ctx.fill();ctx.restore()
+   if(ratio>1){
+     ctx.rotate(Math.atan2(dy,dx))
+     ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-8,8);ctx.lineTo(-4,0);ctx.lineTo(-8,-8)
+     ctx.closePath();ctx.fill()
+   }else{
+     ctx.beginPath();ctx.arc(0,0,6,0,Math.PI*2);ctx.stroke()
+     ctx.fillRect(-1.5,-1.5,3,3)
+   }
+   ctx.restore()
  }
  const keys=new Set<string>()
  window.addEventListener('keydown',e=>{if(!(e.target instanceof HTMLSelectElement))keys.add(e.code)})
@@ -193,6 +224,7 @@ async function start(){
    photos.update(camera)
    ocean.seconds.value=params.has('static')?0:now/1000
    renderer.render(scene,camera);count++
+   drawMap()
    if(now-last>750){
      const {render,memory}=renderer.info
      const interval=(now-last)/count
@@ -205,7 +237,7 @@ async function start(){
      el('textures').textContent=memory.textures.toLocaleString()
      el('memory').textContent=(memory.total/1048576).toFixed(1)+' MiB'
      el('tiles').textContent=(terrain.detail?.status()??'Fixed survey grid')+photos.status()
-     count=0;last=now;drawMap()
+     count=0;last=now
    }
    if(!document.body.dataset.ready){el('loading').hidden=true;document.body.dataset.ready='true'}
  })

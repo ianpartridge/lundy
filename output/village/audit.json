@@ -1,0 +1,112 @@
+{
+  "windows": {
+    "Tavern and Old House": [
+      213710,
+      144070,
+      72,
+      56
+    ],
+    "St Helen\u2019s Church": [
+      213755,
+      143975,
+      60,
+      46
+    ],
+    "Shop and barn": [
+      213670,
+      144175,
+      90,
+      72
+    ],
+    "Farm sheds": [
+      213638,
+      144209,
+      80,
+      60
+    ],
+    "West cottages": [
+      213625,
+      144110,
+      90,
+      74
+    ],
+    "East range": [
+      213790,
+      144060,
+      56,
+      44
+    ]
+  },
+  "stats": {
+    "All": {
+      "dsm_cells": 3969,
+      "model_cells": 3469,
+      "shared": 3033,
+      "intersection_over_union": 0.689,
+      "interior_samples": 1688,
+      "median_signed_m": -0.01,
+      "median_absolute_m": 0.19,
+      "p90_absolute_m": 0.65
+    },
+    "Tavern and Old House": {
+      "dsm_cells": 684,
+      "model_cells": 673,
+      "shared": 632,
+      "intersection_over_union": 0.872,
+      "interior_samples": 367,
+      "median_signed_m": 0.05,
+      "median_absolute_m": 0.16,
+      "p90_absolute_m": 0.47
+    },
+    "St Helen\u2019s Church": {
+      "dsm_cells": 310,
+      "model_cells": 307,
+      "shared": 285,
+      "intersection_over_union": 0.858,
+      "interior_samples": 177,
+      "median_signed_m": -0.1,
+      "median_absolute_m": 0.21,
+      "p90_absolute_m": 1.0
+    },
+    "Shop and barn": {
+      "dsm_cells": 851,
+      "model_cells": 885,
+      "shared": 773,
+      "intersection_over_union": 0.803,
+      "interior_samples": 491,
+      "median_signed_m": 0.17,
+      "median_absolute_m": 0.34,
+      "p90_absolute_m": 0.76
+    },
+    "Farm sheds": {
+      "dsm_cells": 1081,
+      "model_cells": 857,
+      "shared": 772,
+      "intersection_over_union": 0.662,
+      "interior_samples": 543,
+      "median_signed_m": 0.14,
+      "median_absolute_m": 0.26,
+      "p90_absolute_m": 0.67
+    },
+    "West cottages": {
+      "dsm_cells": 703,
+      "model_cells": 831,
+      "shared": 663,
+      "intersection_over_union": 0.761,
+      "interior_samples": 262,
+      "median_signed_m": -0.06,
+      "median_absolute_m": 0.12,
+      "p90_absolute_m": 1.25
+    },
+    "East range": {
+      "dsm_cells": 159,
+      "model_cells": 166,
+      "shared": 152,
+      "intersection_over_union": 0.879,
+      "interior_samples": 83,
+      "median_signed_m": -0.04,
+      "median_absolute_m": 0.14,
+      "p90_absolute_m": 0.52
+    }
+  }
+}
