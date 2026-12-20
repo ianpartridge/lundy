@@ -91,16 +91,16 @@ export async function loadTerrain(mode:'base'|'battery'|'island'='island'){
     }):null
   function sample(layer:typeof base,x:number,z:number){
     const v=layer.data[cell(layer.g,x,z)]
-    return v===undefined||v===layer.g.nodata?0:v*layer.g.scale
+    return v===undefined||v===layer.g.nodata?undefined:v*layer.g.scale
   }
-  const baseGround=(x:number,z:number)=>sample(base,x,z)
+  const baseGround=(x:number,z:number)=>sample(base,x,z)??0
   function ground(x:number,z:number){
     if(fine){
       const i=cell(fine.g,x,z)
       if(i>=0 && i%fine.g.width<fine.g.width-1 && Math.floor(i/fine.g.width)<fine.g.height-1)
         return sample(fine,x,z)
     }
-    return detail?.height(x,z)??baseGround(x,z)
+    return detail?.height(x,z)??sample(base,x,z)
   }
   function photography(renderer:T.WebGPURenderer){
     const stream=aerial(renderer,group,base.g,mat,(tile,{left,top,side})=>{

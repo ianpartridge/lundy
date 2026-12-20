@@ -75,23 +75,42 @@
 </aside>
 <aside id="performance" hidden aria-labelledby="stats-title">
   <h2 id="stats-title">Stats</h2>
+  <h3>View</h3>
+  <dl>
+    <dt>Camera altitude</dt> <dd id="altitude">—</dd>
+    <dt id="height-label">Height above ground</dt> <dd id="camera-height">—</dd>
+    <dt>Resolution</dt> <dd id="resolution">—</dd>
+  </dl>
+  <h3>Terrain</h3>
+  <dl>
+    <dt>Detail mode</dt> <dd id="detail-mode">—</dd>
+    <dt>Overview grid</dt> <dd id="overview-grid">—</dd>
+    <dt>Detailed grid</dt> <dd id="detail-grid">—</dd>
+    <dt>Detailed tiles loaded</dt> <dd id="terrain-progress">—</dd>
+    <dt>Island total</dt> <dd id="terrain-total">—</dd>
+  </dl>
+  <h3>Imagery</h3>
+  <dl>
+    <dt>Source</dt> <dd id="surface-name">—</dd>
+    <dt>Survey year</dt> <dd id="survey-year">—</dd>
+    <dt>Finest resolution</dt> <dd id="pixel-size">—</dd>
+    <dt>Photo tiles loaded</dt> <dd id="photo-progress">—</dd>
+  </dl>
+  <h3>Performance</h3>
   <dl id="stats">
     <dt>Frame rate</dt> <dd id="fps">—</dd>
-    <dt>Mean frame interval</dt> <dd id="interval">—</dd>
+    <dt>Frame interval</dt> <dd id="interval">—</dd>
     <dt>Renderer</dt> <dd id="backend">—</dd>
-    <dt>Resolution</dt> <dd id="resolution">—</dd>
-    <dt>Camera altitude</dt> <dd id="altitude">—</dd>
   </dl>
-  <div id="metrics">
-  <dl>
-    <dt>Triangles</dt> <dd id="triangles">—</dd>
-    <dt>Draw calls</dt> <dd id="draws">—</dd>
-    <dt>Textures</dt> <dd id="textures">—</dd>
-    <dt>Three.js memory</dt> <dd id="memory">—</dd>
-  </dl>
-  <h3>Terrain and imagery</h3>
-  <div id="tiles">Loading…</div>
-  </div>
+  <details id="metrics">
+    <summary>Rendering</summary>
+    <dl>
+      <dt>Triangles</dt> <dd id="triangles">—</dd>
+      <dt>Draw calls</dt> <dd id="draws">—</dd>
+      <dt>Textures</dt> <dd id="textures">—</dd>
+      <dt title="Estimated memory tracked by Three.js">Graphics memory</dt> <dd id="memory">—</dd>
+    </dl>
+  </details>
 </aside>
 <div id="mapbox"><div class="kicker" title="Grid north">N ↑</div><canvas id="map" width="175" height="300" aria-label="North-up coastal map. The ring marks the camera. An edge arrow points towards an off-map camera. The cone shows the viewing direction."></canvas><div class="scale">1 km</div></div>
 <div id="loading" role="status">Loading island survey…</div>

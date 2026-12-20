@@ -196,6 +196,29 @@ async function start(){
  if(params.has('satellite'))surface.value='Satellite'
  surface.onchange=()=>photos.select(surface.value)
  photos.select(surface.value)
+ function stat(id:string,value:string|null){
+   const field=el(id)
+   field.hidden=(field.previousElementSibling as HTMLElement).hidden=value===null
+   if(value!==null&&field.textContent!==value)field.textContent=value
+ }
+ function progress({loaded,requested}:{loaded:number,requested:number}){
+   return requested?loaded+' of '+requested:'None needed'
+ }
+ function updateTileStats(){
+   const detail=terrain.detail?.status(),photo=photos.status()
+   stat('detail-mode',detail?(lod.value==='full'?'Full island':'Adaptive'):'Fixed')
+   stat('overview-grid',terrain.g.step+' m')
+   stat('detail-grid',detail?'1 m':terrain.nativeBattery?'1 m at the Battery':null)
+   stat('terrain-progress',detail?(detail.error?'Retrying…':progress(detail)):null)
+   stat('terrain-total',detail?detail.total+' tiles':null)
+
+   const satellite=surface.value==='Satellite'
+   stat('surface-name',photo?(photo.ready?'Aerial photography':photo.failed?'Backup imagery':'Loading…')
+     :satellite?'Sentinel-2A':surface.value)
+   stat('survey-year',photo?.ready?'2023':satellite?'2024':null)
+   stat('pixel-size',photo?.ready?'10 cm/pixel':satellite?'10 m/pixel':null)
+   stat('photo-progress',photo?.ready||photo?.requested?progress(photo):null)
+ }
  el('capture').onclick=()=>{renderer.render(scene,camera);canvas.toBlob(blob=>{if(!blob)return
    const a=document.createElement('a');a.download='Lundy-terrain.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})}
  function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
@@ -227,7 +250,8 @@ async function start(){
    terrain.detail?.update(camera.position)
    const {x,z}=camera.position
    if(facades.value!=='off'&&!buildings&&!loadingBuildings)void requestBuildings()
-   camera.position.y=Math.max(camera.position.y,Math.max(level,buildings?.clearance(x,z)??0,terrain.ground(x,z))+2)
+   const ground=terrain.ground(x,z)
+   camera.position.y=Math.max(camera.position.y,Math.max(level,buildings?.clearance(x,z)??0,ground??0)+2)
    photos.update(camera)
    ocean.seconds.value=params.has('static')?0:now/1000
    renderer.render(scene,camera);count++
@@ -238,12 +262,16 @@ async function start(){
      el('fps').textContent=Math.round(1000/interval)+' fps'
      el('interval').textContent=interval.toFixed(1)+' ms'
      el('resolution').textContent=canvas.width+' × '+canvas.height+' px'
-     el('altitude').textContent=Math.round(camera.position.y)+' m ODN'
+     const overWater=ground===undefined||ground<level
+     const height=camera.position.y-(overWater?level:ground)
+     el('altitude').textContent=Math.round(camera.position.y).toLocaleString('en-GB')+' m ODN'
+     el('height-label').textContent=overWater?'Height above water':'Height above ground'
+     el('camera-height').textContent=Math.round(height).toLocaleString('en-GB')+' m'
      el('triangles').textContent=render.triangles.toLocaleString()
      el('draws').textContent=render.drawCalls.toLocaleString()
      el('textures').textContent=memory.textures.toLocaleString()
      el('memory').textContent=(memory.total/1048576).toFixed(1)+' MiB'
-     el('tiles').textContent=(terrain.detail?.status()??'Fixed survey grid')+photos.status()
+     updateTileStats()
      count=0;last=now
    }
    if(!document.body.dataset.ready){el('loading').hidden=true;document.body.dataset.ready='true'}

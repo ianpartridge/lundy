@@ -76,5 +76,5 @@ export async function islandDetail(base:TerrainLayer,scene:T.Group,overview:Map<
     return undefined
   }
   return {update,height,setFull(value:boolean){full=value;lastPlan=-Infinity},
-    status:()=>error||('1 m tiles '+loaded.size+' / '+wanted.size+' requested · '+inventory.tiles.length+' available')}
+    status:()=>({loaded:loaded.size,requested:wanted.size,total:inventory.tiles.length,error})}
 }

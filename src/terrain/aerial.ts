@@ -107,6 +107,8 @@ export function aerial(renderer:T.WebGPURenderer,group:T.Group,grid:Grid,base:Ma
     }
   }
   return {update,setActive,get overview(){return overview??original},
-    status:()=>!active?'':(' · '+(overview?'2023 aerial':failed?'Backup imagery':'Loading aerial')+
-      ' · '+[...wanted].filter(k=>cache.has(k)).length+'/'+wanted.size+' photo tiles')}
+    status:()=>active?{
+      ready:!!overview,failed,
+      loaded:[...wanted].filter(k=>cache.has(k)).length,requested:wanted.size
+    }:null}
 }
