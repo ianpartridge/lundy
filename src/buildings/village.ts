@@ -99,7 +99,9 @@ export function villageGeometry(survey:Survey,grid:Grid){
       if(width<.001)return
       const low=p.clone().setY(floor),end=q.clone().setY(floor)
       function vertex(v:V,u:number){
-        walls.add(v,u/4,v.y/4,v.y===floor ? .42 : 1)
+        // The Barn has smaller, darker rubble courses than the cut granite nearby.
+        const barn=part.name==='Barn',tile=barn?2.45:4
+        walls.add(v,u/tile,v.y/tile,(v.y===floor ? .42 : 1)*(barn ? .72 : 1))
       }
       vertex(p,0);vertex(q,width);vertex(end,width)
       vertex(p,0);vertex(end,width);vertex(low,0)

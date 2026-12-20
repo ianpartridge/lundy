@@ -4,9 +4,9 @@ The view names below work with the viewer’s `?view=` parameter. This pass upda
 
 ## Millcombe House · `millcombe`
 
-[Historic England 1326626](https://historicengland.org.uk/listing/the-list/list-entry/1326626) describes three projecting middle bays, narrow margin glazing, paired glazed door leaves, a diamond overlight and a small bracketed pediment. These now stand forward of the outer sashes on Eastern house front. The listing identifies rendered stacks with square yellow pots. Their locations, heights and pot counts are estimates. The main pediment is a relief viewed from the front. The survey still approximates the rainwater valley with hip roofs.
+[Historic England 1326626](https://historicengland.org.uk/listing/the-list/list-entry/1326626) describes three projecting middle bays, narrow margin glazing, paired glazed door leaves, a diamond overlight and a small bracketed pediment. These now stand forward of the outer sashes on Eastern house front. The listing identifies rendered stacks with square yellow pots. Their locations, heights and pot counts are estimates. The pediment now has a reverse face. The garden elevation includes the two gate piers and gates, an inset pediment moulding, separate sash reveals and stepped entrance brackets. The survey still approximates the rainwater valley with hip roofs.
 
-[National Trust MNA104884](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104884) records a much less regular rear service elevation. Eastern house rear now combines paired 18-pane sashes, partly blocked lights, a transom and a blind central upstairs opening. Applied trim suggests the depth of the recesses.
+[National Trust MNA104884](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104884) records a much less regular rear service elevation. Eastern house rear now combines paired 18-pane sashes, partly blocked lights, a transom and a blind central upstairs opening. Applied trim suggests the depth of the recesses. The narrower rear lights flank the central blind opening. A rooflight sits between the two axial chimney stacks. Gate depths and the rooflight dimensions are estimates.
 
 ## Old School · `school`
 
@@ -14,11 +14,11 @@ The view names below work with the viewer’s `?view=` parameter. This pass upda
 
 ## Bramble Villas · `bramble`
 
-[National Trust MNA102902](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102902) describes the shared veranda, four posts, central entrance, glazed doors and two-light casements. Projecting both Woodland wing footprints onto the house front puts the opening about 1.43 m off centre. The sloping canopy, railing, steps and paired entrances follow this gap. The side windows now face outward on both wings. Their exact positions and the spacing of the balusters are inferred.
+[National Trust MNA102902](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102902) describes the shared veranda, four posts, central entrance, glazed doors and two-light casements. Projecting both Woodland wing footprints onto the house front puts the opening about 1.43 m off centre. The sloping canopy, railing, steps and paired entrances follow this gap. [Steve Hodgson’s 2009 photograph](https://commons.wikimedia.org/wiki/File:Bramble_Cottage,_Lundy_(1).jpg) shows exposed shingled gables above the front hips, twin capped metal flues, pale gutters, weathered vertical boards and unequal side windows with a top vent. The façade mesh follows the survey roof planes with a raised shingle surface. Flue positions, the hip cutbacks and the hidden north-side windows are inferred.
 
 ## Hanmers · `hanmers`
 
-[National Trust MNA102903](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102903) locates the entrance on the south gable and describes a boarded door, stone base, dark bargeboards and capped brick chimney. Lower road house and wing share those base and roof-edge treatments. The wing adds the door, cement cap, two pots and raised front retaining wall. The platform depth is estimated. The gateway, path steps and rock cutting are outside this façade reconstruction.
+[National Trust MNA102903](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102903) describes a flush boarded south door, a capped brick chimney with two pots and a granite gateway through a retaining wall. [Julian Paren’s 1988 photograph](https://commons.wikimedia.org/wiki/File:Hanmers,_Lundy_-_geograph.org.uk_-_6758306.jpg) and [Steve Hodgson’s 2007 view](https://commons.wikimedia.org/wiki/File:Hanmers_Cottage,_Lundy_%281%29.jpg) show the steep end gable and narrow windows with small opening lower panes. The model follows the later photograph for stack colour and the open middle pane. The seaward wing has lower eaves and a steeper roof in both viewing modes. Its pitch, terrace depth, gate, steps and door position are approximate.
 
 ## The Quarters · `quarters`
 

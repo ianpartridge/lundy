@@ -9,6 +9,7 @@ import type {Part} from './village.ts'
 export function modelParts(p:Part):Part|Part[]{
   // Old School kitchen falls south from the north edge (a,b) at the cabin.
   if(p.name==='Lane cottage return')return {...p,kind:'lean',rise:.76}
+  if(p.name==='Lower road wing')return {...p,eave:p.ground+2.53,rise:1.97}
   if(p.name==='Radio Room')return radioParts(p)
   if(p.name==='Lane shed'||p.name==='Lane shed annex')return stJohnsPart(p)
   if(p.name.startsWith('Keep '))return castlePart(p)

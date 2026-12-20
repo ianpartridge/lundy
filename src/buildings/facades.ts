@@ -1,3 +1,5 @@
+import {brambleRoof,brambleWall} from './bramble.ts'
+import {hanmersWall,hanmersRoof} from './hanmers.ts'
 import {modelParts} from './parts.ts'
 import {radioRoof,radioWall} from './radio.ts'
 import {stJohns} from './st-johns.ts'
@@ -270,7 +272,7 @@ function boarding(f:Face,part:Part,i:number,blue=false,horizontal=false){
   const l=f.length,h=f.height,base=part.bottom-part.ground
   f.timber=true
   const quarters=part.name.startsWith('Long range')||part.name==='Rear cottages'
-  const palette=quarters?[0x86847c,0x89877f,0x797870,0x928e84]:horizontal?[0x272931,0x252731,0x2b2e37]:blue?[0x386197,0x315889,0x3b659b]:[0x807569,0x766e62,0x72685d,0x8c8275]
+  const palette=quarters?[0x86847c,0x89877f,0x797870,0x928e84]:part.name.startsWith('Lower road')?[0x493e40,0x443a3f,0x51474a]:horizontal?[0x272931,0x252731,0x2b2e37]:blue?[0x386197,0x315889,0x3b659b]:[0x807569,0x766e62,0x72685d,0x8c8275]
   if(blue||horizontal){
     f.panel(l/2,base,l,.11-base,.027,0x8b8270,.05)
     if(blue)for(const y of [.11,.185])f.panel(l/2,y,l,.074,.044,0x956953,.06)
@@ -295,49 +297,80 @@ function boarding(f:Face,part:Part,i:number,blue=false,horizontal=false){
 }
 
 function millcombe(f:Face,i:number,front:boolean){
-  const l=f.length,m=l/2,h=f.height,render=0xf4f1e3,trim=0xdedccd
+  const l=f.length,m=l/2,h=f.height,render=0xfafbf9,trim=0xe3e4e2
   // The rear section meets the front block along edge 2.
   if(!front&&i===2)return
+  // Omit the central section of parapet over the internal roof junction.
+  if(front&&i===0){
+    for(const x of [1.31,l-1.31]){
+      f.panel(x,-1.6,2.62,1.6+h+.56,.014,render,.06)
+      f.panel(x,h+.52,2.62,.12,.1,trim,.2)
+      f.panel(x,h-.34,2.62,.14,.1,trim,.2)
+    }
+    return
+  }
   f.panel(m,-1.6,l,1.6+h+.56,.014,render,.06)
   f.band(.02,.27,trim);f.band(h-.34,.14,trim);f.band(h+.52,.12,trim)
+  // Rendered reveals replace the generic projecting granite lintel.
+  function light(face:Face,x:number,y:number,w:number,height:number,cols:number,rows:number){
+    face.panel(x,y-.04,w+.12,height+.14,.033,0x787973)
+    face.panel(x,y,w,height,.052,cream)
+    face.panel(x,y+.05,w-.1,height-.1,.062,0x394654)
+    for(let k=1;k<cols;k++)face.panel(x+w*(k/cols-.5),y,.03,height,.078,cream)
+    for(let k=1;k<rows;k++)face.panel(x,y+height*k/rows-.02,w,k===rows/2 ? .058 : .03,.084,cream)
+    face.panel(x,y+height,w+.12,.09,.124,0xbebeb7,.101)
+    face.panel(x,y-.12,w+.23,.12,.21,trim,.2)
+  }
   function blind(x:number,y:number,w:number,face:Face=f){
-    face.panel(x,y,w,1.46,.032,0xb4b0a3)
-    face.panel(x,y,w-.08,1.39,.044,render)
+    face.panel(x,y,w,1.72,.032,0xb4b0a3)
+    face.panel(x,y,w-.08,1.59,.044,render)
     face.panel(x,y-.08,w+.15,.1,.13,trim,.12)
   }
   if(front&&i===2){
     // The centre three bays break forward as a single rendered block.
-    const span=l*.45,c=span/2
+    const span=l*.38,c=span/2
     const centre=new Face(f.batch,f.at(m-c,0,.38),f.at(m+c,0,.38),h)
     f.panel(m,-1.6,span,1.6+h+.56,.38,render,.42)
     for(const [y,t] of [[.02,.27],[h-.34,.14],[h+.52,.12]])f.panel(m,y,span+.12,t,.47,trim,.45)
     centre.batch.tri(centre.at(0,h+.6,.01),centre.at(span,h+.6,.01),centre.at(c,h+1.79,.01),render)
+    // The rear face of the pediment is visible over the valley.
+    f.batch.tri(centre.at(span,h+.6,-.2),centre.at(0,h+.6,-.2),centre.at(c,h+1.79,-.2),0x909898)
     for(const side of [-1,1]){
       const a=centre.at(c+side*span/2,h+.6,.13),b=centre.at(c,h+1.79,.13)
       const [p,q]=side<0?[a,b]:[b,a]
       f.batch.quad(p,q,q.clone().addScaledVector(up,.14),p.clone().addScaledVector(up,.14),trim)
+      f.batch.quad(p,q,q.clone().addScaledVector(centre.normal,-.34),p.clone().addScaledVector(centre.normal,-.34),trim)
+      const inner=centre.at(c+side*(c-.71),h+.68,.055),peak=centre.at(c,h+1.56,.055)
+      const [u,v]=side<0?[inner,peak]:[peak,inner]
+      f.batch.quad(u,v,v.clone().addScaledVector(up,.056),u.clone().addScaledVector(up,.056),0xbcbeb9)
       for(const y of [.74,3.78]){
-        const x=m+side*l*.36
-        f.panel(x,y-.14,1.97,2.05,.022,trim)
-        f.sash(x,y,1.42,1.69,4,4,trim)
-        centre.sash(c+side*1.85,y,.81,1.69,1,1,trim)
+        const x=m+side*l*.35
+        light(f,x,y,1.42,1.69,4,4)
+        light(centre,c+side*1.94,y,.81,1.69,1,2)
         for(const j of [-1,1]){
-          centre.panel(c+side*1.85+j*.26,y,.035,1.69,.08,cream)
-          centre.panel(c+side*1.85,y+.84+j*.67,.81,.035,.08,cream)
+          centre.panel(c+side*1.94+j*.26,y,.035,1.69,.08,cream)
+          centre.panel(c+side*1.94,y+.84+j*.67,.81,.035,.08,cream)
         }
       }
       centre.panel(c+side*.79,.08,.19,2.6,.24,trim,.24)
-      centre.panel(c+side*.32,.04,.62,2.12,.06,0x385678)
-      centre.panel(c+side*.32,.95,.46,1.08,.07,0x34474e)
-      centre.panel(c+side*.32,.17,.46,.64,.07,0x294563)
+      centre.panel(c+side*.32,.04,.62,2.12,.06,0x486f9b)
+      centre.panel(c+side*.32,.95,.46,1.08,.07,0x405c79)
+      centre.panel(c+side*.32,.17,.46,.64,.07,0x365980)
       centre.panel(c+side*.74,2.39,.23,.28,.37,trim,.4)
+      centre.panel(c+side*.76,2.53,.32,.12,.42,trim,.4)
+      centre.panel(c+side*.76,2.3,.18,.15,.31,render,.29)
+      centre.disk(c+side*.085,1.06,.035,.098,0xc3a868)
+      centre.panel(c+side*2.74,.2,.26,.14,.05,0x646763)
       // Axial stacks with square buff pots.
-      const sx=m+side*l*.225,sy=h+.31
-      f.panel(sx,sy,1.17,1.44,-1.78,render,.83)
-      f.panel(sx,sy+1.4,1.33,.17,-1.7,trim,.99)
-      for(const dx of [-.28,.28])f.panel(sx+dx,sy+1.57,.32,.47,-2.04,0xc1a569,.32)
+      const sx=m+side*l*.155,sy=h+.24
+      f.panel(sx,sy,.73,1.37,-3.88,render,1.52)
+      f.panel(sx,sy+1.34,.85,.14,-3.82,trim,1.64)
+      for(const z of [-4.01,-4.48,-4.95])f.panel(sx,sy+1.48,.24,.4,z,0xc1a569,.24)
     }
-    blind(c,3.78,1.3,centre)
+    blind(c,3.78,1.15,centre)
+    // Shallow rooflight between the stacks.
+    f.panel(m,h+.47,1.81,.24,-4.81,trim,1.2)
+    f.panel(m,h+.71,1.65,.038,-4.89,0x879294,1.04)
     centre.panel(c,2.19,1.26,.36,.07,0x374b53)
     for(const side of [-1,1])for(const dy of [-.17,.17]){
       const a=centre.at(c,2.37+dy,.08),b=centre.at(c+side*.49,2.37,.08)
@@ -346,26 +379,50 @@ function millcombe(f:Face,i:number,front:boolean){
     }
     centre.panel(c,2.67,2.18,.15,.44,render,.45)
     f.batch.tri(centre.at(c-1.13,2.82,.44),centre.at(c+1.13,2.82,.44),centre.at(c,3.14,.44),trim)
-    centre.panel(c,-.52,2,.57,.72,stone,.77)
+    centre.panel(c,2.8,2.31,.082,.5,trim,.5)
+    centre.panel(c,-.52,2,.61,1.31,stone,1.35)
+    centre.panel(c,-.5,2.24,.49,1.58,coping,.39)
+    // Gate piers flank the lawn.
+    for(const side of [-1,1]){
+      const x=m+side*(m+.34)
+      f.panel(x,-1.2,.32,3.08,2.04,trim,2.12)
+      f.panel(x,1.87,.42,.1,2.04,render,2.12)
+      for(let j=0;j<8;j++)f.panel(x,-.21,.045,2.03,2.13+j*.112,0x4f504a,.038)
+      f.panel(x,1.79,.38,.12,3.16,trim,1.2)
+      f.panel(x,-.77,.82,2.93,3.82,render,.82)
+      f.panel(x,.21,.47,1.54,3.853,trim)
+      f.panel(x,2.04,.94,.14,3.88,trim,.94)
+      for(const dir of [-1,1]){
+        const z=3.41+dir*.47
+        const a=f.at(x-.47,2.18,z),b=f.at(x+.47,2.18,z),peak=f.at(x,2.42,z)
+        f.batch.tri(dir>0?a:b,dir>0?b:a,peak,render)
+      }
+      for(const d of [-1,1]){
+        const a=f.at(x+d*.47,2.18,3.41-d*.47),b=f.at(x+d*.47,2.18,3.41+d*.47)
+        f.batch.quad(b,a,f.at(x,2.42,3.41-d*.47),f.at(x,2.42,3.41+d*.47),trim)
+      }
+    }
   }else if(front&&i%2){
-    f.sash(m,.74,1.42,1.69,4,4);blind(m,3.78,1.42)
+    light(f,m,.74,1.42,1.69,4,4);blind(m,3.78,1.42)
   }else if(!front){
     if(i===0){
-      for(const u of [.15,.85])f.sash(l*u,3.78,1.42,1.69,4,4,trim)
-      for(const u of [.37,.63])f.sash(l*u,3.78,.81,1.69,2,4,trim)
+      for(const u of [.15,.85])light(f,l*u,3.78,1.42,1.69,4,4)
+      for(const u of [.414,.586])light(f,l*u,3.78,.49,1.69,2,4)
+      for(const u of [.36,.64])f.panel(l*u,.32,.13,h-.66,.13,render,.13)
+      f.panel(m,h-.44,l*.29,.18,.17,trim,.16)
       blind(m,3.78,1.15)
-      for(const u of [.1,.21])f.sash(l*u,.56,1.07,1.93,3,6,trim)
+      for(const u of [.1,.21])light(f,l*u,.56,1.07,1.93,3,6)
       for(const u of [.35,.65,.77,.89]){
         blind(l*u,.94,1.08)
-        f.sash(l*u+.21,.94,.64,1.46,2,4,trim)
+        light(f,l*u+.21,.94,.64,1.46,2,4)
       }
-      f.door(m,1.12,2.14,0x385678)
-      f.sash(m,2.39,1.12,.38,2,1,trim)
+      f.door(m,1.12,2.14,0x486f9b)
+      light(f,m,2.39,1.12,.38,2,1)
     }
-    else if(i===1){f.sash(m,.74,1.42,1.69,4,4);f.sash(m,4,.59,.8,1,2)}
+    else if(i===1){light(f,m,.74,1.42,1.69,4,4);light(f,m,4,.59,.8,1,2)}
     else for(const u of [.22,.5,.78]){
-      f.sash(l*u,.74,.81,1.69,2,4)
-      if(u===.5)f.sash(m,3.78,.81,1.69,2,4)
+      light(f,l*u,.74,.81,1.69,2,4)
+      if(u===.5)light(f,m,3.78,.81,1.69,2,4)
       else blind(l*u,3.78,.81)
     }
   }
@@ -374,14 +431,37 @@ function millcombe(f:Face,i:number,front:boolean){
 function barn(f:Face,i:number){
   const l=f.length
   if(i===1){
-    const x=l*.76
-    // Raised southern entrance, descending away from the gable.
-    const landing=.27
-    f.panel(x,landing,1.38,2.37,.06,dark,.08)
-    for(let j=0;j<8;j++)f.panel(x+(j-3.5)*.15,landing,.143,2.25,.09,wood)
-    arch(f,x,landing+2.35,1.52,.24)
-    for(let j=0;j<6;j++)f.panel(x,-1.45,1.75,1.72-j*.17,.84+j*.33,stone,j===0 ? .9 : .34)
-    f.sash(l*.52,4.02,.76,1.43,2,1)
+    const ironwork=0x382e2a,x=l*.753,landing=.27,head=landing+2.16
+    // Eight oak boards sit in shadow below the shallow segmental head.
+    f.panel(x,landing,1.18,2.18,.042,0x201b18)
+    for(let j=0;j<8;j++)f.panel(x-.087+(j-3.5)*.116,landing,.11,2.03,.06,j%2?0x755641:0x674b38)
+    f.panel(x-.087,head-.2,.93,.1,.08,0x543f35)
+    f.disk(x-.43,landing+.94,.035,.093,ironwork)
+    for(const side of [-1,1]){
+      for(let n=0;n<9;n++)f.panel(x+side*.61,landing+n*.24,.106,.234,.173,n%2?0x827d75:0x969083,.16)
+      f.panel(side<0 ? .18:l-.18,f.height-.36,.39,.5,.122,0x898885,.16)
+    }
+    arch(f,x,head,1.18,.105)
+    // Six granite treads with a continuous iron handrail down the right side.
+    for(let j=0;j<6;j++){
+      const z=.95+j*.335,y=landing-j*.178
+      f.panel(x,-1.45,1.51,y+1.37,z,0x8a847a,j===0 ? .98 : .34)
+      f.panel(x,y-.085,1.55,.085,z+.032,0xb2aea3,j===0 ? .97 : .35)
+      if(j%2===1||!j)f.panel(x+.727,y-.04,.033,1.01,z,ironwork,.033)
+    }
+    for(const side of [-1,1]){
+      const at=(j:number,dy:number)=>f.at(x+.727+side*.018,landing+.96-j*.178+dy,.95+j*.335)
+      const a=at(0,0),b=at(5,0),c=at(5,.043),d=at(0,.043)
+      if(side>0)f.batch.quad(b,a,d,c,ironwork)
+      else f.batch.quad(a,b,c,d,ironwork)
+      if(side>0)f.batch.quad(d,c,c.clone().addScaledVector(f.dir,-.036),d.clone().addScaledVector(f.dir,-.036),ironwork)
+    }
+    const u=l*.554
+    f.panel(u,3.87,.76,1.64,.038,0x22262b)
+    for(const dx of [-.17,.17])f.panel(u+dx,3.94,.26,1.5,.06,0x425468)
+    f.panel(u,3.93,.055,1.52,.093,cream)
+    f.panel(u,3.815,.88,.085,.136,stone,.14)
+    arch(f,u,5.49,.77,.075)
   }else if(i===2){
     f.sash(l*.77,.8,1.24,1.42,4,1)
     f.door(l*.48,1.25,2.13)
@@ -467,37 +547,25 @@ function cladElevation(f:Face,part:Part,i:number){
       }else f.panel(m,h,l,part.rise,.02,blue)
     }
   }else if(name.startsWith('Woodland ')){
-    boarding(f,part,i)
+    brambleWall(f,part,i)
     if(name==='Woodland house'&&i===0){
       // The surveyed wings leave an offset gap from -4.1 to +1.25 m.
       const c=m-1.43
       for(const side of [-1,1]){
         timberDoor(c+side*1.07,.08,0x706455)
-        for(const x of [c+side*.59,c+side*2.53])f.panel(x,.08,.11,2.37,1.45,wood,.12)
-        for(const y of [.24,1])f.panel(c+side*1.56,y,1.97,.095,1.46,wood,.12)
-        for(let j=1;j<9;j++)f.panel(c+side*(.59+j*.215),.33,.05,.67,1.43,wood,.06)
+        for(const x of [c+side*.59,c+side*2.53])f.panel(x,.08,.11,2.37,1.45,0x725f54,.12)
+        for(const y of [.24,1])f.panel(c+side*1.56,y,1.97,.095,1.46,0x725f54,.12)
+        for(let j=1;j<9;j++)f.panel(c+side*(.59+j*.215),.33,.05,.67,1.43,0x725f54,.06)
       }
       f.panel(c,-.46,5.4,.54,1.56,0x766958,1.59)
       f.panel(c,-.46,1.21,.37,1.91,0x706454,.37)
-      f.panel(c,2.33,5.4,.13,1.64,0x625951,.18)
-      f.batch.quad(f.at(c-2.7,2.46,1.64),f.at(c+2.7,2.46,1.64),
-        f.at(c+2.7,f.height,.01),f.at(c-2.7,f.height,.01),0x5b544c)
-    }else if(name!=='Woodland house'&&i===1)f.sash(m,.92,1.46,1.19,2,1)
-    else if((name.includes('south')&&i===2)||(name.includes('north')&&i===0)){
-      for(const u of [.24,.75])f.sash(l*u,1,1.28,1.12,2,1)
+      f.panel(c,2.22,5.4,.13,1.64,0x625951,.18)
+      f.batch.quad(f.at(c-2.7,2.35,1.64),f.at(c+2.7,2.35,1.64),
+        f.at(c+2.7,f.height,.01),f.at(c-2.7,f.height,.01),0x878588)
     }
   }else if(name.startsWith('Lower road')){
     boarding(f,part,i,false,true)
-    if(name.endsWith('wing')){
-      if(i===1)timberDoor(m,f.groundAt(m),0x31333a,false)
-      if(i===0){
-        for(const u of [.21,.5,.79])f.sash(l*u,.79,.65,1.58,1,2)
-        // Retaining wall and its raised lip below the seaward windows.
-        f.panel(m,-2.2,l,2.64,1.61,0x91897b,.41)
-        f.panel(m,.44,l+.08,.11,1.65,stone,.49)
-        f.panel(m,-2.2,l,2.18,1.24,0x706c60,1.26)
-      }
-    }
+    if(name.endsWith('wing'))hanmersWall(f,part,i)
   }else if(name.startsWith('Long range')||name==='Rear cottages'){
     boarding(f,part,i)
     if(name==='Long range'&&i===2){
@@ -696,6 +764,30 @@ function decorate(f:Face,part:Part,i:number,reverse:boolean){
   }
 }
 
+// Cover baked aerial shadows where the model adds its own stacks. Follow
+// the same roof triangles as massing, with courses parallel to the eaves.
+function roofCourses(batch:Detail,part:Part,corners:V[],hip:boolean){
+  const [a,b,c,d]=corners.map(v=>v.clone().setY(part.eave+.035))
+  const start=a.clone().lerp(d,.5),end=b.clone().lerp(c,.5)
+  const t=hip?Math.min(.5,a.distanceTo(d)/2/start.distanceTo(end)):0
+  const p=start.clone().lerp(end,t).setY(a.y+part.rise)
+  const q=end.clone().lerp(start,t).setY(b.y+part.rise)
+  const tones=hip?[0x8d949c,0x9299a0]:part.name==='Barn'?[0x656468,0x6e6c70,0x68676b]:[0x887b74,0x827571,0x90837d]
+  const rows=Math.ceil(a.distanceTo(p)/.18)
+  function slope(u:V,v:V,w:V,x:V){
+    for(let j=0;j<rows;j++){
+      const tint=tones[j%tones.length]
+      const l=u.clone().lerp(x,j/rows),r=v.clone().lerp(w,j/rows)
+      const topL=u.clone().lerp(x,(j+1)/rows),topR=v.clone().lerp(w,(j+1)/rows)
+      batch.tri(l,r,topR,tint)
+      if(topL.distanceToSquared(topR)>1e-6)batch.tri(l,topR,topL,tint)
+    }
+  }
+  slope(b,a,p,q)
+  slope(d,c,q,p)
+  if(hip){slope(a,d,p,p);slope(c,b,q,q)}
+}
+
 export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
   const batch=new Detail()
   const [west,top]=local(grid,survey.west,survey.north)
@@ -743,6 +835,10 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
     }
     const ridge=new Face(batch,a.clone().lerp(d,.5),b.clone().lerp(c,.5),part.eave-part.ground)
     if(site){islandRidge(ridge,part);continue}
+    if(part.name==='Barn'||part.name==='Lower road wing'||part.name.startsWith('Eastern house ')){
+      roofCourses(batch,part,corners,part.kind==='hip')
+    }
+    if(part.name.startsWith('Woodland '))brambleRoof(batch,part,corners)
     churchRidge(ridge,part)
     shedRidge(ridge,part)
     const h=ridge.height+part.rise
@@ -758,12 +854,7 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
       for(const x of [inset,ridge.length-inset])stack(ridge,x,h)
     }
     if(part.name==='Barn')graniteStack(ridge,-.32,h,.78,1.04)
-    if(part.name==='Lower road wing'){
-      const x=ridge.length-1.8
-      ridge.panel(x,h-.45,1.02,2,.42,0x946951,.85)
-      ridge.panel(x,h+1.5,1.16,.15,.49,0xafa797,.99)
-      for(const dx of [-.25,.25])ridge.panel(x+dx,h+1.65,.27,.35,.14,0xa97b5c,.29)
-    }
+    if(part.name==='Lower road wing')hanmersRoof(ridge,part)
     if(part.name==='Old House'){
       for(const x of [.66,ridge.length-.66])graniteStack(ridge,x,h,1.12,1.53)
     }
