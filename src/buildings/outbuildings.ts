@@ -114,3 +114,48 @@ export function roundhouseArc([a,b,c,d]:Vector3[]){
   })
   return {centre,arc}
 }
+
+// The Rocket Shed museum faces south across the lane. Survey name retained
+// so the stone base mesh and aerial roof still share the survey footprint.
+export function rocketShed(f:Face,p:Part,i:number){
+  const l=f.length,m=l/2,h=f.height,plaster=0xf3eed7,white=0xeeeef0,blue=0xa1b6d3
+  f.panel(m,-.9,l+.036,h+.9,.022,plaster)
+  if(i%2===0){
+    f.panel(m,h-.12,l+.18,.14,.14,slate,.17)
+    return
+  }
+  f.batch.tri(f.at(0,h,.022),f.at(l,h,.022),f.at(m,h+p.rise,.022),plaster)
+  // Painted bargeboards below a thin dark weathering strip.
+  const edge=(x:number,dy:number,z:number)=>f.at(x,h+p.rise*(1-Math.abs(x-m)/m)+dy,z)
+  for(const [a,b] of [[-.14,m],[m,l+.14]]){
+    for(const [bottom,top,z,c] of [[-.21,.015,.11,blue],[.015,.08,.12,iron]]){
+      f.batch.quad(edge(a,bottom,z),edge(b,bottom,z),edge(b,top,z),edge(a,top,z),c)
+    }
+    f.batch.quad(edge(a,.08,.12),edge(b,.08,.12),edge(b,.08,-.12),edge(a,.08,-.12),iron)
+  }
+  if(i!==1)return
+  const base=f.groundAt(m),w=l*.56,head=base+1.88
+  f.panel(m,base-.18,w+.18,2.64,.057,white,.05)
+  f.panel(m,base-.15,w,2.55,.075,0x19222f)
+  // One folding leaf stands open at the left. Leave the shadow visible.
+  const pitch=w/4
+  for(let j=1;j<4;j++){
+    const x=m+(j-1.5)*pitch
+    f.panel(x,base-.08,pitch-.018,1.93,.095,blue,.018)
+    for(let k=1;k<5;k++)f.panel(x+pitch*(k/5-.5),base-.08,.012,1.93,.102,0x60738b)
+  }
+  f.panel(m,head,w+.09,.12,.126,white,.06)
+  for(let j=1;j<5;j++)f.panel(m+w*(j/5-.5),head+.12,.042,.41,.11,white)
+  f.panel(m,head+.53,w+.54,.17,.165,blue,.15)
+  f.panel(m,head+.81,.82,.25,.09,iron,.07)
+  f.panel(m,head+.85,.76,.17,.104,white)
+  f.panel(m,base-.15,w+.25,.17,.33,granite,.35)
+  // Timber bench against the closed leaves.
+  const seat=m+.31,oak=0x805238
+  for(const dx of [-.78,.78]){
+    f.panel(seat+dx,base-.16,.09,.99,.24,oak,.09)
+    f.panel(seat+dx,base-.16,.09,.57,.62,oak,.09)
+  }
+  for(const y of [.53,.71])f.panel(seat,base+y,1.85,.14,.29,oak,.06)
+  f.panel(seat,base+.39,1.86,.07,.68,oak,.41)
+}

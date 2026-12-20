@@ -11,6 +11,13 @@ Pages 2–8 of the private comparison PDF show the updated buildings beside the 
 - [Quarry Hospital](../output/buildings-review/hospital.jpg) shows the south gable and projecting privy beside the east wall. Three lintels span open windows. The northern opening has a broken crown.
 - [Marisco Castle](../output/buildings-review/castle.jpg) includes a stepped east projection, a tapered base, brick-trimmed windows at [Keep East](../output/buildings-review/keep-east.jpg) and a north-facing entrance and rooflights at [Castle Cottage](../output/buildings-review/castle-cottage.jpg).
 
+## Second photographic pass
+
+- [Old School](../output/buildings-review/school.jpg) has a gabled porch, narrower sash windows and a [south kitchen return](../output/buildings-review/school-return.jpg) with two unequal windows under a single roof slope.
+- [The shop and stores](../output/buildings-review/stores.jpg) have individual openings, glazing, timber infill and sloping buttresses. See [the lane](../output/buildings-review/shop-lane.jpg) for their relationship to the museum.
+- [Rocket Shed museum](../output/buildings-review/rocket-shed.jpg) is the survey’s Road store. The [2003 warden’s report](https://lfs-resources.s3.eu-west-2.amazonaws.com/ar53/LFS_Annual_Report_Vol_53_Part_10.pdf#page=4) places it opposite the shop. The [2024 photograph](https://www.geograph.org.uk/photo/7937368) shows the pale gable, blue folding doors, five transom panes and a bench. Door depth and the treatment of the unseen elevations are estimates.
+- [Quarter Wall](../output/buildings-review/quarter.jpg) has a taller eastern range and a [subdivided western yard](../output/buildings-review/quarter-overview.jpg). The central collapse exposes the interior.
+
 ## Comparing the models
 
 Select a thumbnail for a closer view. The left column uses the saved Stage 2 previews. Changes to the terrain, lighting or imagery between captures are incidental.
@@ -44,7 +51,7 @@ The [north](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?ui
 
 The [infirmary survey](https://historicengland.org.uk/listing/heritage-gateway/results/record/c39bc47e-3b72-4a06-9863-681629e456a2/MDV20638) identifies four east openings, a northwest doorway, a north window, a northeast hearth and a south privy. The large western breach and privy position are visible on the mosaic. The model estimates the lintel heights and shows one low transverse division. The [National Trust](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA101941) also mentions a second division whose course is uncertain.
 
-At [Quarter Wall](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA103569), three east-facing cottages explain the yard divisions. The aerial trace shows a collapsed middle, short western partitions and breaks in the long walls. The roofless model keeps the central gap. Sills, wall heights, uneven crowns and the surviving lengths of the partitions are approximate.
+The [Quarter Wall survey](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA103569) describes three east-facing quarry cottages with western wash houses and coal stores. The wider eastern rectangle labelled “yard” in the roof survey appears to be the main range. The western strip has the shorter partitions and repeated small rooms visible from above. Southwest photographs show taller broken gables rising beyond a nearly level western enclosure. The model preserves the central collapse and estimates the surviving lintels, crest heights and lengths of the internal returns.
 
 ### Stoneycroft and the landing
 
@@ -62,7 +69,7 @@ The [shore building engineer](https://www.johngrimes.co.uk/case-studies/lundy-is
 | Farm east and west, cross range, Stock shed | The mosaic shows adjoining roofs, vents and the open yard to the north. Paired doors avoid shared walls. Vent positions and counts are approximate. |
 | North barn and porch, upper east and west sheds, east and south extensions, Paddock shed, stock yard cabin | Light and dark sheet colours, road access and the red paddock roof guide these individually sized ranges. The upper east ridge carries three vents. |
 | Yard hut and store, Garden shed, Garden south shed and Garden hut | The aerial outline and terrain grades guide the cladding, openings and drainage. Small buildings use narrower door sets. |
-| Yard west, east and office, Road store | The paired yard buildings open away from their shared edge. The office faces the open yard. The gabled Road store has end copings and a wider door. |
+| Yard west, east and office | The paired yard buildings open away from their shared edge. The office faces the open yard. |
 
 No independent elevation survey was located for the modern sheds and minor yard buildings. Their materials, door types and window layouts are inferred. Survey labels identify mesh parts and do not establish current use.
 

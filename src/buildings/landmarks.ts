@@ -1,3 +1,4 @@
+import {quarterWall} from './quarter-wall.ts'
 import {eastTower,castleWall} from './castle.ts'
 import {hospital} from './hospital.ts'
 import {battery} from './battery.ts'
@@ -237,57 +238,7 @@ export function masonry(grid:Grid,site:Site,map:T.Texture,facades:T.Group){
   else for(const ruin of site.ruins??[]){
     const pts=ruin.points.map(([a,b])=>new T.Vector3(x+a,0,z+b))
     if(ruin.name==='Hospital'){hospital(batch,pts,ruin.grade);continue}
-    const yard=ruin.name==='Quarter Wall yard'
-    // Edge order N, E, S, W. Locations along each run follow the aerial trace.
-    const ht=yard ? .86 : 1.66
-    function run(a:V,b:V,g:number[],edge:number){
-      const dir=b.clone().sub(a).normalize()
-      const side=dir.clone().cross(up).multiplyScalar(.29)
-      const p=(t:number,s:number,y:number)=>a.clone().lerp(b,t).addScaledVector(side,s).setY(y)
-      const len=a.distanceTo(b),count=Math.ceil(len*3)
-      function base(t:number){
-        const i=t*(g.length-1),j=Math.floor(i)
-        return T.MathUtils.lerp(g[j],g[j+1]??g[j],i-j)
-      }
-      function high(t:number){
-        let crown=ht
-        if(edge===4)crown=.92
-        if(edge%2===1)crown*=Math.min(1,.24+Math.abs(t-.5)*4)
-        return base(t)+crown+.08*Math.sin(t*len*4.7)+.06*Math.cos(t*len*2.8)
-      }
-      for(let j=0;j<count;j++){
-        const i=j/count,k=(j+1)/count,t=(i+k)/2
-        const near=(u:number,w=1)=>Math.abs(t-u)*len<w/2
-        if(yard){
-          if(edge===1&&(near(.43,.95)||near(.56,.9)||near(.76,.9)))continue
-        }else{
-          if(edge===1&&(near(.16)||near(.5,6.5)||near(.84)))continue
-          if(edge===3&&(near(.5,2.8)||near(.16)||near(.84)))continue
-          if(edge===4&&t>.52)continue
-        }
-        const window=!yard&&edge===1&&[.065,.265,.735,.935].some(u=>near(u))
-        const block=(low:(v:number)=>number,top:(v:number)=>number)=>{
-          const a=p(i,1,top(i)),b=p(k,1,top(k)),c=p(k,-1,top(k)),d=p(i,-1,top(i))
-          const e=p(i,1,low(i)),f=p(k,1,low(k)),u=p(k,-1,low(k)),v=p(i,-1,low(i))
-          batch.quad(a,b,c,d,trim)
-          batch.quad(e,f,b,a,granite);batch.quad(u,v,d,c,granite)
-          batch.quad(v,e,a,d,granite);batch.quad(f,u,c,b,granite)
-        }
-        block(v=>base(v)-1.25,window?v=>base(v)+.56:high)
-      }
-    }
-    pts.forEach((p,i)=>{
-      if(ruin.name!=='Quarter Wall yard'||i!==3)run(p,pts[(i+1)%4],ruin.grade[i],i)
-    })
-    const partitions=yard?[.33,.67]:[.11,.22,.33,.67,.78,.89]
-    for(const t of partitions){
-      const edge=1
-      const a=pts[edge].clone().lerp(pts[edge+1],t),b=pts[(edge+3)%4].clone().lerp(pts[edge+2],t)
-      const sample=(i:number,v:number)=>ruin.grade[i][Math.round(v*(ruin.grade[i].length-1))]
-      const grade=[sample(1,t),sample(3,1-t)]
-      if(yard)run(a,b,grade,4)
-      else run(b,a,grade.reverse(),4)
-    }
+    quarterWall(batch,pts,ruin.grade,ruin.name==='Quarter Wall yard')
   }
   return batch.textured(map)
 }

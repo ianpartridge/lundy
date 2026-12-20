@@ -7,6 +7,8 @@ import type {Part} from './village.ts'
 // Keep roof geometry, façade coordinates and clearance in the same frame.
 // The original survey stays intact, including its atlas offsets and labels.
 export function modelParts(p:Part):Part|Part[]{
+  // Old School kitchen falls south from the north edge (a,b) at the cabin.
+  if(p.name==='Lane cottage return')return {...p,kind:'lean',rise:.76}
   if(p.name==='Radio Room')return radioParts(p)
   if(p.name==='Lane shed'||p.name==='Lane shed annex')return stJohnsPart(p)
   if(p.name.startsWith('Keep '))return castlePart(p)

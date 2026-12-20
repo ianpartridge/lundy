@@ -116,3 +116,15 @@ test('Radio Room has a lower, recessed north bay with a shared rear junction',()
   assert(north.eave+north.rise<south.eave+south.rise)
   assert(south.points[0][0]-north.points[1][0]>.4)
 })
+
+test('Old School kitchen roof slopes from the main building down to the south windows',()=>{
+  const kitchen=survey.parts.find((p:any)=>p.name==='Lane cottage return')
+  const {roofs}=villageGeometry({...survey,parts:[kitchen]},grid)
+  const heights=roofs.positions.filter((_,i)=>i%3===1)
+  const northings=roofs.positions.filter((_,i)=>i%3===2)
+  const middle=(Math.min(...northings)+Math.max(...northings))/2
+  assert.equal(heights.length,6)
+  for(const [i,y] of heights.entries()){
+    assert(Math.abs(y-kitchen.eave-(northings[i]<middle ? .76 : 0))<.001)
+  }
+})

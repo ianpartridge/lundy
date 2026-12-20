@@ -10,7 +10,7 @@ The view names below work with the viewer’s `?view=` parameter. This pass upda
 
 ## Old School · `school`
 
-[National Trust MNA101213](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA101213) supplies the front sash divisions, narrow north window, four-panel door, ridge roll and paired brick courses above the stone plinth of Lane cottage. Lane cottage return now has unequal east and west vented windows, with frosted lower glass to the west. The [Landmark Trust](https://www.landmarktrust.org.uk/properties/old-school/) describes later repairs. The period pane pattern may differ from modern replacements. The small kitchen roof remains a surveyed gable approximation.
+[National Trust MNA101213](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA101213) records the corrugated cabin, four-panel door, stone steps and lean-to. [Kognos’s 2025 front photograph](https://commons.wikimedia.org/wiki/File:Lundy_Old_School.jpg) shows the blue porch bargeboards, left brass knob, single handrail and taller lower panes. [Steve Hodgson’s 2009 photograph](https://commons.wikimedia.org/wiki/File:Buildings_on_Lundy_(3).jpg) places both vented windows along the south wall of the kitchen with a blank east end. The kitchen roof now falls south from the cabin. Its pitch, glazing and porch depth remain estimates. The [Landmark Trust](https://www.landmarktrust.org.uk/properties/old-school/) describes later repairs.
 
 ## Bramble Villas · `bramble`
 
