@@ -1,3 +1,4 @@
+import {officeWall} from './yard-office.ts'
 import {flatsRoof,flatsWall} from './barn-flats.ts'
 import {serviceRange} from './millcombe-range.ts'
 import {roundRoof,roundDoor} from './roundhouse.ts'
@@ -742,6 +743,7 @@ function decorate(f:Face,part:Part,i:number,reverse:boolean){
   }
   if(name==='Lane shed'||name==='Lane shed annex'){stJohns(f,part,i);return}
   if(cladElevation(f,part,i)||shed(f,part,i,reverse))return
+  if(name==='Yard office'){officeWall(f,i);return}
   if(name==='Bend store'){
     folly(f,part,i)
     return
@@ -877,12 +879,6 @@ function decorate(f:Face,part:Part,i:number,reverse:boolean){
       f.door(x,.91,2)
       f.sash(l*.73,f.groundAt(l*.73)+.76,.86,.91,2,2)
     }else if(i===1)f.sash(l*.5,.94,.71,.72,2,2)
-  }else if(name==='Yard office'){
-    f.band(f.height-.16,.18,0x756f63)
-    if(i===2){
-      f.door(.77*l,.98,2.06)
-      for(const u of [.17,.44])f.sash(l*u,.75,1.44,1.02,2,1)
-    }
   }else if(name==='Road store'){
     rocketShed(f,part,i)
   }

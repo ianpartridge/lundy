@@ -75,9 +75,12 @@ The [shore building engineer](https://www.johngrimes.co.uk/case-studies/lundy-is
 | Farm east and west, cross range | The [three ranges](../output/buildings-review/farm.jpg) follow the sheet joints, lighter patches and dark rings in the [2023 orthophoto](https://southwest.coastalmonitoring.org/data/aerial-photography/). The rings are interpreted as tyres. The lower wall finish and sliding door positions are inferred. |
 | North barn and porch | The [roof](../output/buildings-review/north-barn.jpg) has a weathered band across its ridge and a projecting north-west porch. The apron and eastern track suggest gate positions. |
 | Stock shed and yard cabin | The [east yard](../output/buildings-review/stock.jpg) shows a dark sheet roof and a pale cabin. The four circular objects to the north are modelled as tanks. Heights, fittings, roof vent and door details are estimates. |
-| Upper east and west sheds, east and south extensions, Paddock shed | Light and dark sheet colours, road access and the red paddock roof guide these individually sized ranges. The upper east ridge carries three vents. |
+| Upper east shed and extensions | The [revised shed](../output/buildings-review/upper-east.jpg) has four large vents and two smaller fittings positioned from the 2023 aerial. Two paths meet the west wall. Each extension has a central ridge matching its surveyed peak. Cladding, doors and vent heights are estimates. |
+| Upper west shed | The [east boundary](../output/buildings-review/upper-west.jpg) leaves a narrow passage. The roof is uninterrupted and a small projection extends south. Wall heights, sheet spacing and access are inferred. |
+| Paddock shed | Three dark panels cross the [rust-red roof](../output/buildings-review/paddock.jpg). The shallow rise follows the 18 cm difference between peak and eaves. Timber cladding, panel construction and west doors are inferred. |
+| Yard office | The [yard elevation](../output/buildings-review/yard-office.jpg) retains the photographed flat roof surface. Flashing, rainwater pipes, divided windows and the stepped entrance are inferred from the slope and yard orientation. |
 | Yard hut and store, Garden shed, Garden south shed and Garden hut | The aerial outline and terrain grades guide the cladding, openings and drainage. Small buildings use narrower door sets. |
-| Yard west, east and office | The paired yard buildings open away from their shared edge. The office faces the open yard. |
+| Yard west and east | The paired yard buildings open away from their shared edge. |
 
 No independent elevation survey was located for the modern sheds and minor yard buildings. Their materials, door types and window layouts are inferred. Survey labels identify mesh parts and do not establish current use.
 

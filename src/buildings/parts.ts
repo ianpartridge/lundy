@@ -15,6 +15,10 @@ export function modelParts(p:Part):Part|Part[]{
     const [a,b,c,d]=p.points,g=p.grade
     return {...p,points:[c,d,a,b],grade:g&&[g[2],g[3],g[0],g[1]]}
   }
+  // Both cross wings have two pitches in the 2023 orthophoto.
+  if(p.name==='Upper east extension'||p.name==='Upper south extension'){
+    return {...p,kind:'gable',rise:p.observed===undefined?p.rise:p.observed-p.eave}
+  }
   // The Barn link has a short ridge parallel to the road.
   if(p.name==='Barn link'){
     const [a,b,c,d]=p.points,g=p.grade

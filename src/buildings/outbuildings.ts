@@ -1,3 +1,6 @@
+import {eastWall,eastRoof} from './upper-east.ts'
+import {westWall,westRoof} from './upper-west.ts'
+import {paddockWall,paddockRoof} from './paddock.ts'
 import {farmWall,farmRoof} from './farm.ts'
 import {northWall,northRoof} from './north-barn.ts'
 import {stockRoof,stockDoors} from './stock.ts'
@@ -11,11 +14,6 @@ const iron=0x414749,slate=0x535458,granite=0xada591
 // edges, so the abutting faces of the paired sheds need no doors.
 const sheds:Record<string,[number,string[]]>={
   'Stock shed':[0x525856,['','','','']],
-  'Upper east shed':[0x626769,['-b-b--','b','bbbbbb','']],
-  'Upper west shed':[0x707775,['bbbb','b','--b--','']],
-  'Upper east extension':[0x898e8c,['','','b-','']],
-  'Upper south extension':[0x797978,['','','-b','']],
-  'Paddock shed':[0x8a5340,['','','b','']],
   'Stock yard cabin':[0x756a58,['b','','','']],
   'Garden south shed':[0x655c50,['','b','','']],
   'Garden shed':[0x635d4f,['','','b','']],
@@ -26,6 +24,7 @@ const sheds:Record<string,[number,string[]]>={
 
 export function shed(f:Face,p:Part,i:number,reverse:boolean){
   if(farmWall(f,p,i,reverse)||northWall(f,p,i,reverse))return true
+  if(eastWall(f,p,i,reverse)||westWall(f,p,i,reverse)||paddockWall(f,p,i,reverse))return true
   const spec=sheds[p.name]
   if(!spec)return false
   const [colour,doors]=spec,l=f.length,h=f.height
@@ -66,14 +65,8 @@ export function shed(f:Face,p:Part,i:number,reverse:boolean){
 export function shedRidge(f:Face,p:Part,corners:Vector3[]){
   if(farmRoof(f,p,corners)||northRoof(f,p,corners))return
   if(p.name==='Stock shed'||p.name==='Stock yard cabin')return stockRoof(f,p,corners)
-  const vents:Record<string,number[]>={
-    'Upper east shed':[.23,.49,.74],
-  }
-  for(const t of vents[p.name]??[]){
-    const x=t*f.length,y=f.height+p.rise
-    f.panel(x,y-.2,.46,.54,.23,iron,.46)
-    f.panel(x,y+.28,.62,.12,.31,slate,.62)
-  }
+  if(eastRoof(f,p,corners)||westRoof(f,p,corners))return
+  paddockRoof(f,p,corners)
 }
 
 export function folly(f:Face,p:Part,i:number){

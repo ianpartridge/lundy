@@ -148,7 +148,7 @@ test('Old House has inset central bays on the east and west elevations',()=>{
 })
 
 test('Decorated village and farm roof finishes face upwards above the survey eaves',()=>{
-  for(const name of ['Square Cottage','West hall','Farm west','Farm east','Farm cross range','North barn','North barn porch','Stock shed','Stock yard cabin']){
+  for(const name of ['Square Cottage','West hall','Farm west','Farm east','Farm cross range','North barn','North barn porch','Stock shed','Stock yard cabin','Upper east shed','Upper east extension','Upper south extension','Upper west shed','Paddock shed']){
     const part=survey.parts.find((p:any)=>p.name===name)
     const mesh=facadeGeometry({...survey,parts:[part]},grid)
     const {position,normal}=mesh.geometry.attributes
@@ -206,4 +206,27 @@ test('Roundhouse roof finishes extend beyond the eaves and meet the Barn above t
   assert(overhang>1.01)
   mesh.geometry.dispose()
   mesh.material.dispose()
+})
+
+test('Upper farm extensions have a central ridge at the observed height',()=>{
+  for(const name of ['Upper east extension','Upper south extension']){
+    const part=survey.parts.find((p:any)=>p.name===name)
+    const {roofs}=villageGeometry({...survey,parts:[part]},grid)
+    const peaks=new Set<string>()
+    for(let i=0;i<roofs.positions.length;i+=3){
+      const [x,y,z]=roofs.positions.slice(i,i+3)
+      if(Math.abs(y-part.observed)<.001)peaks.add([x,z].join(','))
+      else assert(Math.abs(y-part.eave)<.001,name)
+    }
+    assert.equal(peaks.size,2,name)
+    for(const [i,j] of [[0,3],[1,2]]){
+      const [x,z]=part.points[i],[u,v]=part.points[j]
+      const midX=survey.west-grid.origin[0]+(x+u)/2
+      const midZ=grid.origin[1]-survey.north+(z+v)/2
+      assert([...peaks].some(key=>{
+        const [a,b]=key.split(',').map(Number)
+        return Math.hypot(a-midX,b-midZ)<.001
+      }),name)
+    }
+  }
 })
