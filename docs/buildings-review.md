@@ -79,8 +79,11 @@ The [shore building engineer](https://www.johngrimes.co.uk/case-studies/lundy-is
 | Upper west shed | The [east boundary](../output/buildings-review/upper-west.jpg) leaves a narrow passage. The roof is uninterrupted and a small projection extends south. Wall heights, sheet spacing and access are inferred. |
 | Paddock shed | Three dark panels cross the [rust-red roof](../output/buildings-review/paddock.jpg). The shallow rise follows the 18 cm difference between peak and eaves. Timber cladding, panel construction and west doors are inferred. |
 | Yard office | The [yard elevation](../output/buildings-review/yard-office.jpg) retains the photographed flat roof surface. Flashing, rainwater pipes, divided windows and the stepped entrance are inferred from the slope and yard orientation. |
-| Yard hut and store, Garden shed, Garden south shed and Garden hut | The aerial outline and terrain grades guide the cladding, openings and drainage. Small buildings use narrower door sets. |
-| Yard west and east | The paired yard buildings open away from their shared edge. |
+| Yard west and east | The [paired roofs](../output/buildings-review/yard-pair.jpg) have a warm ridge on the west and a pale ridge on the lower eastern roof. The dark feature at the north end is modelled as a vent. Window positions, stone verges and door fittings are estimates. |
+| Yard hut and store | The [hut and store](../output/buildings-review/yard-hut.jpg) have different roof profiles. The hut has a central ridge at the observed peak, a dark patch to the south and a red enclosure on the north side. The store retains the mottled aerial texture. The flue, access and wall materials are inferred. |
+| Garden shed | The [rust-red flat roof](../output/buildings-review/garden-shed.jpg) has a pale perimeter. The boards, paired door and guttering are estimates. |
+| Garden south shed | The [small gable](../output/buildings-review/garden-south.jpg) has grey pitches and a pale ridge. Door location and cladding are inferred. |
+| Garden hut | The [Millcombe hut](../output/buildings-review/garden-hut.jpg) retains the flat survey profile. The aerial partly obscures the pale roof. The joins, window and downhill entrance are estimates. |
 
 No independent elevation survey was located for the modern sheds and minor yard buildings. Their materials, door types and window layouts are inferred. Survey labels identify mesh parts and do not establish current use.
 

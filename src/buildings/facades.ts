@@ -872,14 +872,7 @@ function decorate(f:Face,part:Part,i:number,reverse:boolean){
     if(i===2)openings(f,'s--s')
     return
   }
-  if(name==='Yard west'||name==='Yard east'){
-    // The sheds abut along the ridge-parallel seam.
-    if(i===(name==='Yard west'?2:0)){
-      const x=l*.32
-      f.door(x,.91,2)
-      f.sash(l*.73,f.groundAt(l*.73)+.76,.86,.91,2,2)
-    }else if(i===1)f.sash(l*.5,.94,.71,.72,2,2)
-  }else if(name==='Road store'){
+  if(name==='Road store'){
     rocketShed(f,part,i)
   }
 }

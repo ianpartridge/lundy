@@ -1,3 +1,7 @@
+import {pairWall,pairRoof} from './yard-pair.ts'
+import {hutWall,hutRoof} from './yard-hut.ts'
+import {gardenWall,gardenRoof} from './garden-sheds.ts'
+import {gardenHutWall,gardenHutRoof} from './garden-hut.ts'
 import {eastWall,eastRoof} from './upper-east.ts'
 import {westWall,westRoof} from './upper-west.ts'
 import {paddockWall,paddockRoof} from './paddock.ts'
@@ -10,24 +14,13 @@ import type {Part} from './village.ts'
 
 const iron=0x414749,slate=0x535458,granite=0xada591
 
-// Material and access estimates for the modern ranges. Indices are survey
-// edges, so the abutting faces of the paired sheds need no doors.
-const sheds:Record<string,[number,string[]]>={
-  'Stock shed':[0x525856,['','','','']],
-  'Stock yard cabin':[0x756a58,['b','','','']],
-  'Garden south shed':[0x655c50,['','b','','']],
-  'Garden shed':[0x635d4f,['','','b','']],
-  'Garden hut':[0x736555,['b','','','']],
-  'Yard hut':[0x717570,['','b','','']],
-  'Yard store':[0x777875,['b','','','']]
-}
-
 export function shed(f:Face,p:Part,i:number,reverse:boolean){
   if(farmWall(f,p,i,reverse)||northWall(f,p,i,reverse))return true
   if(eastWall(f,p,i,reverse)||westWall(f,p,i,reverse)||paddockWall(f,p,i,reverse))return true
-  const spec=sheds[p.name]
-  if(!spec)return false
-  const [colour,doors]=spec,l=f.length,h=f.height
+  if(pairWall(f,p,i,reverse)||hutWall(f,p,i,reverse)||gardenWall(f,p,i,reverse))return true
+  if(p.name==='Garden hut'){gardenHutWall(f,i);return true}
+  if(p.name!=='Stock shed'&&p.name!=='Stock yard cabin')return false
+  const colour=p.name==='Stock shed'?0x525856:0x756a58,l=f.length,h=f.height
   const base=Math.min(...(f.grade??[0]))-.57
   const high=(j:number)=>p.kind==='lean'&&j<2?p.rise:0
   const a=f.at(0,h+high(reverse?i:(i+1)%4),.018)
@@ -46,7 +39,7 @@ export function shed(f:Face,p:Part,i:number,reverse:boolean){
     if(l>6)for(const x of [.14,l-.14])f.panel(x,base,.09,y-base-.12,.14,iron,.1)
   }
   if(p.name==='Stock shed'&&i===0){stockDoors(f);return true}
-  const bays=doors[i]
+  const bays=i===0?'b':''
   for(let j=0;j<bays.length;j++){
     if(bays[j]!=='b')continue
     const x=l*(j+.5)/bays.length,w=Math.min(l/bays.length-.38,l<5?1.23:3.45)
@@ -66,7 +59,9 @@ export function shedRidge(f:Face,p:Part,corners:Vector3[]){
   if(farmRoof(f,p,corners)||northRoof(f,p,corners))return
   if(p.name==='Stock shed'||p.name==='Stock yard cabin')return stockRoof(f,p,corners)
   if(eastRoof(f,p,corners)||westRoof(f,p,corners))return
-  paddockRoof(f,p,corners)
+  if(paddockRoof(f,p,corners)||pairRoof(f,p,corners))return
+  if(hutRoof(f,p,corners)||gardenRoof(f,p,corners))return
+  if(p.name==='Garden hut')gardenHutRoof(f,p,corners)
 }
 
 export function folly(f:Face,p:Part,i:number){
