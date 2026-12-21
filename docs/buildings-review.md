@@ -18,6 +18,10 @@ Pages 2–8 of the private comparison PDF show the updated buildings beside the 
 - [Rocket Shed museum](../output/buildings-review/rocket-shed.jpg) is the survey’s Road store. The [2003 warden’s report](https://lfs-resources.s3.eu-west-2.amazonaws.com/ar53/LFS_Annual_Report_Vol_53_Part_10.pdf#page=4) places it opposite the shop. The [2024 photograph](https://www.geograph.org.uk/photo/7937368) shows the pale gable, blue folding doors, five transom panes and a bench. Door depth and the treatment of the unseen elevations are estimates.
 - [Quarter Wall](../output/buildings-review/quarter.jpg) has a taller eastern range and a [subdivided western yard](../output/buildings-review/quarter-overview.jpg). The central collapse exposes the interior.
 
+## Village and Landing Bay comparisons
+
+The [street view](../output/buildings-review/square.jpg) includes the Black Shed on the left, Square Cottage in the centre and Old House on the right. The [second angle](../output/buildings-review/square-side.jpg) shows the courtyard wall and south gable of Old House. [The Quarters](../output/buildings-review/quarters.jpg) shows the approach between the two boundary walls. The [Landing Bay view](../output/buildings-review/landing-bay.jpg) places the [shore building](../output/buildings-review/shore-building.jpg) at the head of the jetty.
+
 ## Comparing the models
 
 Select a thumbnail for a closer view. The left column uses the saved Stage 2 previews. Changes to the terrain, lighting or imagery between captures are incidental.
@@ -57,7 +61,7 @@ The [Quarter Wall survey](https://heritagerecords.nationaltrust.org.uk/HBSMR/Mon
 
 [Stoneycroft’s building inventory](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA100372) distinguishes the capped east stack from the single yellow pot to the west. It records two front steps, two panes per sash, different rear windows and a glazed east entrance. [Kognos’s June 2025 photograph](https://commons.wikimedia.org/wiki/File:Lundy_Stoneycroft_03.jpg) shows eight courses of slate below a pale ridge, recessed white sashes, a plank door with a brass knob on the left and an eastern downpipe. The roof pitch, porch layout and opening depths are estimated.
 
-The [shore building engineer](https://www.johngrimes.co.uk/case-studies/lundy-island-bristol-channel/) confirms a timber skin over a steel frame. The [landing view](https://www.geograph.org.uk/photo/7990179) and aerial trace constrain the massing. The split doors, posts, rainwater goods and shutter spacing remain estimates. The jetty and vessel are unchanged.
+The [shore building engineer](https://www.johngrimes.co.uk/case-studies/lundy-island-bristol-channel/) confirms a timber skin over a steel frame. The [2013 view from Rat Island](https://commons.wikimedia.org/wiki/File:Coastal_Environments_-_Looking_across_the_Lundy_Island_Landing_Stage_from_Rat_Island,_Bristol_Channel,_United_Kingdom_(9605673095).jpg) shows pale green cladding, a gable vent, narrow lights, a red-tipped pole and a grey pitched roof. The aerial trace locates the roof joint just west of centre. The hidden loading bays, west doors, opening dimensions and rainwater goods remain estimates. The jetty and vessel are unchanged.
 
 ### Auxiliary buildings
 

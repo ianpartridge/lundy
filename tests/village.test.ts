@@ -146,3 +146,25 @@ test('Old House has inset central bays on the east and west elevations',()=>{
     assert.deepEqual([...offsets].sort(),[30,70])
   }
 })
+
+test('Square Cottage and Black Shed roof finishes face upwards above the survey eaves',()=>{
+  for(const name of ['Square Cottage','West hall']){
+    const part=survey.parts.find((p:any)=>p.name===name)
+    const mesh=facadeGeometry({...survey,parts:[part]},grid)
+    const {position,normal}=mesh.geometry.attributes
+    let area=0
+    for(let i=0;i<position.count;i+=3){
+      const [a,b,c]=[0,1,2].map(j=>new Vector3().fromBufferAttribute(position,i+j))
+      if(Math.min(a.y,b.y,c.y)<part.eave-.05||Math.abs(normal.getY(i))<.4)continue
+      const projected=b.sub(a).cross(c.sub(a)).y/2
+      if(projected>0)area+=projected
+    }
+    const footprint=Math.abs(part.points.reduce((sum:number,[x,z]:number[],i:number)=>{
+      const [u,v]=part.points[(i+1)%4]
+      return sum+x*v-z*u
+    },0))/2
+    assert(area>=footprint*.97,name)
+    mesh.geometry.dispose()
+    mesh.material.dispose()
+  }
+})

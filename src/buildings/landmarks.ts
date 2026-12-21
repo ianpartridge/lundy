@@ -1,3 +1,4 @@
+import {shoreRoof,shoreWall} from './shore-building.ts'
 import {trinityLantern} from './trinity-lantern.ts'
 import {engineRoof,northCourt} from './station.ts'
 import {timeHut} from './time-hut.ts'
@@ -466,33 +467,12 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
   }else if(name==='Castle cottage'||name.startsWith('Keep ')){
     castleWall(f,p,i)
   }else if(name==='Jetty shed'){
-    const boards=Math.ceil(l/.24)
-    for(let j=0;j<boards;j++)f.panel((j+.5)*l/boards,-1.1,l/boards,h+1.1,.02,j%3?0x6e685c:0x81786b)
-    if(i%2){
-      f.batch.tri(f.at(0,h,.025),f.at(l,h,.025),f.at(m,h+p.rise,.025),0x675f53)
-      f.panel(m,-.56,3.85,3.41,.055,0x374043,.1)
-    }
-    if(i===2)for(let j=0;j<5;j++){
-      const x=(j+.5)*l/5
-      f.panel(x,-.5,l/5-.44,3.24,.065,0x505655,.09)
-      for(let k=0;k<15;k++)f.panel(x,.18*k,l/5-.44,.024,.078,0x858985)
-    }
-    if(i%2===0){
-      f.band(h-.13,.16,iron)
-      for(const x of [.15,m,l-.15])f.panel(x,-.4,.12,h+.29,.19,iron,.13)
-      if(i===2)for(let j=0;j<=5;j++){
-        const x=j*l/5
-        f.panel(x,-.46,.17,h+.32,.131,0x675c4d,.15)
-      }
-    }else{
-      f.panel(m,-.5,.085,3.34,.092,iron)
-      f.panel(m,2.82,4.14,.16,.15,iron,.18)
-      for(const side of [-1,1])f.panel(m+side*1.98,-.55,.13,3.4,.14,iron,.15)
-    }
+    shoreWall(f,p,i)
   }
 }
 
 export function islandRidge(f:Face,p:Part){
+  if(p.name==='Jetty shed')shoreRoof(f,p)
   const h=f.height+p.rise
   if(p.name==='Old keepers'){
     // Slate courses follow the three roof planes of the keepers’ house.
