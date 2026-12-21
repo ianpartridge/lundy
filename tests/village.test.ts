@@ -147,8 +147,8 @@ test('Old House has inset central bays on the east and west elevations',()=>{
   }
 })
 
-test('Square Cottage and Black Shed roof finishes face upwards above the survey eaves',()=>{
-  for(const name of ['Square Cottage','West hall']){
+test('Decorated village and farm roof finishes face upwards above the survey eaves',()=>{
+  for(const name of ['Square Cottage','West hall','Farm west','Farm east','Farm cross range','North barn','North barn porch','Stock shed','Stock yard cabin']){
     const part=survey.parts.find((p:any)=>p.name===name)
     const mesh=facadeGeometry({...survey,parts:[part]},grid)
     const {position,normal}=mesh.geometry.attributes

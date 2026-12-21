@@ -1,3 +1,6 @@
+import {farmWall,farmRoof} from './farm.ts'
+import {northWall,northRoof} from './north-barn.ts'
+import {stockRoof,stockDoors} from './stock.ts'
 import type {Vector3} from 'three/webgpu'
 import type {Face} from './facades.ts'
 import type {Part} from './village.ts'
@@ -7,16 +10,11 @@ const iron=0x414749,slate=0x535458,granite=0xada591
 // Material and access estimates for the modern ranges. Indices are survey
 // edges, so the abutting faces of the paired sheds need no doors.
 const sheds:Record<string,[number,string[]]>={
-  'Farm east':[0x81837c,['-b-b-b','b-b','','']],
-  'Farm west':[0x81837c,['','b-b','-b-b-','']],
-  'Farm cross range':[0x929188,['--b-b','b','','']],
-  'Stock shed':[0x434849,['bbbb','','','']],
+  'Stock shed':[0x525856,['','','','']],
   'Upper east shed':[0x626769,['-b-b--','b','bbbbbb','']],
   'Upper west shed':[0x707775,['bbbb','b','--b--','']],
-  'North barn':[0x93958b,['-b-','b-b','-b-','']],
   'Upper east extension':[0x898e8c,['','','b-','']],
   'Upper south extension':[0x797978,['','','-b','']],
-  'North barn porch':[0x93958b,['','','b','']],
   'Paddock shed':[0x8a5340,['','','b','']],
   'Stock yard cabin':[0x756a58,['b','','','']],
   'Garden south shed':[0x655c50,['','b','','']],
@@ -27,6 +25,7 @@ const sheds:Record<string,[number,string[]]>={
 }
 
 export function shed(f:Face,p:Part,i:number,reverse:boolean){
+  if(farmWall(f,p,i,reverse)||northWall(f,p,i,reverse))return true
   const spec=sheds[p.name]
   if(!spec)return false
   const [colour,doors]=spec,l=f.length,h=f.height
@@ -47,6 +46,7 @@ export function shed(f:Face,p:Part,i:number,reverse:boolean){
     f.panel(l/2,y-.14,l+.1,.14,.13,iron,.15)
     if(l>6)for(const x of [.14,l-.14])f.panel(x,base,.09,y-base-.12,.14,iron,.1)
   }
+  if(p.name==='Stock shed'&&i===0){stockDoors(f);return true}
   const bays=doors[i]
   for(let j=0;j<bays.length;j++){
     if(bays[j]!=='b')continue
@@ -63,10 +63,11 @@ export function shed(f:Face,p:Part,i:number,reverse:boolean){
   return true
 }
 
-export function shedRidge(f:Face,p:Part){
+export function shedRidge(f:Face,p:Part,corners:Vector3[]){
+  if(farmRoof(f,p,corners)||northRoof(f,p,corners))return
+  if(p.name==='Stock shed'||p.name==='Stock yard cabin')return stockRoof(f,p,corners)
   const vents:Record<string,number[]>={
-    'Upper east shed':[.23,.49,.74],'Stock shed':[.9],
-    'Farm west':[.2,.47,.71,.91],'Farm east':[.84]
+    'Upper east shed':[.23,.49,.74],
   }
   for(const t of vents[p.name]??[]){
     const x=t*f.length,y=f.height+p.rise

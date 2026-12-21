@@ -52,14 +52,17 @@ function granite(){
   return tex
 }
 
+const barnGranite=[.42,.475,.565] as const
+
 class Batch{
   positions:number[]=[]
   uvs:number[]=[]
   colours:number[]=[]
-  add(p:V,u:number,v:number,shade=1){
+  add(p:V,u:number,v:number,shade=1,tint?:readonly number[]){
     this.positions.push(p.x,p.y,p.z)
     this.uvs.push(u,v)
-    this.colours.push(shade,shade,shade)
+    if(tint)this.colours.push(shade*tint[0],shade*tint[1],shade*tint[2])
+    else this.colours.push(shade,shade,shade)
   }
   mesh(map:T.Texture){
     const geom=new T.BufferGeometry()
@@ -103,7 +106,7 @@ export function villageGeometry(survey:Survey,grid:Grid){
         const barn=part.name==='Barn'
         const rubble=part.name.startsWith('Tavern')||part.name==='Old House'||part.name==='East cottages'
         const tile=part.name==='Bend store'?2.58:part.name==='Square Cottage'?2.64:barn?2.45:rubble?2.85:4
-        walls.add(v,u/tile,v.y/tile,(v.y===floor ? .42 : 1)*(barn ? .72 : 1))
+        walls.add(v,u/tile,v.y/tile,v.y===floor ? .42 : 1,barn?barnGranite:undefined)
       }
       vertex(p,0);vertex(q,width);vertex(end,width)
       vertex(p,0);vertex(end,width);vertex(low,0)

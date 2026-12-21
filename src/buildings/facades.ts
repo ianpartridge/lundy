@@ -529,8 +529,21 @@ function millcombe(f:Face,i:number,front:boolean){
   }
 }
 
-function barn(f:Face,i:number){
+function barn(f:Face,i:number,rise:number){
   const l=f.length
+  // Alternate long and short returns of the squared corner stones. The
+  // blocks diminish towards the eaves (Manor Farm survey MNA105178).
+  for(const side of [0,1]){
+    const foot=f.groundAt(side*l)-.35
+    const rows=Math.round((f.height-foot)/.31)
+    for(let j=0;j<rows;j++){
+      const y=(t:number)=>foot+(f.height-foot)*t*(1.24-.24*t)
+      const w=((j+i)%2?.54:.34)*(1.12-.32*j/rows)
+      const bottom=y(j/rows)
+      f.panel(side?l-w/2:w/2,bottom,w,y((j+1)/rows)-bottom-.015,.031,
+        [0x757474,0x898984,0x767773,0x6d6f6c][j%4],.04)
+    }
+  }
   if(i===1){
     const ironwork=0x382e2a,x=l*.753,landing=.27,head=landing+2.16
     // Eight oak boards sit in shadow below the shallow segmental head.
@@ -546,7 +559,7 @@ function barn(f:Face,i:number){
     // Six granite treads with a continuous iron handrail down the right side.
     for(let j=0;j<6;j++){
       const z=.95+j*.335,y=landing-j*.178
-      f.panel(x,-1.45,1.51,y+1.37,z,0x8a847a,j===0 ? .98 : .34)
+      f.panel(x,-1.45,1.51,y+1.37,z,0x666564,j===0 ? .98 : .34)
       f.panel(x,y-.085,1.55,.085,z+.032,0xb2aea3,j===0 ? .97 : .35)
       if(j%2===1||!j)f.panel(x+.727,y-.04,.033,1.01,z,ironwork,.033)
     }
@@ -564,19 +577,56 @@ function barn(f:Face,i:number){
     f.panel(u,3.815,.88,.085,.136,stone,.14)
     arch(f,u,5.49,.77,.075)
   }else if(i===2){
-    f.sash(l*.77,.8,1.24,1.42,4,1)
+    // Four single lights in each road window. The north one is fixed.
+    for(const [x,y,w,h] of [[l*.77,.8,1.24,1.42],[l*.23,1.47,.92,1.22]]){
+      f.panel(x,y,w,h,.05,cream,.06)
+      for(let j=0;j<4;j++){
+        const u=x+(j-1.5)*(w-.08)/4
+        f.panel(u,y+.06,(w-.08)/4-.027,h-.12,.063,dark)
+        f.panel(u,y+.081,(w-.08)/4-.052,h-.16,.069,j%2?0x314045:0x39474c)
+      }
+      f.panel(x,y-.12,w+.23,.11,.18,coping,.19)
+      arch(f,x,y+h+.01,w+.02,.105)
+    }
     f.door(l*.48,1.25,2.13)
-    f.sash(l*.23,1.47,.92,1.22,4,1)
     arch(f,l*.48,Math.min(f.groundAt(l*.48)+2.13,f.height-.24)+.14,1.53,.21)
   }else if(i===0){
-    const x=l*.12,y=f.groundAt(x)+2.72
-    f.door(x,1.38,2.72)
-    f.sash(x,y+.24,1.39,.7,6,1)
-    arch(f,x,y+1.05,1.61,.23)
+    // Paired four-board doors and a six-pane fanlight with vented ends.
+    const x=l*.12,y=f.groundAt(x),h=2.72
+    f.panel(x,y-.25,1.53,h+1.17,.05,dark,.06)
+    for(const sign of [-1,1]){
+      f.panel(x+sign*.73,y-.25,.07,h+1.17,.11,wood,.065)
+      for(let j=0;j<4;j++)f.panel(x+sign*(.01+(j+.5)*.17),y-.21,.159,h+.2,.074,j%2?wood:0x3f4a45)
+    }
+    f.disk(x+.09,y+1.04,.044,.098,0xc6aa70)
+    f.panel(x,y-.28,1.53,.32,.25,stone,.26)
+    f.panel(x,y+h,1.4,.92,.086,cream)
+    for(let j=0;j<6;j++){
+      const u=x+(j-2.5)*.22
+      f.panel(u,y+h+.07,.19,.78,.092,0x304049)
+      if(j===0||j===5)for(let k=0;k<4;k++)f.panel(u,y+h+.64+k*.052,.19,.021,.104,dark)
+    }
+    arch(f,x,y+h+.92,1.53,.15)
   }else if(i===3){
-    // The north chimney is external and runs down to grade.
-    f.panel(l/2,-1,1.28,f.height+1,.82,0x948977,.86)
-    f.panel(l/2,f.height,1.04,2.32,.72,0x948977,.74)
+    // One continuous external stack. Raked shoulders narrow the rectangular
+    // base into a square flue just above the eaves.
+    const x=l/2,y=f.height-.32,top=f.height+rise+1.03
+    const course=(a:number,b:number,w:number)=>{
+      const n=Math.ceil((b-a)/.245)
+      f.panel(x,a,w-.025,b-a,.78,0x716c62,.8)
+      for(let j=0;j<n;j++)f.panel(x,a+j*(b-a)/n,w,(b-a)/n-.013,.8,
+        [0x948977,0x9e988c,0x8f8779][j%3],.82)
+    }
+    course(-1,y,1.46)
+    course(y+.64,top,.82)
+    const edge=(side:number,z:number)=>[f.at(x+side*.73,y,z),f.at(x+side*.41,y+.64,z)]
+    const [a,b]=edge(-1,.8),[c,d]=edge(1,.8)
+    const [u,v]=edge(-1,-.02),[r,s]=edge(1,-.02)
+    f.batch.quad(a,c,d,b,stone)
+    f.batch.quad(u,a,b,v,stone)
+    f.batch.quad(c,r,s,d,stone)
+    f.panel(x,top-.3,1,.17,.89,coping,1)
+    f.panel(x,top,.46,.015,.62,dark,.46)
   }
 }
 
@@ -772,7 +822,7 @@ function decorate(f:Face,part:Part,i:number,reverse:boolean){
     return
   }
   if(name==='Old House'){manor(f,i);return}
-  if(name==='Barn'){barn(f,i);return}
+  if(name==='Barn'){barn(f,i,part.rise);return}
   if(name==='Square Cottage'){squareWall(f,i);return}
   if(name==='East porch'){
     if(i===1)f.sash(l*.66,.75,.69,.69,2,2)
@@ -904,7 +954,7 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
     if(part.name==='Barn link'||part.name==='Barn flats')flatsRoof(ridge,part,corners)
     if(part.name==='West hall')blackShedRoof(ridge,corners,part.rise)
     churchRidge(ridge,part)
-    shedRidge(ridge,part)
+    shedRidge(ridge,part,corners)
     const h=ridge.height+part.rise
     if(part.name==='Bend store')ridge.panel(ridge.length/2,h-.072,ridge.length,.168,.115,0x302f32,.23)
     if(part.name==='Lane cottage')ridge.panel(ridge.length/2,h-.04,ridge.length+.1,.1,.08,dark,.16)
@@ -921,7 +971,6 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
       const inset=a.distanceTo(d)/2+.3
       for(const x of [inset,ridge.length-inset])governmentStack(ridge,x,h)
     }
-    if(part.name==='Barn')graniteStack(ridge,-.32,h,.78,1.04)
     if(part.name==='Lower road wing')hanmersRoof(ridge,part)
     if(part.name==='Old House'){
       for(const x of [.44,ridge.length-.44]){
