@@ -100,7 +100,9 @@ export function villageGeometry(survey:Survey,grid:Grid){
       const low=p.clone().setY(floor),end=q.clone().setY(floor)
       function vertex(v:V,u:number){
         // The Barn has smaller, darker rubble courses than the cut granite nearby.
-        const barn=part.name==='Barn',tile=barn?2.45:4
+        const barn=part.name==='Barn'
+        const rubble=part.name.startsWith('Tavern')||part.name==='Old House'||part.name==='East cottages'
+        const tile=barn?2.45:rubble?2.85:4
         walls.add(v,u/tile,v.y/tile,(v.y===floor ? .42 : 1)*(barn ? .72 : 1))
       }
       vertex(p,0);vertex(q,width);vertex(end,width)
@@ -123,6 +125,15 @@ export function villageGeometry(survey:Survey,grid:Grid){
       quad(a,b,q,p);quad(c,d,p,q)
       if(kind==='hip'){
         roof(a,p,d);roof(b,c,q);perimeter([a,b,c,d])
+      }else if(part.name==='Old House'){
+        // Recess the central bays towards the interior on both long walls.
+        for(const [first,last] of [[a,b],[c,d]]){
+          const step=last.clone().sub(first).cross(new T.Vector3(0,1,0)).setLength(.19)
+          const l=between(first,last,.3),r=between(first,last,.7)
+          const innerL=l.clone().add(step),innerR=r.clone().add(step)
+          wall(first,l);wall(l,innerL);wall(innerL,innerR);wall(innerR,r);wall(r,last)
+        }
+        wall(b,q);wall(q,c);wall(d,p);wall(p,a)
       }else if(part.name==='Old keepers'){
         roof(b,c,q);perimeter([a,b,c,d,p])
       }else if(part.name==='Bend store'){

@@ -387,7 +387,7 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
     if(i===1&&west)f.door(m,2.34,2.26)
     if(i%2===0)f.band(h-.13,.14,0x585956)
   }else if(name.startsWith('Stoneycroft')){
-    const render=0xdad6c8
+    const render=0xf3f1e9
     const slope=(j:number)=>p.kind==='lean'&&j<2?p.rise:0
     const a=f.at(0,h+slope(reverse?i:(i+1)%4),.012)
     const b=f.at(l,h+slope(reverse?(i+1)%4:i),.012)
@@ -395,10 +395,27 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
     if(name==='Stoneycroft'){
       if(i%2)f.batch.tri(a,b,f.at(m,h+p.rise,.012),render)
       if(i===2){
-        for(const u of [.2,.8])f.sash(l*u,.94,1.09,1.46,2,2,white)
-        f.door(m,1,2.33,green)
-        for(let k=0;k<2;k++)f.panel(m,f.groundAt(m)-.18,1.57-k*.16,.34+k*.15,.72-k*.31,granite,.74-k*.31)
-        f.band(h-.12,.13,iron)
+        // The June 2025 view shows flush white frames without stone heads.
+        for(const u of [.22,.78]){
+          const x=l*u,y=.99
+          f.panel(x,y,1.09,1.77,.026,0x888981)
+          f.panel(x,y,.999,1.72,.052,white)
+          f.panel(x,y+.114,.854,1.502,.063,u<.5?0x263342:0x72808b)
+          f.panel(x,y+.114,.031,1.5,.083,white)
+          f.panel(x,y+.864,.919,.074,.099,white,.043)
+          f.panel(x,y-.091,1.28,.113,.218,white,.22)
+        }
+        f.panel(l*.22,.083,.176,.126,.027,0x43403b)
+        const y=f.groundAt(m)+.12
+        f.panel(m,y,.99,2.31,.026,0x343731)
+        f.panel(m,y+.08,.841,2.13,.044,0x534f44)
+        for(let j=0;j<8;j++)f.panel(m+(j-3.5)*.103,y+.083,.096,2.076,.052,0x968f79)
+        f.disk(m-.324,y+1.08,.04,.091,0xbda056)
+        for(let k=0;k<2;k++)f.panel(m,y-.36,1.054-k*.087,.33+k*.11,.55-k*.26,granite,.58-k*.26)
+        f.panel(m,h-.17,l+.11,.17,.139,0x67665e,.16)
+        f.panel(m,h-.079,l+.28,.095,.223,iron,.116)
+        f.panel(l-.116,-.52,.079,h+.388,.122,iron,.098)
+        f.panel(l-.116,h-.172,.079,.084,.212,iron,.146)
       }
       if(i===3)f.sash(m,.94,1.09,1.46,2,2,white)
     }else if(name.endsWith('rear')&&i===2){
@@ -453,14 +470,44 @@ export function islandRidge(f:Face,p:Part){
     }
   }
   if(p.name==='Stoneycroft'){
-    for(const x of [.58,f.length-.58]){
-      f.panel(x,h-.51,.78,1.34,.4,0xdad6c8,.8)
-      f.panel(x,h+.83,.92,.14,.47,trim,.94)
-      if(x<1)f.panel(x,h+.97,.29,.44,.15,0xe0bc7d,.3)
-      else{
-        const corners=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([dx,dz])=>f.at(x+dx*.48,h+.97,dz*.48))
-        corners.forEach((v,j)=>f.batch.tri(v,corners[(j+1)%4],f.at(x,h+1.21,0),iron))
+    stoneySlates(f,p)
+    for(const x of [.393,f.length-.393]){
+      f.panel(x,h-.56,.68,1.113,.365,white,.73)
+      if(x<1){
+        f.panel(x,h+.55,.756,.26,.408,trim,.816)
+        f.panel(x,h+.81,.254,.273,.13,0xe0bc7d,.26)
+        f.panel(x,h+1.08,.282,.043,.141,0x927251,.282)
+      }else{
+        f.panel(x,h+.55,.778,.105,.413,trim,.826)
+        const corners=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([dx,dz])=>f.at(x+dx*.435,h+.65,dz*.435))
+        corners.forEach((v,j)=>f.batch.tri(v,corners[(j+1)%4],f.at(x,h+.873,0),iron))
       }
     }
   }
+}
+
+// Eaves are skewed relative to the ridge. Interpolate each end separately
+// to carry eight staggered courses across both of the surveyed roof planes.
+function stoneySlates(f:Face,p:Part){
+  const [a,,,d]=p.points
+  const west=(a[0]+d[0])/2,north=(a[1]+d[1])/2
+  const [nw,ne,se,sw]=p.points.map(([x,z])=>f.start.clone().add(new T.Vector3(x-west,f.height,z-north)))
+  const low=f.at(0,f.height+p.rise,0),high=f.at(f.length,f.height+p.rise,0)
+  const slate=[0x5a5b73,0x6b7088,0x62677a,0x73788c,0x62677c]
+  for(const [a,b,c,d] of [[sw,se,high,low],[ne,nw,low,high]]){
+    function at(x:number,t:number,y:number){
+      return a.clone().lerp(b,x).lerp(d.clone().lerp(c,x),t).addScaledVector(up,y)
+    }
+    f.batch.quad(at(-.009,-.048,.015),at(1.009,-.048,.015),at(1.009,1,.015),at(-.009,1,.015),iron)
+    for(let j=0;j<8;j++){
+      const lower=j/8*1.048-.048,upper=lower+1.048/8-.005
+      for(let k=0;k<17+j%2;k++){
+        const x=(k-j%2*.5)/17,y=x+1/17
+        const l=Math.max(-.009,x*1.018-.009),r=Math.min(1.009,y*1.018-.009)-.0011
+        f.batch.quad(at(l,lower,.055),at(r,lower,.055),at(r,upper,.037),at(l,upper,.037),
+          slate[(k*7+j*3+Math.floor(k/3))%slate.length])
+      }
+    }
+  }
+  f.panel(f.length/2,f.height+p.rise-.038,f.length,.137,.135,0xa8acaf,.27)
 }

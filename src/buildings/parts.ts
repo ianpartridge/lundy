@@ -7,6 +7,9 @@ import type {Part} from './village.ts'
 // Keep roof geometry, façade coordinates and clearance in the same frame.
 // The original survey stays intact, including its atlas offsets and labels.
 export function modelParts(p:Part):Part|Part[]{
+  // The two main ridges are clearer in the gable photographs than in the roof samples.
+  if(p.name==='Tavern')return {...p,rise:1.74}
+  if(p.name==='Stoneycroft')return {...p,rise:1.55}
   // Old School kitchen falls south from the north edge (a,b) at the cabin.
   if(p.name==='Lane cottage return')return {...p,kind:'lean',rise:.76}
   if(p.name==='Lower road wing')return {...p,eave:p.ground+2.53,rise:1.97}

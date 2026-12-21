@@ -55,7 +55,7 @@ The [Quarter Wall survey](https://heritagerecords.nationaltrust.org.uk/HBSMR/Mon
 
 ### Stoneycroft and the landing
 
-[Stoneycroft’s building inventory](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA100372) distinguishes the capped east stack from the single yellow pot to the west. It records two front steps, two panes per sash, different rear windows and a glazed east entrance. The model interprets the porch layout and the later render. The aerial roof colour includes baked sunlight.
+[Stoneycroft’s building inventory](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA100372) distinguishes the capped east stack from the single yellow pot to the west. It records two front steps, two panes per sash, different rear windows and a glazed east entrance. [Kognos’s June 2025 photograph](https://commons.wikimedia.org/wiki/File:Lundy_Stoneycroft_03.jpg) shows eight courses of slate below a pale ridge, recessed white sashes, a plank door with a brass knob on the left and an eastern downpipe. The roof pitch, porch layout and opening depths are estimated.
 
 The [shore building engineer](https://www.johngrimes.co.uk/case-studies/lundy-island-bristol-channel/) confirms a timber skin over a steel frame. The [landing view](https://www.geograph.org.uk/photo/7990179) and aerial trace constrain the massing. The split doors, posts, rainwater goods and shutter spacing remain estimates. The jetty and vessel are unchanged.
 

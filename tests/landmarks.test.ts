@@ -128,3 +128,12 @@ test('quarry ruins retain the northwest hospital door, southern privy and collap
   assert(cottages(59.7,64)>124)
   assert(cottages(58.4,89)>124)
 })
+
+test('Stoneycroft slate ridge tracks the revised gable and retains the surveyed eaves',()=>{
+  const site=sites.find(s=>s.site==='stoney')!
+  const part=site.parts.find(p=>p.name==='Stoneycroft')!
+  const {roofs}=villageGeometry(site,grid)
+  const heights=roofs.positions.filter((_,i)=>i%3===1)
+  assert(Math.abs(Math.max(...heights)-part.eave-1.55)<.001)
+  assert(heights.includes(part.eave))
+})

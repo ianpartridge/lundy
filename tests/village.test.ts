@@ -128,3 +128,21 @@ test('Old School kitchen roof slopes from the main building down to the south wi
     assert(Math.abs(y-kitchen.eave-(northings[i]<middle ? .76 : 0))<.001)
   }
 })
+
+test('Old House has inset central bays on the east and west elevations',()=>{
+  const part=survey.parts.find((p:any)=>p.name==='Old House')
+  const {walls}=villageGeometry({...survey,parts:[part]},grid)
+  for(const i of [0,2]){
+    const [x,z]=part.points[i], [u,v]=part.points[i+1]
+    const length=Math.hypot(u-x,v-z)
+    const offsets=new Set<number>()
+    for(let j=0;j<walls.positions.length;j+=3){
+      const dx=walls.positions[j]+grid.origin[0]-survey.west-x
+      const dz=walls.positions[j+2]-grid.origin[1]+survey.north-z
+      const along=(dx*(u-x)+dz*(v-z))/(length*length)
+      const depth=((u-x)*dz-(v-z)*dx)/length
+      if(Math.abs(depth-.19)<.001)offsets.add(Math.round(100*along))
+    }
+    assert.deepEqual([...offsets].sort(),[30,70])
+  }
+})
