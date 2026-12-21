@@ -1,3 +1,6 @@
+import {trinityLantern} from './trinity-lantern.ts'
+import {engineRoof,northCourt} from './station.ts'
+import {timeHut} from './time-hut.ts'
 import {quarterWall} from './quarter-wall.ts'
 import {eastTower,castleWall} from './castle.ts'
 import {hospital} from './hospital.ts'
@@ -23,9 +26,9 @@ export function beacon(batch:Detail,grid:Grid,light:Light,old:boolean,details:bo
   const north=!old&&n>146000
   const [x,z]=local(grid,e,n)
   const point=(a:number,radius:number,y:number)=>new T.Vector3(x+radius*Math.cos(a),ground+y,z+radius*Math.sin(a))
-  const deck=h-(old?5.7:6.8),neck=r*(old ? .69 : .81),rim=neck+.62
-  const shell=old?granite:white,edge=old?trim:0xe2e3dd,metal=old?iron:white
-  const glass=old?1.96:2.17
+  const deck=h-(old?5.7:north?6.8:7.12),neck=r*(old ? .69 : .81),rim=neck+.62
+  const shell=old?0xbeb8a9:white,edge=old?trim:0xe2e3dd,metal=old?iron:white
+  const glass=old?2.23:2.17
   const courses=old?Math.ceil(deck/.37):1
   function ring(y:number,t:number,lo:number,hi:number,tint:number,course=-1){
     for(let i=0;i<48;i++){
@@ -57,29 +60,19 @@ export function beacon(batch:Detail,grid:Grid,light:Light,old:boolean,details:bo
     ring(deck-.29,deck-.22,rim-.08,rim,shell)
     ring(deck-.22,deck,rim,rim,edge)
     ring(deck,deck,rim,glass,iron)
+    if(!old)return trinityLantern(batch,point,rod,ring,north,deck,h,glass,rim,false)
     ring(deck,deck+1.21,glass,glass,white)
     ring(deck+1.21,h-2.12,glass,glass,0x314552)
     ring(h-2.12,h-1.92,glass+.17,glass+.17,metal)
-    if(old)ring(h-1.92,h-.8,glass+.17,.18,0x536860)
-    else for(let j=0;j<8;j++){
-      const rad=(i:number)=>(glass+.17)*Math.cos(i*1.43/8)
-      const y=(i:number)=>h-1.92+1.29*Math.sin(i*1.43/8)
-      ring(y(j),y(j+1),rad(j),rad(j+1),white)
-    }
-    if(old){
-      for(let j=0;j<8;j++){
-        const radius=(i:number)=>.36*Math.cos((i-4)*.36)
-        const level=(i:number)=>h-.44+.38*Math.sin((i-4)*.36)
-        ring(level(j),level(j+1),radius(j),radius(j+1),0xb99756)
-      }
-    }else{
-      ring(h-.83,h-.21,.35,.35,metal)
-      ring(h-.21,h-.16,.35,.43,metal)
-      ring(h-.16,h-.01,.43,.012,metal)
+    ring(h-1.92,h-.8,glass+.17,.18,0x536860)
+    for(let j=0;j<8;j++){
+      const radius=(i:number)=>.36*Math.cos((i-4)*.36)
+      const level=(i:number)=>h-.44+.38*Math.sin((i-4)*.36)
+      ring(level(j),level(j+1),radius(j),radius(j+1),0xb99756)
     }
     return
   }
-  for(const level of old?[2.35,16.45]:[1.08]){
+  for(const level of old?[1.88,3.93,13.51,16.45]:[1.08]){
     ring(level-.22,level,width(level)+.01,width(level)+.26,edge)
     ring(level,level+.12,width(level)+.26,width(level)+.26,edge)
     ring(level+.12,level+.14,width(level)+.26,width(level),shell)
@@ -89,23 +82,27 @@ export function beacon(batch:Detail,grid:Grid,light:Light,old:boolean,details:bo
     rod(point(a,rim-.1,deck),point(a,rim-.1,deck+1.05),.037,metal)
     for(const level of [.46,1.03])rod(point(a,rim-.1,deck+level),point(b,rim-.1,deck+level),.033,metal)
   }
-  for(let i=0;i<16;i++){
-    const a=i*tau/16
-    if(old)rod(point(a,glass+.025,deck+1.2),point(a,glass+.025,h-2.1),.036,iron)
-    else for(const sign of [-1,1]){
-      for(let j=0;j<4;j++){
-        const at=(k:number)=>point(a+sign*k*tau/64,glass+.033,T.MathUtils.lerp(deck+1.2,h-2.1,k/4))
-        rod(at(j),at(j+1),.028,white)
-      }
+  if(old){
+    for(let i=0;i<16;i++){
+      const a=i*tau/16
+      rod(point(a,glass+.08,deck+1.16),point(a,glass+.08,h-2.06),.04,0xbab9b0)
     }
-  }
-  for(const y of [deck+1.2,(deck+1.2+h-2.1)/2,h-2.12])ring(y,y+.07,glass+.05,glass+.05,metal)
-  for(const [a,y] of old?[[1.28,5],[4.8,9.5],[.3,18.2]]:north?[[.22,5.1],[3.35,4.6],[5.15,5.4]]:[[1.3,5.1],[3.35,4.6],[5.15,5.4]]){
+    for(const y of [deck+1.2,(deck+1.2+h-2.1)/2,h-2.12])ring(y,y+.07,glass+.05,glass+.05,metal)
+  }else trinityLantern(batch,point,rod,ring,north,deck,h,glass,rim,true)
+  for(const [a,y] of old?[[1.28,5],[4.8,9.5],[.3,18.2],[2.71,4.43],[2.71,9.98],[4.31,11.53],[4.31,17.41]]:north?[[.22,5.1],[3.35,4.6],[5.15,5.4]]:[[1.45,5.1],[3.35,4.6],[5.97,5.1]]){
     const at=(dx:number,dy:number,d:number)=>point(a+dx/width(y),width(y+dy)+d,y+dy)
     const panel=(w:number,b:number,t:number,d:number,c:number)=>batch.quad(at(-w,b,d),at(-w,t,d),at(w,t,d),at(w,b,d),c)
     panel(.51,-.12,1.31,.099,edge);panel(.34,0,1.12,.135,0x29373a)
     panel(.57,-.13,.02,.19,edge);panel(.57,1.15,1.35,.19,edge)
     panel(.023,0,1.13,.16,metal);panel(.34,.55,.59,.165,metal)
+    if(!old){
+      panel(.55,1.27,1.43,.36,white)
+      for(const sign of [-1,1]){
+        const u=sign*.48
+        batch.quad(at(u,1.24,.15),at(u,1.24,.36),at(u,1.43,.36),at(u,1.43,.15),white)
+      }
+      batch.quad(at(-.55,1.43,.36),at(.55,1.43,.36),at(.55,1.43,.04),at(-.55,1.43,.04),white)
+    }
   }
   if(old||north){
     // Tangent plane for the partly infilled west light and the station arms.
@@ -121,6 +118,24 @@ export function beacon(batch:Detail,grid:Grid,light:Light,old:boolean,details:bo
       }
     }
     if(old){
+      // Weathered string courses flank the partly blocked west light.
+      ring(16.54,16.74,width(16.45)+.27,width(16.45)+.38,0x786e5d)
+      ring(16.74,16.88,width(16.45)+.38,width(16.88),trim)
+      // Roofless 1829 southwest fog lantern. The ribs survive above the plinth.
+      const rib=(i:number,r:number,y:number)=>point(2.62+i*.081,r,y)
+      for(let j=0;j<11;j++){
+        for(const [y,t,r,c] of [[-1,1.67,5.03,granite],[1.67,1.85,5.11,trim],
+          [1.85,3.42,5,0xbac4c3],[3.42,3.57,5.13,trim]]){
+          batch.quad(rib(j,r,y),rib(j,r,t),rib(j+1,r,t),rib(j+1,r,y),c)
+        }
+        rod(rib(j,5.05,1.84),rib(j,5.05,3.43),.04,iron)
+        rod(rib(j,5.05,2.64),rib(j+1,5.05,2.64),.042,iron)
+      }
+      for(const j of [0,11]){
+        const [a,b]=j?[5,3.6]:[3.6,5]
+        batch.quad(rib(j,a,-1),rib(j,a,3.58),rib(j,b,3.58),rib(j,b,-1),granite)
+        rod(rib(j,5,-1),rib(j,5,3.58),.14,granite)
+      }
       slab(1.08,13.47,16.13,.06,trim)
       slab(.87,13.69,16,.09,0x726c61)
       slab(.52,14.31,15.65,.12,0x273539)
@@ -279,6 +294,9 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
       f.panel(m,h-.1,l+.06,.36,.031,white,.24)
       f.band(h-.28,.16,0xdcdfd9)
       f.band(h+.21,.09,white)
+      f.panel(m,h-.38,l+.12,.085,.146,white,.19)
+      if(name==='North engine'&&i===0)engineRoof(f,true)
+      if(name==='South engine'&&i===1)engineRoof(f,false)
     }
     if(name==='North engine'&&i===0){
       // The curved seaward extension crosses the north edge of the traced roof.
@@ -291,11 +309,26 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
         f.batch.tri(f.at(x,h+.31,0),arc(k,h+.31),arc(k+1,h+.31),0xb8bbb9)
       }
       f.sash(2.4,1.1,1,1.24,3,4,trinityGreen)
+    }else if(name==='North keepers'&&i===1){
+      northCourt(f)
+      for(const u of [.24,.53,.81])f.sash(l*u,1.1,.94,1.52,3,4,trinityGreen)
+    }else if(name==='South keepers'&&i===1){
+      f.sash(l*.16,1.52,.71,1.48,2,2,trinityGreen)
+      f.panel(l*.87,-.16,.97,3.12,.067,white)
+      f.panel(l*.87,-.15,.85,2.49,.085,trinityGreen)
+      for(const sign of [-1,1])f.panel(l*.87+sign*.215,2.4,.39,.49,.084,iron)
+      for(const x of [.4,l-.4]){
+        f.panel(x,-.2,.097,h-.12,.15,iron,.11)
+        f.panel(x,h-.63,.19,.21,.19,iron,.12)
+      }
     }else if(name.endsWith('keepers')){
       // Long sides at South meet the porch and the enclosed link centrally.
       pattern(name==='South keepers'?(i%2?'ww--ww':'ww'):i%2?'wwww':'w-w')
     }else if(name.endsWith('engine')){
-      if(name==='North engine'&&i===2)pattern('w-w')
+      if(name==='North engine'&&i===2){
+        f.door(l*.51,1.88,2.75,trinityGreen)
+        f.sash(l*.85,1.04,.94,1.51,2,3,trinityGreen)
+      }else if(name==='North engine'&&i===1)pattern('ww')
       else if(name==='South engine'&&i===3)pattern('---s')
       else pattern(i%2?'wd':i===0?'wsw':'wdw')
     }else if(name.endsWith('porch')&&i===(name==='North porch'?2:0))f.door(m,1,2,trinityGreen)
@@ -309,29 +342,7 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
     return
   }
   if(name==='Time hut'){
-    if(i===0){
-      f.sash(l*.36,1.1,1.2,1.02,3,2)
-      for(let j=0;j<3;j++)f.panel(l*.8,1.25+j*.28,.84,.272,.092,trim,.115)
-      f.disk(l*.8,1.67,.34,.11,0x796f61)
-      f.disk(l*.8,1.67,.3,.126,0xd3cbb8)
-      f.disk(l*.8,1.67,.273,.14,0x434543)
-      for(const dy of [-.09,0,.09])f.panel(l*.8,1.66+dy,.28,.02,.155,trim)
-    }else if(i===1)f.door(m,.94,2.06,0x414643)
-    else if(i===3)f.sash(m,1.46,.52,.48,1,1)
-    if(i===0||i===2)f.band(h+(i===0?p.rise:0)-.06,.13,0x484f52)
-    if(i===1){
-      // Corrugated iron ribs along the fall, interpolated across the actual roof.
-      const [a,b,c,d]=p.points
-      const rib=(t:number,y:number)=>f.at(l,h+p.rise+y,0)
-        .add(new T.Vector3(a[0]-b[0],0,a[1]-b[1]).multiplyScalar(t))
-      const end=(t:number,y:number)=>f.at(0,h+y,0)
-        .add(new T.Vector3(d[0]-c[0],0,d[1]-c[1]).multiplyScalar(t))
-      for(let j=0;j<22;j++){
-        const t=(j+.5)/22
-        f.batch.quad(rib(t-.011,.01),rib(t,.045),end(t,.045),end(t-.011,.01),0x636b6e)
-        f.batch.quad(rib(t,.045),rib(t+.011,.01),end(t+.011,.01),end(t,.045),0x3f4648)
-      }
-    }
+    timeHut(f,p,i)
   }else if(name==='Old keepers'){
     f.panel(m,3.55,l+.42,.19,.25,trim,.32)
     f.panel(m,h-.26,l+.42,.19,.25,trim,.32)
@@ -343,11 +354,34 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
       f.panel(x,y+1.18,width+.36,.2,.21,trim,.24)
     }
     if(i%2===0){
-      for(const u of [.17,.5,.83])for(const y of [.96,3.86]){
-        mullions(l*u,y,(i===0?u>.8:u<.2)?3:2)
+      const bay=(i===0?.83:.17)*l,w=l*.336
+      // Advance the three-light bay, including its surrounds and sill courses.
+      f.panel(bay,-1.22,w,h+1.22,.46,granite,.49)
+      for(let j=0;j<19;j++){
+        const n=j%2?6:7
+        for(let k=0;k<n;k++)f.panel(bay+w*((k+.5)/n-.5),j*h/19,w/n-.017,h/19-.014,.47,
+          [0xaaa698,0x989387,0xaca797,0xb2a993][(j*3+k)%4])
       }
-      for(let j=0;j<18;j++)f.panel((j+.5)*l/18,h-.08,.14,.14,.29,0x625c50,.3)
-      for(const u of i===0?[.67,.976]:[.024,.33])f.panel(l*u,-.54,.46,h+.27,.2,granite,.24)
+      const saved=f.start
+      for(const u of [.17,.5,.83]){
+        const projecting=Math.abs(l*u-bay)<.01
+        const offset=projecting?.47:0
+        f.start=saved.clone().addScaledVector(f.normal,offset)
+        for(const y of [.96,3.86])mullions(l*u,y,projecting?3:2)
+        f.panel(l*u,2.69,l/3+.01,.14,.45,trim,.48)
+        f.batch.quad(f.at(l*u-l/6,2.83,.45),f.at(l*u+l/6,2.83,.45),
+          f.at(l*u+l/6,3.05,0),f.at(l*u-l/6,3.05,0),0x878477)
+        if(projecting){
+          for(const x of [bay-w/2+.1,bay+w/2-.1])f.panel(x,-.51,.29,h+.49,.125,trim,.19)
+          f.panel(bay,3.55,w,.19,.25,trim,.32)
+          f.panel(bay,h-.26,w+.35,.19,.25,trim,.32)
+        }
+        f.start=saved
+      }
+      for(let j=0;j<18;j++){
+        const x=(j+.5)*l/18
+        f.panel(x,h-.12,.14,.15,Math.abs(x-bay)<w/2?.75:.29,0x625c50,.3)
+      }
     }else if(i===3){
       for(const x of [.25,l-.25]){
         f.panel(x,-.54,.55,h+.32,.25,granite,.32)
@@ -461,6 +495,20 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
 export function islandRidge(f:Face,p:Part){
   const h=f.height+p.rise
   if(p.name==='Old keepers'){
+    // Slate courses follow the three roof planes of the keepers’ house.
+    const [a,,,d]=p.points
+    const [nw,ne,se,sw]=p.points.map(([x,z])=>f.start.clone().add(new T.Vector3(
+      x-(a[0]+d[0])/2,f.height+.045,z-(a[1]+d[1])/2)))
+    const ridge=f.at(0,h+.045,0),hip=f.at(.71*f.length,h+.045,0)
+    for(const [a,b,c,d] of [[sw,se,hip,ridge],[ne,nw,ridge,hip],[se,ne,hip,hip]]){
+      for(let j=0;j<21;j++){
+        const l=a.clone().lerp(d,j/21),r=b.clone().lerp(c,j/21)
+        const u=a.clone().lerp(d,(j+1)/21),v=b.clone().lerp(c,(j+1)/21)
+        const colour=[0x676974,0x73737c,0x686972][j%3]
+        f.batch.tri(l,r,v,colour)
+        if(c!==d||j<20)f.batch.tri(l,v,u,colour)
+      }
+    }
     const x=f.length/2
     f.panel(x,h-.96,1.56,2.02,.68,granite,1.36)
     f.panel(x,h+.9,1.77,.22,.78,trim,1.56)

@@ -137,3 +137,29 @@ test('Stoneycroft slate ridge tracks the revised gable and retains the surveyed 
   assert(Math.abs(Math.max(...heights)-part.eave-1.55)<.001)
   assert(heights.includes(part.eave))
 })
+
+test('North lantern has a dome while South retains a flat platform beside its ventilator',()=>{
+  for(const name of ['north','south']){
+    const site=sites.find(s=>s.site===name)!
+    const {e,n,h,ground}=site.light!
+    const [x,z]=local(grid,e,n)
+    const {group,clearance}=buildingSite(site,grid,new Texture(),new Texture(),site)
+    const inner=clearance(x+1,z),outer=clearance(x+1.93,z)
+    assert(inner>ground+h-3 && outer>ground+h-3)
+    if(name==='north')assert(inner-outer>.3)
+    else assert(Math.abs(inner-outer)<.08)
+    group.traverse(mesh=>{if(mesh instanceof Mesh){mesh.geometry.dispose();mesh.material.dispose()}})
+  }
+})
+
+test('Timekeeper’s Hut roof falls towards the east window',()=>{
+  const site=sites.find(s=>s.site==='timehut')!
+  const {roofs}=villageGeometry(site,grid)
+  const xs=roofs.positions.filter((_,i)=>i%3===0)
+  const mid=(Math.min(...xs)+Math.max(...xs))/2
+  const part=site.parts[0]
+  for(let i=0;i<roofs.positions.length;i+=3){
+    const height=part.eave+(roofs.positions[i]<mid?part.rise:0)
+    assert(Math.abs(roofs.positions[i+1]-height)<.001)
+  }
+})

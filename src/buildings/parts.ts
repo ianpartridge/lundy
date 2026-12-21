@@ -10,6 +10,11 @@ export function modelParts(p:Part):Part|Part[]{
   // The two main ridges are clearer in the gable photographs than in the roof samples.
   if(p.name==='Tavern')return {...p,rise:1.74}
   if(p.name==='Stoneycroft')return {...p,rise:1.55}
+  // The corrugated edge projects over the east window, with the flue uphill.
+  if(p.name==='Time hut'){
+    const [a,b,c,d]=p.points,g=p.grade
+    return {...p,points:[c,d,a,b],grade:g&&[g[2],g[3],g[0],g[1]]}
+  }
   // Old School kitchen falls south from the north edge (a,b) at the cabin.
   if(p.name==='Lane cottage return')return {...p,kind:'lean',rise:.76}
   if(p.name==='Lower road wing')return {...p,eave:p.ground+2.53,rise:1.97}
