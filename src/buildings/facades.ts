@@ -1,3 +1,6 @@
+import {flatsRoof,flatsWall} from './barn-flats.ts'
+import {serviceRange} from './millcombe-range.ts'
+import {roundRoof,roundDoor} from './roundhouse.ts'
 import {quartersFront} from './quarters.ts'
 import {blackShed,blackShedRoof} from './black-shed.ts'
 import {squareWall,squareRoof,courtWall} from './square.ts'
@@ -691,17 +694,9 @@ function decorate(f:Face,part:Part,i:number,reverse:boolean){
   if(cladElevation(f,part,i)||shed(f,part,i,reverse))return
   if(name==='Bend store'){
     folly(f,part,i)
-    if(i===3)arch(f,l/2,1.81,1.37,.21)
     return
   }
-  if(name==='Eastern bank range'){
-    if(i===2){
-      for(const u of [.13,.48,.86])f.door(l*u,.97,2.05)
-      for(const u of [.3,.68])f.sash(l*u,-.6,.94,1.34,3,4)
-      f.band(f.height-.12,.12,dark)
-    }else if(i===0)f.band(f.height+part.rise-.06,.12,0x777a7c)
-    return
-  }
+  if(name==='Eastern bank range'){serviceRange(f,part,i);return}
   if(name==='Radio south'||name==='Radio north'){
     if(i===3||i===1&&name==='Radio south')gableCoping(f,part.rise)
     radioWall(f,name==='Radio south',i)
@@ -722,17 +717,8 @@ function decorate(f:Face,part:Part,i:number,reverse:boolean){
     }
     return
   }
-  if(name==='Barn link'){
-    if(i===1)f.door(l*.57,.96,2.02)
-    if(i===3)f.sash(l*.77,1.09,.93,.75,2,2)
-    return
-  }
-  if(name==='Barn flats'){
-    // Leave the western portion of the south wall clear for the link.
-    if(i===0)openings(f,'wdw')
-    if(i===1)f.sash(l*.55,.85,1.4,1.16,2,1)
-    if(i===2){f.sash(l*.68,.78,1.32,1.15,2,1);f.door(l*.88)}
-    if(i===3)f.sash(l*.43,1.35,1.21,1,2,1)
+  if(name==='Barn link'||name==='Barn flats'){
+    flatsWall(f,i,part)
     return
   }
   if(name==='Range corner'){
@@ -889,17 +875,7 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
       // same sixteen chords as the roof for the projecting eaves and vents.
       const {centre,arc:vertices}=roundhouseArc(corners)
       const h=part.eave-part.ground
-      // Four-pane rooflight on the north pitch.
-      const peak=centre.setY(part.observed??part.eave)
-      function glazing(t:number,r:number,offset:number){
-        const eave=vertices[2].clone().lerp(vertices[3],t).setY(part.eave)
-        return peak.clone().lerp(eave,r).addScaledVector(up,offset)
-      }
-      function pane(a:number,b:number,c:number,d:number,offset:number,tint:number){
-        batch.quad(glazing(a,c,offset),glazing(b,c,offset),glazing(b,d,offset),glazing(a,d,offset),tint)
-      }
-      pane(.02,.98,.44,.76,.035,0x827e75)
-      for(const t of [.09,.53])for(const r of [.46,.61])pane(t,t+.38,r,r+.13,.046,0x334148)
+      roundRoof(batch,part,centre,vertices)
       for(let j=0;j<vertices.length-1;j++){
         const arc=new Face(batch,vertices[j+1],vertices[j],h)
         arc.band(h-.12,.13,dark)
@@ -907,11 +883,7 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
           arc.panel(arc.length/2,h-.67,.38,.23,.04,0x815546)
           for(const y of [h-.62,h-.54])arc.panel(arc.length/2,y,.31,.036,.05,dark)
         }
-        if(j===12){
-          arc.grade=[-.2,-.2]
-          arc.door(arc.length/2,.92,2.13)
-          arc.panel(arc.length/2,.89,.38,.43,.08,0x686155,.03)
-        }
+        if(j===12)roundDoor(arc)
       }
       continue
     }
@@ -925,14 +897,16 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
     }
     const ridge=new Face(batch,a.clone().lerp(d,.5),b.clone().lerp(c,.5),part.eave-part.ground)
     if(site){islandRidge(ridge,part);continue}
-    if(['Barn','Old House','Tavern','Tavern wing','East cottages','Lower road wing'].includes(part.name)||part.name.startsWith('Eastern house ')){
+    if(['Bend store','Barn','Old House','Tavern','Tavern wing','East cottages','Lower road wing'].includes(part.name)||part.name.startsWith('Eastern house ')){
       roofCourses(batch,part,corners,part.kind==='hip')
     }
     if(part.name.startsWith('Woodland '))brambleRoof(batch,part,corners)
+    if(part.name==='Barn link'||part.name==='Barn flats')flatsRoof(ridge,part,corners)
     if(part.name==='West hall')blackShedRoof(ridge,corners,part.rise)
     churchRidge(ridge,part)
     shedRidge(ridge,part)
     const h=ridge.height+part.rise
+    if(part.name==='Bend store')ridge.panel(ridge.length/2,h-.072,ridge.length,.168,.115,0x302f32,.23)
     if(part.name==='Lane cottage')ridge.panel(ridge.length/2,h-.04,ridge.length+.1,.1,.08,dark,.16)
     if(part.name==='Tavern wing'){
       graniteStack(ridge,.47,h,.89,.92)

@@ -76,34 +76,67 @@ export function shedRidge(f:Face,p:Part){
 }
 
 export function folly(f:Face,p:Part,i:number){
-  const l=f.length,m=l/2,h=f.height
-  const gate=(x:number,y:number,w:number,height:number)=>{
-    f.panel(x,y,w,height,.035,0x232323)
-    for(let j=1;j<9;j++)f.panel(x+w*(j/9-.5),y,.038,height,.076,0x656460)
-    for(const dy of [.18,height-.18])f.panel(x,y+dy,w,.071,.092,iron)
+  const l=f.length,m=l/2,h=f.height,top=h+p.rise,shadow=0x292828
+  const sandstone=[0xb6a388,0xa3947d,0x978975,0xb2a28e,0x928373]
+  // MNA103168 describes iron gates on the west and north elevations.
+  function grille(x:number,y:number,w:number,height:number,arched=false,window=false){
+    const head=y+height
+    const spring=(t:number)=>arched ? .215*(1-t*t) : 0
+    f.panel(x,y,w,height,.04,shadow)
+    for(let j=0;j<=8;j++){
+      const t=j/4-1
+      f.panel(x+t*(w-.045)/2,y,.036,height+spring(t),.097,iron,.044)
+    }
+    for(const dy of [.11,height-.09])f.panel(x,y+dy,w,.069,.132,iron,.065)
+    if(!window){
+      f.panel(x+w*.36,y+.96,.22,.056,.155,iron,.091)
+      f.panel(x+w*.36,y+.86,.083,.122,.185,0x907f57,.049)
+    }
+    f.panel(x,y-.13,w+.24,.14,.235,granite,.27)
+    if(!arched)return
+    // The raised keystone projects beyond the other arch stones.
+    for(let j=0;j<11;j++){
+      const a=j/5.5-1,b=(j+1)/5.5-1
+      const edge=(t:number,dy:number,z:number)=>f.at(x+t*(w/2+dy*.84),head+spring(t)+dy,z)
+      f.batch.tri(f.at(x,head-.02,.043),edge(b,0,.043),edge(a,0,.043),shadow)
+      const z=j===5 ? .26 : .179,dy=j===5 ? .37 : .277
+      f.batch.quad(edge(a+.003,0,z),edge(b-.003,0,z),edge(b-.003,dy,z),edge(a+.003,dy,z),
+        j===5?0xc5b397:sandstone[j%5])
+    }
+    for(const side of [-1,1])for(let j=0;j<7;j++){
+      const width=j%2 ? .33 : .24
+      f.panel(x+side*(w+width)/2,y+j*height/7,width,height/7-.01,.166,sandstone[(j+side+1)%5],.18)
+    }
   }
   if(i%2){
-    const top=h+p.rise
-    // The two end walls rise clear of the slate roof.
     f.panel(m,top+.13,l+.1,.1,.085,slate,.49)
     for(const x of [.31,m,l-.31]){
-      f.panel(x,top+.22,.61,.43,.042,granite,.41)
-      f.panel(x,top+.63,.72,.1,.09,slate,.51)
+      for(let j=0;j<2;j++)f.panel(x,top+.22+.22*j,.61,.214,.042,sandstone[j+1],.41)
+      f.panel(x,top+.65,.72,.093,.09,slate,.51)
     }
-    if(i===3){
-      gate(m,-.51,1.37,2.32)
-      for(const side of [-1,1])f.panel(m+side*.8,-.51,.25,2.32,.13,granite,.15)
-    }else{
-      f.door(m,.96,2,0x494237)
-      f.panel(m,2.37,.28,.31,.059,iron)
+    if(i===3)grille(m,.035,1.37,1.98,true)
+    else{
+      const y=f.groundAt(m)
+      f.panel(m,y-.18,1.04,2.24,.047,shadow)
+      for(let j=0;j<4;j++)f.panel(m+(j-1.5)*.23,y-.09,.22,2.1,.074,0x645446)
+      for(const dy of [.22,1.68]){
+        f.panel(m-.215,y+dy,.51,.063,.108,iron,.04)
+        f.panel(m-.444,y+dy-.094,.06,.24,.112,iron,.05)
+      }
+      f.panel(m+.36,y+1,.26,.06,.121,iron,.05)
+      f.panel(m,y+2.05,1.34,.215,.139,granite,.16)
+      f.panel(m,2.35,.28,.31,.059,shadow)
+      f.disk(m+.83,1.45,.115,.057,iron)
+      f.disk(m+.83,1.45,.079,.068,shadow)
     }
-  }else if(i===0){
-    gate(l*.25,-1.12,1.13,2.57)
-    gate(l*.7,.15,1.14,1.08)
-    f.panel(l*.7,.04,1.37,.12,.18,granite,.2)
+  }else{
+    f.band(h-.085,.086,slate)
+    if(i===0){
+      grille(l*.25,-1.1,1.13,2.49)
+      grille(l*.7,.15,1.14,1.08,false,true)
+    }
   }
 }
-
 // Shared by the surveyed roof, curved wall and the short eaves sections.
 export function roundhouseArc([a,b,c,d]:Vector3[]){
   const centre=a.clone().lerp(b,.5),edge=b.clone().sub(centre)

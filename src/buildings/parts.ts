@@ -15,6 +15,11 @@ export function modelParts(p:Part):Part|Part[]{
     const [a,b,c,d]=p.points,g=p.grade
     return {...p,points:[c,d,a,b],grade:g&&[g[2],g[3],g[0],g[1]]}
   }
+  // The Barn link has a short ridge parallel to the road.
+  if(p.name==='Barn link'){
+    const [a,b,c,d]=p.points,g=p.grade
+    return {...p,points:[d,a,b,c],grade:g&&[g[3],g[0],g[1],g[2]]}
+  }
   // Old School kitchen falls south from the north edge (a,b) at the cabin.
   if(p.name==='Lane cottage return')return {...p,kind:'lean',rise:.76}
   if(p.name==='Lower road wing')return {...p,eave:p.ground+2.53,rise:1.97}

@@ -102,7 +102,7 @@ export function villageGeometry(survey:Survey,grid:Grid){
         // The Barn has smaller, darker rubble courses than the cut granite nearby.
         const barn=part.name==='Barn'
         const rubble=part.name.startsWith('Tavern')||part.name==='Old House'||part.name==='East cottages'
-        const tile=part.name==='Square Cottage'?2.64:barn?2.45:rubble?2.85:4
+        const tile=part.name==='Bend store'?2.58:part.name==='Square Cottage'?2.64:barn?2.45:rubble?2.85:4
         walls.add(v,u/tile,v.y/tile,(v.y===floor ? .42 : 1)*(barn ? .72 : 1))
       }
       vertex(p,0);vertex(q,width);vertex(end,width)

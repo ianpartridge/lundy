@@ -168,3 +168,42 @@ test('Square Cottage and Black Shed roof finishes face upwards above the survey 
     mesh.material.dispose()
   }
 })
+
+test('Barn link ridge follows the road and grades remain on their survey edges',()=>{
+  const link=survey.parts.find((p:any)=>p.name==='Barn link')
+  const original=structuredClone(link)
+  const [part]=[link].flatMap(modelParts)
+  for(const [j,i] of [3,0,1,2].entries()){
+    assert.deepEqual(part.points[j],original.points[i])
+    assert.deepEqual(part.grade?.[j],original.grade[i])
+  }
+  const {roofs}=villageGeometry({...survey,parts:[link]},grid)
+  const ridge=[]
+  for(let j=0;j<roofs.positions.length;j+=3){
+    const [x,y,z]=roofs.positions.slice(j,j+3)
+    if(y>part.eave+.01)ridge.push([x,z])
+  }
+  const span=(k:number)=>Math.max(...ridge.map(p=>p[k]))-Math.min(...ridge.map(p=>p[k]))
+  assert(span(1)>span(0)*2)
+  assert.deepEqual(link,original)
+})
+
+test('Roundhouse roof finishes extend beyond the eaves and meet the Barn above the measured peak',()=>{
+  const part=survey.parts.find((p:any)=>p.name==='Roundhouse')
+  const mesh=facadeGeometry({...survey,parts:[part]},grid)
+  const position=mesh.geometry.attributes.position
+  const [a,b,c,d]=part.points
+  const x=survey.west-grid.origin[0]+(a[0]+b[0])/2
+  const z=grid.origin[1]-survey.north+(a[1]+b[1])/2
+  const dx=(c[0]+d[0]-a[0]-b[0])/2,dz=(c[1]+d[1]-a[1]-b[1])/2
+  let overhang=0,ridge=0
+  for(let j=0;j<position.count;j++){
+    const t=((position.getX(j)-x)*dx+(position.getZ(j)-z)*dz)/(dx*dx+dz*dz)
+    if(position.getY(j)>part.observed)ridge=Math.max(ridge,t)
+    if(position.getY(j)>part.eave)overhang=Math.max(overhang,t)
+  }
+  assert(ridge>.3&&ridge<.5)
+  assert(overhang>1.01)
+  mesh.geometry.dispose()
+  mesh.material.dispose()
+})
