@@ -1,3 +1,4 @@
+import {quartersWall,quartersRoof} from './quarters-ranges.ts'
 import {officeWall} from './yard-office.ts'
 import {flatsRoof,flatsWall} from './barn-flats.ts'
 import {serviceRange} from './millcombe-range.ts'
@@ -373,8 +374,7 @@ function manor(f:Face,side:number){
 function boarding(f:Face,part:Part,i:number,blue=false,horizontal=false){
   const l=f.length,h=f.height,base=part.bottom-part.ground
   f.timber=true
-  const quarters=part.name.startsWith('Long range')||part.name==='Rear cottages'
-  const palette=part.name.startsWith('Long range')?[0x99948d,0x9b9591,0x8d857f,0xa69e94,0x999089,0x847f7b,0x958d84]:quarters?[0x86847c,0x89877f,0x797870,0x928e84]:part.name.startsWith('Lower road')?[0x493e40,0x443a3f,0x51474a]:horizontal?[0x272931,0x252731,0x2b2e37]:blue?[0x386197,0x315889,0x3b659b]:[0x807569,0x766e62,0x72685d,0x8c8275]
+  const palette=part.name.startsWith('Long range')?[0x99948d,0x9b9591,0x8d857f,0xa69e94,0x999089,0x847f7b,0x958d84]:part.name.startsWith('Lower road')?[0x493e40,0x443a3f,0x51474a]:horizontal?[0x272931,0x252731,0x2b2e37]:blue?[0x386197,0x315889,0x3b659b]:[0x807569,0x766e62,0x72685d,0x8c8275]
   if(blue||horizontal){
     f.panel(l/2,base,l,.11-base,.027,0x8b8270,.05)
     if(blue)for(const y of [.11,.185])f.panel(l/2,y,l,.074,.044,0x956953,.06)
@@ -718,13 +718,12 @@ function cladElevation(f:Face,part:Part,i:number){
   }else if(name.startsWith('Lower road')){
     boarding(f,part,i,false,true)
     if(name.endsWith('wing'))hanmersWall(f,part,i)
-  }else if(name.startsWith('Long range')||name==='Rear cottages'){
+  }else if(name.startsWith('Long range')){
     boarding(f,part,i)
     if(name==='Long range'&&i===2){
       quartersFront(f)
     }else{
-      const pattern=name==='Rear cottages'?['wswwswswws','s','wdwwwdwwwdw','s'][i]
-        :name.endsWith('porch')?['w','d','s',''][i]:i===0?'wdwwdwwdwwdwwdww':''
+      const pattern=name.endsWith('porch')?['w','d','s',''][i]:i===0?'wdwwdwwdwwdwwdww':''
       for(let j=0;j<pattern.length;j++){
         const x=(j+.5)*l/pattern.length
         if(pattern[j]==='d')timberDoor(x,f.groundAt(x),0x756f63)
@@ -742,6 +741,7 @@ function decorate(f:Face,part:Part,i:number,reverse:boolean){
     church(f,part,i);return
   }
   if(name==='Lane shed'||name==='Lane shed annex'){stJohns(f,part,i);return}
+  if(name==='Rear cottages'||name==='Range corner'){quartersWall(f,i,part);return}
   if(cladElevation(f,part,i)||shed(f,part,i,reverse))return
   if(name==='Yard office'){officeWall(f,i);return}
   if(name==='Bend store'){
@@ -771,16 +771,6 @@ function decorate(f:Face,part:Part,i:number,reverse:boolean){
   }
   if(name==='Barn link'||name==='Barn flats'){
     flatsWall(f,i,part)
-    return
-  }
-  if(name==='Range corner'){
-    if(i%2===0){
-      const x=l*(i===0?.32:.72)
-      f.door(x)
-      for(const u of i===0?[.12,.51,.69,.87]:[.12,.32,.52,.9]){
-        f.sash(l*u,.94+f.groundAt(l*u),1.22,1.19,2,1)
-      }
-    }
     return
   }
   if(name==='Tavern'){
@@ -939,6 +929,7 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
     if(['Bend store','Barn','Old House','Tavern','Tavern wing','East cottages','Lower road wing'].includes(part.name)||part.name.startsWith('Eastern house ')){
       roofCourses(batch,part,corners,part.kind==='hip')
     }
+    if(part.name==='Rear cottages'||part.name==='Range corner')quartersRoof(ridge,part,corners)
     if(part.name.startsWith('Woodland '))brambleRoof(batch,part,corners)
     if(part.name==='Barn link'||part.name==='Barn flats')flatsRoof(ridge,part,corners)
     if(part.name==='West hall')blackShedRoof(ridge,corners,part.rise)

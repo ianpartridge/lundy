@@ -19,6 +19,12 @@ export function modelParts(p:Part):Part|Part[]{
   if(p.name==='Upper east extension'||p.name==='Upper south extension'||p.name==='Yard hut'){
     return {...p,kind:'gable',rise:p.observed===undefined?p.rise:p.observed-p.eave}
   }
+  // The last six bays turn at the end of the Quarters. Use the Long range
+  // east gable for their shared seam (survey parts 13 and 15).
+  if(p.name==='Range corner'){
+    const [a,b,c]=p.points
+    return {...p,eave:124.04,rise:1.56,points:[a,b,c,[91.875,238.5]]}
+  }
   // The Barn link has a short ridge parallel to the road.
   if(p.name==='Barn link'){
     const [a,b,c,d]=p.points,g=p.grade

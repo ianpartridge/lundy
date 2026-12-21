@@ -147,11 +147,12 @@ test('Old House has inset central bays on the east and west elevations',()=>{
   }
 })
 
-test('Decorated village and farm roof finishes face upwards above the survey eaves',()=>{
+test('Decorated village and farm roof finishes face upwards above the modelled eaves',()=>{
   for(const name of ['Square Cottage','West hall','Farm west','Farm east','Farm cross range','North barn','North barn porch','Stock shed','Stock yard cabin','Upper east shed','Upper east extension','Upper south extension','Upper west shed','Paddock shed',
-    'Yard west','Yard east','Yard hut','Garden shed','Garden south shed','Garden hut']){
-    const part=survey.parts.find((p:any)=>p.name===name)
-    const mesh=facadeGeometry({...survey,parts:[part]},grid)
+    'Yard west','Yard east','Yard hut','Garden shed','Garden south shed','Garden hut','Range corner','Rear cottages']){
+    const trace=survey.parts.find((p:any)=>p.name===name)
+    const [part]=[trace].flatMap(modelParts)
+    const mesh=facadeGeometry({...survey,parts:[trace]},grid)
     const {position,normal}=mesh.geometry.attributes
     let area=0
     for(let i=0;i<position.count;i+=3){
@@ -230,4 +231,17 @@ test('Upper farm extensions and Yard hut have a central ridge at the observed he
       }),name)
     }
   }
+})
+
+test('The angled Quarters wing shares the main gable without altering the trace',()=>{
+  const long=survey.parts.find((p:any)=>p.name==='Long range')
+  const trace=survey.parts.find((p:any)=>p.name==='Range corner')
+  const original=structuredClone(trace)
+  const [wing]=[trace].flatMap(modelParts)
+  assert.deepEqual(wing.points[0],long.points[1])
+  assert.deepEqual(wing.points[3],long.points[2])
+  assert.equal(wing.eave,long.eave)
+  assert.equal(wing.rise,long.rise)
+  assert(Math.abs(wing.eave+wing.rise-trace.observed)<.02)
+  assert.deepEqual(trace,original)
 })
