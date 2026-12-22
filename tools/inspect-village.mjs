@@ -10,8 +10,13 @@ try{
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
-  await page.goto((process.env.VIEWER_URL??'http://localhost:4296/')+'?view=village&static'+(process.argv.includes('--webgl')?'&webgl':''))
-  await page.waitForSelector('body[data-ready][data-buildings]',{timeout:30000})
+  const buildings=page.getByRole('switch',{name:'Buildings'})
+  const openVillage=async (suffix='')=>{
+    await page.goto((process.env.VIEWER_URL??'http://localhost:4296/')+'?view=village&static'+(process.argv.includes('--webgl')?'&webgl':'')+suffix)
+    await page.waitForSelector('body[data-ready][data-buildings]',{timeout:30000})
+    assert.ok(await buildings.isChecked())
+  }
+  await openVillage()
   const shot=async name=>{
     await page.waitForTimeout(2400)
     console.log(name,await page.locator('#stats').textContent(),await page.locator('#metrics').textContent())
@@ -19,12 +24,18 @@ try{
   }
   if(!island&&!process.argv.includes('--elevations')){
     await shot('village')
-    await page.selectOption('#facades','1')
-    await shot('massing')
-    await page.selectOption('#facades',{label:'None'})
-    assert.equal(await page.inputValue('#facades'),'off')
+    await buildings.click()
+    assert.ok(!await buildings.isChecked())
     await shot('terrain')
-    await page.selectOption('#facades','2')
+    await buildings.press('Space')
+    assert.ok(await buildings.isChecked())
+    await page.keyboard.press('b')
+    assert.ok(!await buildings.isChecked())
+    await page.keyboard.press('b')
+    assert.ok(await buildings.isChecked())
+    await openVillage('&stage=1')
+    await shot('massing')
+    await openVillage()
   }
   await page.evaluate(()=>document.body.classList.add('clean'))
   const views=JSON.parse(await readFile('config/landmarks/views.json','utf8'))

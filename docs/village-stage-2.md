@@ -1,6 +1,6 @@
 # Lundy village façades
 
-Choose **Façades** or **Massing** under Buildings to compare the same camera pose. **None** hides both layers. Direct links accept `?view=pub`, `?view=porch`, `?view=stores` or `?view=manor`. Append `&stage=1` to start with massing alone. The original trial is preserved on `codex/village-stage-1` at `33a9e94`.
+Buildings defaults to **On** with full detail. Choose **Off** to hide both layers. Direct links accept `?view=pub`, `?view=porch`, `?view=stores` or `?view=manor`. Append `&stage=1` to start with massing alone. The original trial is preserved on `codex/village-stage-1` at `33a9e94`.
 
 ## Evidence and limits
 

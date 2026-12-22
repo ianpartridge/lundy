@@ -22,6 +22,7 @@ function showPanel(active?:HTMLButtonElement){
 for(const button of panels){
  button.onclick=()=>showPanel(button.getAttribute('aria-expanded')==='true'?undefined:button)
 }
+const buildingControl=el<HTMLInputElement>('buildings')
 const hideInterface=el('hide-interface')
 const restoreHint=el('restore-hint')
 const isClean=()=>document.body.classList.contains('clean')
@@ -38,6 +39,7 @@ window.addEventListener('keydown',event=>{
  const key=event.key.toLowerCase()
  if(!(event.target instanceof HTMLSelectElement)){
    if(key==='h')setClean(!isClean())
+   else if(key==='b')buildingControl.click()
    else if(!isClean()){
      for(const button of panels){
        if(button.getAttribute('aria-keyshortcuts')===key)button.click()
@@ -80,27 +82,25 @@ async function start(){
  scene.add(sky)
  const orbit=new OrbitControls(camera,renderer.domElement)
  orbit.enableDamping=true;orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=4;orbit.maxDistance=10000
- const facades=el<HTMLSelectElement>('facades')
- if(params.get('buildings')==='off')facades.value='off'
- else if(params.get('stage')==='1')facades.value='1'
+ buildingControl.checked=params.get('buildings')!=='off'
  let buildings:Awaited<ReturnType<typeof loadBuildings>>|undefined
  let loadingBuildings=false
  function showBuildings(){
    if(buildings){
-     buildings.group.visible=facades.value!=='off'
+     buildings.group.visible=buildingControl.checked
      terrain.shelterRadius.value=buildings.group.visible&&buildings.hasShelter?1.52:0
-     buildings.showFacades(facades.value==='2')
    }
  }
- facades.onchange=showBuildings
+ buildingControl.onchange=showBuildings
  async function requestBuildings(){
    loadingBuildings=true
    try{
      buildings=await loadBuildings(terrain.g)
+     buildings.showFacades(params.get('stage')!=='1')
      scene.add(buildings.group);showBuildings()
      document.body.dataset.buildings=String(buildings.count)
    }catch(error){
-     console.error(error);facades.value='off';showBuildings()
+     console.error(error);buildingControl.checked=false;showBuildings()
    }finally{loadingBuildings=false}
  }
  const places=el<HTMLSelectElement>('places'),mode=el<HTMLSelectElement>('mode')
@@ -255,7 +255,7 @@ async function start(){
    buildings?.setLevel?.(level)
    terrain.detail?.update(camera.position)
    const {x,z}=camera.position
-   if(facades.value!=='off'&&!buildings&&!loadingBuildings)void requestBuildings()
+   if(buildingControl.checked&&!buildings&&!loadingBuildings)void requestBuildings()
    const ground=terrain.ground(x,z)
    camera.position.y=Math.max(camera.position.y,Math.max(level,buildings?.clearance(x,z)??0,ground??0)+2)
    photos.update(camera)

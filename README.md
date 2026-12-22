@@ -16,7 +16,7 @@ The forecast includes weather effects. It is a model estimate, unsuitable for na
 
 See the [building review and visual comparisons](docs/buildings-review.md) for the revised models, sources and remaining estimates.
 
-Use **Façades** for architectural details, **Massing** for the underlying shapes and **None** for the original terrain. Try [Old Light](http://127.0.0.1:5173/?view=old), [the castle gate](http://127.0.0.1:5173/?view=castle) or [the tavern](http://127.0.0.1:5173/?view=pub). Append `&stage=1` or `&buildings=off` for a comparison. The [village notes](docs/village-stage-2.md) and [island notes](docs/island-stage-2.md) describe the reference photographs, estimates, reproduction steps and limitations.
+Buildings are **On** by default with full architectural detail. Press **B** or use the Buildings switch to hide or show them. Try [Old Light](http://127.0.0.1:5173/?view=old), [the castle gate](http://127.0.0.1:5173/?view=castle) or [the tavern](http://127.0.0.1:5173/?view=pub). Append `&stage=1` to inspect building massing or `&buildings=off` to start with buildings hidden. The [village notes](docs/village-stage-2.md) and [island notes](docs/island-stage-2.md) describe the reference photographs, estimates, reproduction steps and limitations.
 
 ## Run on macOS
 

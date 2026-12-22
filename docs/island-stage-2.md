@@ -1,6 +1,6 @@
 # Stage 2 beyond the village
 
-This trial extends the [village model](village-stage-2.md) at commit `131309f`. Select **Façades**, **Massing** or **None** to compare at the same viewpoint. Massing retains the lighthouse silhouettes and surviving walls. Buildings off restores the unmodified aerial terrain. Start at any close view by appending `?view=` and a view ID below.
+This trial extends the [village model](village-stage-2.md) at commit `131309f`. Set Buildings to **On** for full detail or **Off** for terrain alone. Append `&stage=1` to a viewpoint URL to inspect massing. Massing retains the lighthouse silhouettes and surviving walls. Buildings off restores the unmodified aerial terrain. Start at any close view by appending `?view=` and a view ID below.
 
 ## What was modelled
 
