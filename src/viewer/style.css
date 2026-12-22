@@ -20,7 +20,7 @@ aside a { color: inherit; text-underline-offset: 2px }
 aside a:hover { color: #ffce81 }
 summary { cursor: pointer }
 #performance { width: min(315px,94vw) }
-#performance h3, #performance summary {
+#performance h3 {
   margin: 10px 0 4px;
   font: bold 11px/1.5 "Helvetica Neue", Arial, sans-serif;
   letter-spacing: 1.2px;
