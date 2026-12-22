@@ -88,7 +88,7 @@ async function start(){
  function showBuildings(){
    if(buildings){
      buildings.group.visible=facades.value!=='off'
-     terrain.shelterRadius.value=buildings.group.visible?1.52:0
+     terrain.shelterRadius.value=buildings.group.visible&&buildings.hasShelter?1.52:0
      buildings.showFacades(facades.value==='2')
    }
  }

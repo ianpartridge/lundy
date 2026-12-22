@@ -238,7 +238,9 @@ export function buildingSite(survey:Survey,grid:Grid,stone:T.Texture,site?:Site)
 
 export async function loadBuildings(grid:Grid){
   async function assets<S>(folder:string){
-    const response=await fetch('./'+folder+'/survey.json')
+    // These URLs stay fixed across releases. Revalidate before pairing
+    // cached survey data with the current viewer's geometry.
+    const response=await fetch('./'+folder+'/survey.json',{cache:'no-cache'})
     if(!response.ok)throw Error(folder+' survey unavailable')
     return await response.json() as S
   }
@@ -255,5 +257,6 @@ export async function loadBuildings(grid:Grid){
     for(const site of sites)site.facades.visible=value
   }
   const count=village.parts.length+island.reduce((n,s)=>n+s.parts.length+(s.light||s.site==='ugly'?1:0)+(s.ruins?.length??0),0)
-  return {group,showFacades,clearance,count,setLevel:sites.find(s=>s.setLevel)?.setLevel}
+  const hasShelter=island.some(s=>s.site==='ugly')
+  return {group,showFacades,clearance,count,hasShelter,setLevel:sites.find(s=>s.setLevel)?.setLevel}
 }

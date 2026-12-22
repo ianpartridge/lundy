@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Box3,Mesh,Raycaster,Texture,Vector3} from 'three/webgpu'
-import {buildingSite,villageGeometry} from '../src/buildings/village.ts'
+import {buildingSite,loadBuildings,villageGeometry} from '../src/buildings/village.ts'
 import type {Site} from '../src/buildings/landmarks.ts'
 import {facadeGeometry} from '../src/buildings/facades.ts'
 import {local} from '../src/terrain/grid.ts'
@@ -205,4 +205,18 @@ test('The Ugly has an open path side, a sheltered interior and a solid roof in b
     assert(roof>91.6&&roof<91.8)
     assert.equal(clearance(x+outward.x,z+outward.z),0)
   }
+})
+
+test('survey requests revalidate and an older survey leaves the hillside intact',async t=>{
+  let landmarks=sites.filter(s=>s.site!=='ugly')
+  t.mock.method(globalThis,'fetch',async (url:string,options:RequestInit)=>{
+    assert.equal(options.cache,'no-cache')
+    return Response.json(url==='./landmarks/survey.json'?landmarks:json('public/village/survey.json'))
+  })
+  const previous=await loadBuildings(grid)
+  assert.equal(previous.hasShelter,false)
+  landmarks=sites
+  const current=await loadBuildings(grid)
+  assert.equal(current.hasShelter,true)
+  assert(current.clearance(...local(grid,213980,144123))>91)
 })
