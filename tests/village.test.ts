@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {buildingSite,villageGeometry} from '../src/buildings/village.ts'
 import {local} from '../src/terrain/grid.ts'
-import {Mesh,Raycaster,Texture,Vector3} from 'three/webgpu'
+import {DataTexture,Mesh,Raycaster,Texture,Vector3} from 'three/webgpu'
 
 const json=(name:string)=>JSON.parse(readFileSync(name,'utf8'))
 const grid=json('public/terrain/manifest.json')
@@ -254,7 +254,12 @@ test('building materials use only generated masonry or untextured geometry',()=>
     const {group}=buildingSite(site,grid,stone,site.site?site:undefined)
     group.traverse(object=>{
       if(!(object instanceof Mesh))return
-      assert(!object.material.map||object.material.map===stone,site.site??'village')
+      const {map}=object.material
+      if(site.site==='ugly'){
+        assert(map instanceof DataTexture)
+        assert.equal(map.name,'The Ugly weathering')
+        assert.equal(map.image.data.length,256*256*4)
+      }else assert(!map||map===stone,site.site??'village')
       object.geometry.dispose()
       object.material.dispose()
     })

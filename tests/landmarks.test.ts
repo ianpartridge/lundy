@@ -190,3 +190,19 @@ test('each light station roof covers its own surveyed deck, ramp or pitches',()=
     }
   }
 })
+
+test('The Ugly has an open path side, a sheltered interior and a solid roof in both modes',()=>{
+  const site=sites.find(s=>s.site==='ugly')!
+  const {group,facades,clearance}=buildingSite(site,grid,new Texture(),site)
+  const [x,z]=local(grid,site.west,site.north)
+  const outward=new Vector3(.66144,0,-.75).normalize()
+  const ray=new Raycaster(new Vector3(x,91.1,z).addScaledVector(outward,1),outward.clone().negate())
+  for(const detailed of [false,true]){
+    facades.visible=detailed
+    const hit=ray.intersectObjects(group.children.filter(c=>c.visible))[0]
+    assert(hit.distance>2.8&&hit.distance<3.2)
+    const roof=clearance(x-outward.x,z-outward.z)
+    assert(roof>91.6&&roof<91.8)
+    assert.equal(clearance(x+outward.x,z+outward.z),0)
+  }
+})

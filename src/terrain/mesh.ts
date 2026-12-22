@@ -1,6 +1,6 @@
 import * as T from 'three/webgpu'
 import {texture,positionWorld,normalWorld,mix,mx_noise_float,smoothstep,color,vec3,abs,uniform} from 'three/tsl'
-import {cell,type Grid} from './grid'
+import {cell,local,type Grid} from './grid'
 import {aerial} from './aerial'
 import {islandDetail,type TerrainLayer} from './island'
 import {tileWindow} from './patch'
@@ -30,6 +30,16 @@ export async function loadTerrain(mode:'base'|'battery'|'island'='island'){
   const mat=new T.MeshStandardNodeMaterial({map:tex,roughness:.94})
   const rockWeight=smoothstep(.20,.64,normalWorld.y.oneMinus())
   const p=positionWorld
+  // Clip the interpolated hillside inside The Ugly's retaining wall.
+  // A zero radius restores the unmodified survey when buildings are hidden.
+  const shelterRadius=uniform(0)
+  const [sx,sz]=local(base.g,213981,144124)
+  const dx=p.x.sub(sx),dz=p.z.sub(sz)
+  const across=dx.mul(.75).add(dz.mul(.66144))
+  const out=dx.mul(.66144).sub(dz.mul(.75))
+  const behind=out.add(.69).min(0)
+  const radiusSq=across.mul(across).add(behind.mul(behind))
+  mat.maskNode=out.greaterThan(-.16).or(radiusSq.greaterThanEqual(shelterRadius.mul(shelterRadius)))
   const grain=mx_noise_float(p.mul(2.3)).mul(.14)
   const joints=abs(mx_noise_float(p.mul(vec3(.14,.28,.09)))).smoothstep(.018,.13)
   const grainMix=mx_noise_float(p.mul(.18)).mul(.34).add(grain).add(.55)
@@ -38,7 +48,13 @@ export async function loadTerrain(mode:'base'|'battery'|'island'='island'){
   const waterLevel=uniform(0)
   const wet=smoothstep(0,1.6,p.y.sub(waterLevel)).oneMinus()
   const brightness=wet.mul(-.32).add(1)
-  const surveyColor=mix(overviewNode.rgb,stone,rockWeight.mul(.89)).mul(brightness)
+  // Feather out the photographed roof at the path and wall edges.
+  const margin=radiusSq.max(out.max(0).mul(7))
+  const cover=smoothstep(4,7,margin).oneMinus().mul(shelterRadius.min(1))
+  const path=color('#766446').mul(grain.add(.82))
+  const terrainColour=(photo:typeof overviewNode.rgb)=>
+    mix(mix(photo,stone,rockWeight.mul(.89)),path,cover).mul(brightness)
+  const surveyColor=terrainColour(overviewNode.rgb)
   mat.colorNode=surveyColor
   const group=new T.Group()
   const overview=new Map<string,T.Object3D>()
@@ -108,7 +124,8 @@ export async function loadTerrain(mode:'base'|'battery'|'island'='island'){
       const transform=uniform(new T.Vector3(left,top,side))
       const coords=positionWorld.xz.sub(transform.xy).div(transform.z)
       const material=new T.MeshStandardNodeMaterial({roughness:.94})
-      material.colorNode=mix(texture(tile,coords).rgb,stone,rockWeight.mul(.89)).mul(brightness)
+      material.maskNode=mat.maskNode
+      material.colorNode=terrainColour(texture(tile,coords).rgb)
       return material
     })
     let surface=''
@@ -129,5 +146,5 @@ export async function loadTerrain(mode:'base'|'battery'|'island'='island'){
     }
     return {update,select,status:stream.status}
   }
-  return {base,waterLevel,detail,group,ground,baseGround,g:base.g,photography,nativeBattery:!!fine}
+  return {base,shelterRadius,waterLevel,detail,group,ground,baseGround,g:base.g,photography,nativeBattery:!!fine}
 }

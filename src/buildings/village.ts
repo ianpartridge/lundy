@@ -1,3 +1,4 @@
+import {theUgly} from './ugly.ts'
 import {stoneyRear} from './cottage-roofs.ts'
 import {parapetInside} from './church.ts'
 import {siteParts} from './parts.ts'
@@ -193,7 +194,11 @@ export function buildingSite(survey:Survey,grid:Grid,stone:T.Texture,site?:Site)
   const group=new T.Group(),facades=new T.Group(),solid=new T.Group()
   const obstacles:T.Box3[]=[]
   group.add(solid,facades)
-  if(site?.site==='tibbetts'){
+  if(site?.site==='ugly'){
+    const shelter=theUgly(grid,site)
+    solid.add(shelter.shell)
+    facades.add(shelter.details)
+  }else if(site?.site==='tibbetts'){
     const cottage=tibbetts(grid,site,stone)
     solid.add(cottage.walls,cottage.roof)
     facades.add(cottage.details)
@@ -249,6 +254,6 @@ export async function loadBuildings(grid:Grid){
   function showFacades(value:boolean){
     for(const site of sites)site.facades.visible=value
   }
-  const count=village.parts.length+island.reduce((n,s)=>n+s.parts.length+(s.light?1:0)+(s.ruins?.length??0),0)
+  const count=village.parts.length+island.reduce((n,s)=>n+s.parts.length+(s.light||s.site==='ugly'?1:0)+(s.ruins?.length??0),0)
   return {group,showFacades,clearance,count,setLevel:sites.find(s=>s.setLevel)?.setLevel}
 }

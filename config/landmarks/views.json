@@ -235,6 +235,18 @@
     ]
   },
   {
+    "id": "ugly",
+    "name": "The Ugly",
+    "easting": 213980,
+    "northing": 144123,
+    "focusElevation": 90.39,
+    "offset": [
+      5.65,
+      1.19,
+      -2.55
+    ]
+  },
+  {
     "id": "school",
     "name": "Old School",
     "easting": 213878,
