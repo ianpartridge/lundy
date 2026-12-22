@@ -1,3 +1,4 @@
+import {frontBays} from './stoneycroft.ts'
 import {theUgly} from './ugly.ts'
 import {stoneyRear} from './cottage-roofs.ts'
 import {parapetInside} from './church.ts'
@@ -143,6 +144,21 @@ export function villageGeometry(survey:Survey,grid:Grid){
       quad(a,b,q,p);quad(c,d,p,q)
       if(kind==='hip'){
         roof(a,p,d);roof(b,c,q);perimeter([a,b,c,d])
+      }else if(part.name==='Stoneycroft'){
+        wall(d,p);wall(p,a);wall(a,b);wall(b,q);wall(q,c)
+        // Set the masonry behind the inset frames in both levels of detail.
+        const inward=a.clone().sub(d).normalize()
+        let edge=c
+        for(const {u,width,depth} of [...frontBays].reverse()){
+          // Leave clearance for the painted jambs.
+          const half=(width+.04)/(2*c.distanceTo(d))
+          const start=between(d,c,u+half),end=between(d,c,u-half)
+          const s=start.clone().addScaledVector(inward,depth)
+          const t=end.clone().addScaledVector(inward,depth)
+          wall(edge,start);wall(start,s);wall(s,t);wall(t,end)
+          edge=end
+        }
+        wall(edge,d)
       }else if(part.name==='Old House'){
         // Recess the central bays towards the interior on both long walls.
         for(const [first,last] of [[a,b],[c,d]]){

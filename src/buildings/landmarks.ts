@@ -1,3 +1,4 @@
+import {cottageWindow,stoneyFront,westPot} from './stoneycroft.ts'
 import {rearDrop,rearFraction,stackFlashing} from './cottage-roofs.ts'
 import {shoreRoof,shoreWall} from './shore-building.ts'
 import {trinityLantern} from './trinity-lantern.ts'
@@ -423,6 +424,7 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
     if(i===1&&west)f.door(m,2.34,2.26)
     if(i%2===0)f.band(h-.13,.14,0x585956)
   }else if(name.startsWith('Stoneycroft')){
+    if(name==='Stoneycroft'&&i===2)return stoneyFront(f)
     const render=0xf3f1e9
     const rear=name==='Stoneycroft rear'
     const slope=(j:number)=>p.kind==='lean'&&j<2?p.rise-(rear?rearDrop:0):0
@@ -435,40 +437,26 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
     }
     if(name==='Stoneycroft'){
       if(i%2)f.batch.tri(a,b,f.at(m,h+p.rise,.012),render)
+      if(i===3)f.panel(l*.63,.19,.19,.12,.03,0x484742)
+    }else if(rear){
+      // North is down on the plan. The twin room looks west and the
+      // kitchen has both north casements, one above the sink.
+      if(i===1)cottageWindow(f,l*(494-404)/182,.83,1.21,1.35,2,2)
       if(i===2){
-        // The June 2025 view shows flush white frames without stone heads.
-        for(const u of [.22,.78]){
-          const x=l*u,y=.99
-          f.panel(x,y,1.09,1.77,.026,0x888981)
-          f.panel(x,y,.999,1.72,.052,white)
-          f.panel(x,y+.114,.854,1.502,.063,u<.5?0x263342:0x72808b)
-          f.panel(x,y+.114,.031,1.5,.083,white)
-          f.panel(x,y+.864,.919,.074,.099,white,.043)
-          f.panel(x,y-.091,1.28,.113,.218,white,.22)
-        }
-        f.panel(l*.22,.083,.176,.126,.027,0x43403b)
-        const y=f.groundAt(m)+.12
-        f.panel(m,y,.99,2.31,.026,0x343731)
-        f.panel(m,y+.08,.841,2.13,.044,0x534f44)
-        for(let j=0;j<8;j++)f.panel(m+(j-3.5)*.103,y+.083,.096,2.076,.052,0x968f79)
-        f.disk(m-.324,y+1.08,.04,.091,0xbda056)
-        for(let k=0;k<2;k++)f.panel(m,y-.36,1.054-k*.087,.33+k*.11,.55-k*.26,granite,.58-k*.26)
-        f.panel(m,h-.17,l+.11,.17,.139,0x67665e,.16)
-        f.panel(m,h-.079,l+.28,.095,.223,iron,.116)
-        f.panel(l-.116,-.52,.079,h+.388,.122,iron,.098)
-        f.panel(l-.116,h-.172,.079,.084,.212,iron,.146)
+        cottageWindow(f,l*(288-238)/482,.98,.91,.83,2,2)
+        cottageWindow(f,l*(422-238)/482,.98,1.24,.83,2,2)
       }
-      if(i===3)f.sash(m,.94,1.09,1.46,2,2,white)
-    }else if(name.endsWith('rear')&&i===2){
-      f.sash(.79*l,.49,.96,1.02,5,4,white)
-      for(const u of [.16,.41])f.sash(u*l,.68,1.02,.81,2,2,white)
-    }else if(name.endsWith('porch')){
-      if(i===2){
-        f.door(m,.94,2.1,green)
-        f.timber=true
-        f.sash(m,f.groundAt(m)+.65,.74,1.23,4,5)
-      }
-      if(i===3)f.sash(m,1.1,1.54,.88,3,1,white)
+    }else if(name==='Stoneycroft porch'&&i===2){
+      cottageWindow(f,l*(345-258)/164,1.09,1.93,.89,3,1,true)
+    }else if(name==='Stoneycroft lobby'&&i===2){
+      const y=f.groundAt(m)+.09
+      f.panel(m,y,1.12,2.13,.036,white,.04)
+      f.panel(m,y+.02,1,2.04,.054,green)
+      f.panel(m,y+.75,.81,1.19,.07,0x32444b)
+      for(const u of [-.2,0,.2])f.panel(m+u,y+.75,.033,1.19,.09,white)
+      for(let j=1;j<5;j++)f.panel(m,y+.75+j*.238,.81,.032,.09,white)
+      f.disk(m+.42,y+.95,.043,.11,0xbda056)
+      f.panel(m,y-.29,1.24,.29,.32,granite,.35)
     }
   }else if(name==='Castle cottage'||name.startsWith('Keep ')){
     castleWall(f,p,i)
@@ -495,8 +483,7 @@ export function islandRidge(f:Face,p:Part){
       f.panel(x,h-.56,.68,1.113,.365,white,.73)
       if(x<1){
         f.panel(x,h+.55,.756,.26,.408,trim,.816)
-        f.panel(x,h+.81,.254,.273,.13,0xe0bc7d,.26)
-        f.panel(x,h+1.08,.282,.043,.141,0x927251,.282)
+        westPot(f,x,h+.81)
       }else{
         f.panel(x,h+.55,.778,.105,.413,trim,.826)
         const corners=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([dx,dz])=>f.at(x+dx*.435,h+.65,dz*.435))

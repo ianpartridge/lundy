@@ -5,6 +5,8 @@ import {Box3,Mesh,Raycaster,Texture,Vector3} from 'three/webgpu'
 import {buildingSite,loadBuildings,villageGeometry} from '../src/buildings/village.ts'
 import type {Site} from '../src/buildings/landmarks.ts'
 import {facadeGeometry} from '../src/buildings/facades.ts'
+import {siteParts} from '../src/buildings/parts.ts'
+import {rearDrop} from '../src/buildings/cottage-roofs.ts'
 import {local} from '../src/terrain/grid.ts'
 
 const json=(name:string)=>JSON.parse(readFileSync(name,'utf8'))
@@ -137,6 +139,59 @@ test('Stoneycroft slate ridge tracks the revised gable and retains the surveyed 
   const heights=roofs.xyz.filter((_,i)=>i%3===1)
   assert(Math.abs(Math.max(...heights)-part.eave-1.55)<.001)
   assert(heights.includes(part.eave))
+})
+
+test('Stoneycroft shares a valley and the east door steps back under one lean-to plane',()=>{
+  const site=sites.find(s=>s.site==='stoney')!
+  const [main,rear,bath,lobby]=siteParts(site)
+  assert.deepEqual(main.points.slice(2),site.parts[0].points.slice(2))
+  assert.deepEqual(main.points.slice(0,2),[rear.points[1],rear.points[0]])
+  assert(Math.abs(main.eave-rear.eave-rear.rise+rearDrop)<1e-6)
+  assert.deepEqual(bath.points[0],lobby.points[1])
+  const width=(p:typeof bath)=>Math.hypot(p.points[2][0]-p.points[1][0],p.points[2][1]-p.points[1][1])
+  assert(Math.abs(width(bath)-width(lobby)-.85)<.02)
+  assert(Math.abs(bath.eave+bath.rise-lobby.eave-lobby.rise)<1e-6)
+  assert(Math.abs(bath.rise/width(bath)-lobby.rise/width(lobby))<1e-6)
+})
+
+test('Stoneycroft has deep front reveals, a west twin sash and two north kitchen windows',()=>{
+  const site=sites.find(s=>s.site==='stoney')!
+  const [main,rear]=siteParts(site)
+  const mesh=facadeGeometry(site,grid,site)
+  const [west,north]=local(grid,site.west,site.north)
+  function projection(p:typeof main,side:number,u:number,y:number){
+    const point=(i:number)=>new Vector3(west+p.points[i][0],p.ground+y,north+p.points[i][1])
+    const a=point((side+1)%4),b=point(side)
+    const outward=b.clone().sub(a).normalize().cross(new Vector3(0,1,0))
+    const start=a.lerp(b,u).addScaledVector(outward,1)
+    return 1-new Raycaster(start,outward.negate()).intersectObject(mesh)[0].distance
+  }
+  for(const u of [.22,.78])assert(projection(main,2,u,1.5)<-.1)
+  assert(projection(main,2,.5,1.5)<-.28)
+  assert(projection(main,3,.5,1.5)<.02)
+  assert(projection(rear,1,.5,1.5)>.04)
+  for(const u of [.10,.38])assert(projection(rear,2,u,1.4)>.04)
+  assert(projection(rear,2,.79,1.4)<.02)
+  mesh.geometry.dispose()
+  mesh.material.dispose()
+})
+
+test('Stoneycroft has only one visible surface across the recessed threshold',()=>{
+  const site=sites.find(s=>s.site==='stoney')!
+  const [main]=siteParts(site)
+  const [west,north]=local(grid,site.west,site.north)
+  const [eastEnd,westEnd]=main.points.slice(2).map(([x,z])=>new Vector3(west+x,main.ground+1,north+z))
+  const along=eastEnd.clone().sub(westEnd).normalize()
+  const outward=along.clone().cross(new Vector3(0,1,0))
+  const centre=westEnd.lerp(eastEnd,.5)
+  const mesh=facadeGeometry(site,grid,site)
+  for(const depth of [-.27,-.13,.18]){
+    const origin=centre.clone().addScaledVector(outward,depth)
+    const hits=new Raycaster(origin,new Vector3(0,-1,0)).intersectObject(mesh)
+    assert.equal(hits.filter(hit=>hit.distance<hits[0].distance+.001).length,1)
+  }
+  mesh.geometry.dispose()
+  mesh.material.dispose()
 })
 
 test('North lantern has a dome while South retains a flat platform beside its ventilator',()=>{

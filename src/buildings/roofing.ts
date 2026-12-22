@@ -25,7 +25,8 @@ export function pitchedRoof(batch:Detail,p:Part,corners:Vector3[]){
   if(!outbuilding&&!stoney&&!church&&!quarters&&!metal&&!coping&&p.name!=='Tavern lean-to'&&!p.name.startsWith('Shop '))return
   // The porch falls across the entrance, from the vestry wall (d–a) to b–c.
   // Stoneycroft's east porch runs in the opposite survey winding.
-  const plan=p.name==='Stoneycroft porch'?[corners[1],corners[0],corners[3],corners[2]]:
+  const bath=p.name==='Stoneycroft porch',lobby=p.name==='Stoneycroft lobby'
+  const plan=bath||lobby?[corners[1],corners[0],corners[3],corners[2]]:
     porch?[corners[3],corners[0],corners[1],corners[2]]:corners
   const [a,b,c,d]=plan.map(v=>v.clone().setY(p.eave))
   const high=(v:Vector3)=>v.clone().setY(p.eave+p.rise)
@@ -33,13 +34,14 @@ export function pitchedRoof(batch:Detail,p:Part,corners:Vector3[]){
   const l=high(gable?a.clone().lerp(d,.5):a),r=high(gable?b.clone().lerp(c,.5):b)
   const tones=stoney?stoneySlate:church?churchSlate:metal?zinc:quarters?shingles:slate
   const length=l.distanceTo(r)
-  const start=church||coping||p.name==='Range corner'?0:-.12/length
-  const end=church||coping||p.name==='Long range'?1:1+.12/length
+  const start=lobby||church||coping||p.name==='Range corner'?0:-.12/length
+  const end=bath||church||coping||p.name==='Long range'?1:1+.12/length
 
   function pitch(left:Vector3,right:Vector3,topL:Vector3,topR:Vector3,reverse:boolean){
     const run=(left.distanceTo(topL)+right.distanceTo(topR))/2
     const lo=reverse?1-end:start,hi=reverse?1-start:end
-    const eave=-.105/run
+    const valley=(rear||p.name==='Stoneycroft')&&reverse
+    const eave=(valley ? -.012 : -.105)/run
     // The porch widens on the low side. Match the two base triangles
     // across the survey diagonal instead of smoothing across their join.
     const skew=topR.clone().sub(topL).sub(right).add(left)
@@ -92,16 +94,28 @@ export function pitchedRoof(batch:Detail,p:Part,corners:Vector3[]){
       }
     }
     // Fascia, underside of the overhang, rake boards and folded gutter lip.
-    strip(lo,hi,eave,eave,-.09,.038,trim)
-    strip(lo,hi,0,eave,-.09,-.09,0x5a5855)
+    if(!valley){
+      strip(lo,hi,eave,eave,-.09,.038,trim)
+      strip(lo,hi,0,eave,-.09,-.09,0x5a5855)
+    }
     for(const u of [lo,hi]){
+      if(bath&&u===1){
+        // Only the exposed step needs a verge beside the recessed door.
+        const step=(154-115)/(238-115)
+        batch.quad(at(u,eave,.061),at(u,eave,-.09),at(u,step,-.09),at(u,step,.061),trim)
+        continue
+      }
       if(!porch&&(u===0||u===1))continue
       const bottom=u===lo?-.09:.061,top=u===lo ? .061 : -.09
       batch.quad(at(u,eave,bottom),at(u,eave,top),at(u,1,top),at(u,1,bottom),trim)
     }
-    const lip=eave-.075/run
-    strip(lo,hi,lip,eave,-.057,-.057,0x292e34)
-    strip(lo,hi,lip,lip,-.095,-.025,trim)
+    if(valley){
+      strip(lo,hi,0,.105/run,.065,.071,0x76797c)
+    }else{
+      const lip=eave-.075/run
+      strip(lo,hi,lip,eave,-.057,-.057,0x292e34)
+      strip(lo,hi,lip,lip,-.095,-.025,trim)
+    }
     if(!gable){
       // The porch extends into the vestry masonry by about 17 cm in plan.
       const join=porch ? 1-.225/run : 1

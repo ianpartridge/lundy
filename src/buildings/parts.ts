@@ -1,3 +1,4 @@
+import {stoneyParts} from './stoneycroft.ts'
 import {castlePart} from './castle.ts'
 import {churchPart} from './church.ts'
 import {radioParts} from './radio.ts'
@@ -9,7 +10,7 @@ import type {Part,Survey} from './village.ts'
 export function modelParts(p:Part):Part|Part[]{
   // The two main ridges are clearer in the gable photographs than in the roof samples.
   if(p.name==='Tavern')return {...p,rise:1.74}
-  if(p.name==='Stoneycroft')return {...p,rise:1.55}
+  if(p.name.startsWith('Stoneycroft'))return stoneyParts(p)
   // The corrugated edge projects over the east window, with the flue uphill.
   if(p.name==='Time hut'){
     const [a,b,c,d]=p.points,g=p.grade
