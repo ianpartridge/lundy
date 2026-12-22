@@ -2,12 +2,13 @@
   {
     "id": "overview",
     "name": "Island overview",
-    "easting": 213600,
-    "northing": 145480,
+    "easting": 213752.23,
+    "northing": 144312.15,
+    "focusElevation": 100,
     "offset": [
-      -4350,
-      2170,
-      2710
+      1353.60,
+      424.89,
+      1734.05
     ],
     "reference": ""
   },
