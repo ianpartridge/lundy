@@ -14,11 +14,10 @@ aside {
   z-index: 5;
 }
 aside h2 { margin: 0; font: 24px Georgia,serif }
-aside h3, summary { margin: 14px 0 3px; font-size: 14px; color: #ffce81 }
+aside h3 { margin: 14px 0 3px; font-size: 14px; color: #ffce81 }
 aside small { display: block; margin-top: 4px; color: #c6dad6; font-size: 12px }
 aside a { color: inherit; text-underline-offset: 2px }
 aside a:hover { color: #ffce81 }
-summary { cursor: pointer }
 #performance { width: min(315px,94vw) }
 #performance h3 {
   margin: 10px 0 4px;
