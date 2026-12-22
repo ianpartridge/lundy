@@ -69,7 +69,7 @@
   <div class="tide-row ends"><span>−2.5 m</span><span>+5 m</span></div>
   <div id="forecast" hidden>
     <div class="tide-row playback">
-      <button id="play-tide" title="Play one full tidal cycle in 30 seconds">▶ Play cycle</button>
+      <button id="play-tide" title="Play or pause a 30-second tidal cycle (Space)" aria-keyshortcuts="Space">▶ Play cycle</button>
       <span id="tide-time"></span>
     </div>
     <svg id="tide-chart" viewBox="0 0 288 72" role="slider" tabindex="0" aria-label="Forecast time in the UK" aria-valuemin="-720" aria-valuemax="720" aria-valuenow="0">
@@ -84,7 +84,7 @@
   </div>
   <small id="tide-note" role="status"></small>
 </aside>
-<div class="dock"><label>Viewpoint<select id="places"></select></label><label>Navigation<select id="mode"><option>Orbit</option><option>Drone</option></select></label><label>Terrain detail<select id="detail"><option value="adaptive">Adaptive</option><option value="full">Full island · 1 m</option></select></label><label>Surface<select id="surface"><option value="Aerial">Aerial</option><option>Satellite</option><option>Relief</option></select></label><label class="building-switch" title="Toggle buildings (B)">Buildings<input id="buildings" type="checkbox" role="switch" aria-keyshortcuts="b" checked></label><div class="tide-control"><span>Tide</span><button aria-expanded="false" aria-controls="tides" id="tide">Mid</button></div><button id="capture" type="button" aria-label="Save still" title="Save still">
+<div class="dock"><label>Viewpoint<select id="places"></select></label><label>Navigation<select id="mode"><option>Orbit</option><option>Drone</option></select></label><label>Terrain detail<select id="detail"><option value="adaptive">Adaptive</option><option value="full">Full island · 1 m</option></select></label><label>Surface<select id="surface"><option value="Aerial">Aerial</option><option>Satellite</option><option>Relief</option></select></label><label class="building-switch" title="Toggle buildings (B)">Buildings<input id="buildings" type="checkbox" role="switch" aria-keyshortcuts="b" checked></label><div class="tide-control"><span>Tide</span><button aria-expanded="false" aria-controls="tides" id="tide" title="Toggle tide panel (T)" aria-keyshortcuts="t">Mid</button></div><button id="capture" type="button" aria-label="Save still" title="Save still">
   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
     <path d="M3 6.5h4.4L9 4h6l1.6 2.5H21a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/>
     <circle cx="12" cy="13" r="4"/>

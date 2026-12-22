@@ -23,8 +23,9 @@ export function tidePanel(){
   const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short'})
   let centre=0,cursor=0
   let cycle:ReturnType<typeof tidalCycle>|undefined
-  let playing=false,started=0
+  let playing=false,started=0,playWhenReady=false
   function stop(){
+    playWhenReady=false
     playing=false
     cycle=undefined
     play.textContent='▶ Play cycle'
@@ -71,6 +72,8 @@ export function tidePanel(){
     const curve=Array.from({length:145},(_,i)=>[i*2,y(levelAt(f,centre+(i-72)*hour/6)).toFixed(2)].join(','))
     get('curve').setAttribute('d','M'+curve.join(' L'))
     selectTime(centre,true)
+    if(playWhenReady&&!get('tides').hidden)play.click()
+    playWhenReady=false
   }
   function scrub(minutes:number){
     stop()
@@ -121,18 +124,31 @@ export function tidePanel(){
       showForecast(forecast)
     }catch{
       if(mode==='Now'){
+        playWhenReady=false
         display('Custom',target,'Forecast unavailable. Holding this level. Select Now to retry.')
       }
     }finally{loading=false}
   }
+  function loadNow(autoplay=false){
+    stop()
+    playWhenReady=autoplay
+    display('Now',target,'Loading Lundy forecast…')
+    get('forecast').hidden=true
+    void refresh()
+  }
+  window.addEventListener('keydown',event=>{
+    if(event.key!==' '||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||
+       event.target instanceof HTMLSelectElement||get('tides').hidden)return
+    event.preventDefault()
+    if(event.repeat)return
+    if(!get('forecast').hidden)play.click()
+    else if(mode==='Now')playWhenReady=!playWhenReady
+    else loadNow(true)
+  })
   for(const b of presets)b.onclick=()=>{
     const name=b.dataset.tide!
-    if(name==='Now'){
-      stop()
-      display(name,target,'Loading Lundy forecast…')
-      get('forecast').hidden=true
-      void refresh()
-    }else manual(name,levels[name])
+    if(name==='Now')loadNow()
+    else manual(name,levels[name])
   }
   slider.oninput=()=>manual('Custom',slider.valueAsNumber)
   manual('Mid',0)

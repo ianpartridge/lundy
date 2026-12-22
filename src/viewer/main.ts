@@ -14,7 +14,10 @@ const el=<E extends HTMLElement=HTMLElement>(id:string)=>document.getElementById
 const panels=document.querySelectorAll<HTMLButtonElement>('footer button[aria-controls]')
 function showPanel(active?:HTMLButtonElement){
  for(const button of panels){
-   el(button.getAttribute('aria-controls')!).hidden=button!==active
+   const panel=el(button.getAttribute('aria-controls')!)
+   const focused=document.activeElement
+   if(button!==active&&focused instanceof HTMLElement&&panel.contains(focused))focused.blur()
+   panel.hidden=button!==active
    button.setAttribute('aria-expanded',String(button===active))
    if(button===active&&button.id==='tide')el('close-tide').focus({preventScroll:true})
  }
