@@ -1,3 +1,4 @@
+import {foldedEaves} from './sheet-roofs.ts'
 import type {Vector3} from 'three/webgpu'
 import type {Face} from './facades.ts'
 import type {Part} from './village.ts'
@@ -65,6 +66,7 @@ export function flatsRoof(ridge:Face,part:Part,corners:Vector3[]){
   }
   pitch(b,a,p,q,link?[.533,.664,.785]:[.217,.538])
   pitch(d,c,q,p,link?[]:[.378,.56,.75])
+  foldedEaves(ridge.batch,link?[a,b,c,d]:[a,b,q,c,d,p],.085,trim)
   if(link){
     ridge.batch.tri(a,d,p,0x919598)
     ridge.batch.tri(c,b,q,0x919598)

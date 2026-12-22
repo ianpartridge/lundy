@@ -1,4 +1,4 @@
-import {corrugatedLeanTo,yardDeck} from './sheet-roofs.ts'
+import {corrugatedLeanTo,foldedEaves,yardDeck} from './sheet-roofs.ts'
 import {cottageRoof,schoolPorch} from './cottage-roofs.ts'
 import {stationRoof} from './station-roofs.ts'
 import {pitchedRoof} from './roofing.ts'
@@ -12,7 +12,7 @@ import {blackShed,blackShedRoof} from './black-shed.ts'
 import {squareWall,squareRoof,courtWall} from './square.ts'
 import {brambleRoof,brambleWall} from './bramble.ts'
 import {hanmersWall,hanmersRoof} from './hanmers.ts'
-import {modelParts} from './parts.ts'
+import {siteParts} from './parts.ts'
 import {radioRoof,radioWall} from './radio.ts'
 import {stJohns} from './st-johns.ts'
 import {shed,shedRidge,folly,roundhouseArc,rocketShed} from './outbuildings.ts'
@@ -894,13 +894,14 @@ function roofCourses(batch:Detail,part:Part,corners:V[],hip:boolean){
   }
   slope(b,a,p,q)
   slope(d,c,q,p)
+  if(part.name==='Barn')foldedEaves(batch,[a,b,q,c,d,p],.08,dark)
   if(hip){slope(a,d,p,p);slope(c,b,q,q)}
 }
 
-export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
+export function facadeGeometry(survey:Survey,grid:Grid,site?:Site,obstacles?:T.Box3[]){
   const batch=new Detail()
   const [west,top]=local(grid,survey.west,survey.north)
-  for(const part of survey.parts.flatMap(modelParts)){
+  for(const part of siteParts(survey)){
     const corners=part.points.map(([x,z])=>new T.Vector3(west+x,part.ground,top+z))
     const [a,b,c,d]=corners
     if(part.kind==='bay'){
@@ -931,6 +932,20 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
     const ridge=new Face(batch,a.clone().lerp(d,.5),b.clone().lerp(c,.5),part.eave-part.ground)
     if(site?.site==='castle'||part.name.startsWith('West yard ')){
       corrugatedLeanTo(batch,part,corners)
+      if(part.apron){
+        // Carry the existing high flashing back to the masonry. The last
+        // fold turns up just outside the keep and tucks into its wall.
+        const h=part.eave+part.rise
+        const [x,y]=part.apron.map(([u,v])=>new T.Vector3(west+u,h+.17,top+v))
+        const l=x.clone().setZ(x.z-.07),r=y.clone().setZ(y.z-.07)
+        const left=a.clone().setY(h+.11),right=b.clone().setY(h+.11)
+        batch.quad(left,right,r,l,0x777e85)
+        batch.quad(l,r,y.setY(h+.29),x.setY(h+.29),0x646b72)
+        for(const [start,end] of [[left,l],[r,right]]){
+          batch.quad(start,end,
+            end.clone().setY(h-.025),start.clone().setY(h-.025),0x41464b)
+        }
+      }
     }
     if(part.name==='Yard office'||part.name==='Yard store')yardDeck(batch,part,corners)
     if(site){
@@ -965,7 +980,13 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
       const inset=a.distanceTo(d)/2+.3
       for(const x of [inset,ridge.length-inset])governmentStack(ridge,x,h)
     }
-    if(part.name==='Lower road wing')hanmersRoof(ridge,part)
+    if(part.name==='Lower road wing'){
+      // Bound the actual Hanmers stack, including its flashing and both pots.
+      // This keeps the drone clear without raycasting the whole detail mesh.
+      const start=batch.xyz.length
+      hanmersRoof(ridge,part)
+      obstacles?.push(new T.Box3().setFromArray(batch.xyz.slice(start)))
+    }
     if(part.name==='Old House'){
       for(const x of [.44,ridge.length-.44]){
         ridge.panel(x,h-.85,.86,1.86,.72,0x686760,1.44)

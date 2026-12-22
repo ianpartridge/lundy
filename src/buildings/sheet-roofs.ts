@@ -8,6 +8,22 @@ const keepSheets=[0x767a80,0x707679,0x74767a,0x787b7e]
 const hutSheets=[0xbdbbb4,0xb8b7b0,0xbebeb9,0xc4c2bb]
 const yardSheets=[0x54575c,0x5c6062,0x565859,0x595d61]
 
+// Fold a projecting metal edge down past the wall head. Intersect the
+// offsets at each corner so skewed eaves share one continuous mitre.
+export function foldedEaves(batch:Detail,rim:Vector3[],width:number,tint:number){
+  const normals=rim.map((v,i)=>up.clone().cross(rim[(i+1)%rim.length].clone().sub(v)).normalize())
+  const edge=rim.map((v,i)=>{
+    const a=normals[(i+rim.length-1)%rim.length],b=normals[i]
+    return v.clone().addScaledVector(a.clone().add(b),width/(1+a.dot(b)))
+  })
+  const bottom=edge.map(v=>v.clone().addScaledVector(up,-.12))
+  for(let i=0;i<rim.length;i++){
+    const j=(i+1)%rim.length
+    batch.quad(edge[i],rim[i],rim[j],edge[j],tint)
+    batch.quad(edge[i],edge[j],bottom[j],bottom[i],tint)
+  }
+}
+
 // Coordinates run from the courtyard eave D–C up to the outer wall A–B.
 // Keep East tapers by over half a metre. Split every flute on the A–C
 // diagonal so both halves rest on the actual survey triangles.

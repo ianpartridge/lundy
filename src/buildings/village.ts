@@ -1,6 +1,6 @@
 import {stoneyRear} from './cottage-roofs.ts'
 import {parapetInside} from './church.ts'
-import {modelParts} from './parts.ts'
+import {siteParts} from './parts.ts'
 import {roundhouseArc} from './outbuildings.ts'
 import {tibbetts} from './tibbetts.ts'
 import {landingJetty} from './jetty.ts'
@@ -89,7 +89,7 @@ function roofColour(p:Part){
 export function villageGeometry(survey:Survey,grid:Grid){
   const roofs=new Detail(),walls=new Batch()
   const [west,top]=local(grid,survey.west,survey.north)
-  for(const part of survey.parts.flatMap(modelParts)){
+  for(const part of siteParts(survey)){
     const {eave,rise,bottom}=part
     // The bank behind Millcombe carries the high edge of a single pitch.
     const kind=part.name==='Eastern bank range'?'lean':part.kind
@@ -168,7 +168,12 @@ export function villageGeometry(survey:Survey,grid:Grid){
     }else{
       if(part.name==='Vestry porch'){a.y+=rise;d.y+=rise}
       else if(kind==='lean'){a.y+=rise;b.y+=rise}
-      quad(a,b,c,d);perimeter([a,b,c,d])
+      quad(a,b,c,d)
+      if(part.apron){
+        const [x,y]=part.apron.map(([u,v])=>new T.Vector3(west+u,a.y+.06,top+v))
+        quad(a,b,y,x)
+        perimeter([a,x,y,b,c,d])
+      }else perimeter([a,b,c,d])
       if(kind==='tower'){
         // Narrow raised parapet around the flat tower roof.
         const outer=[a,b,c,d].map(v=>v.clone().setY(eave+.65))
@@ -186,6 +191,7 @@ export function villageGeometry(survey:Survey,grid:Grid){
 
 export function buildingSite(survey:Survey,grid:Grid,stone:T.Texture,site?:Site){
   const group=new T.Group(),facades=new T.Group(),solid=new T.Group()
+  const obstacles:T.Box3[]=[]
   group.add(solid,facades)
   if(site?.site==='tibbetts'){
     const cottage=tibbetts(grid,site,stone)
@@ -194,7 +200,7 @@ export function buildingSite(survey:Survey,grid:Grid,stone:T.Texture,site?:Site)
   }else if(survey.parts.length){
     const {roofs,walls}=villageGeometry(survey,grid)
     solid.add(roofs.finish(),walls.mesh(stone))
-    facades.add(facadeGeometry(survey,grid,site))
+    facades.add(facadeGeometry(survey,grid,site,obstacles))
   }
   if(site&&(site.ruins||site.site==='castle'))solid.add(masonry(grid,site,stone,facades))
   let setLevel:((level:number)=>void)|undefined
@@ -214,7 +220,13 @@ export function buildingSite(survey:Survey,grid:Grid,stone:T.Texture,site?:Site)
   function clearance(x:number,z:number){
     if(x<bounds.min.x||x>bounds.max.x||z<bounds.min.z||z>bounds.max.z)return 0
     ray.ray.origin.set(x,200,z)
-    return ray.intersectObject(solid,true)[0]?.point.y??0
+    let height=ray.intersectObject(solid,true)[0]?.point.y??0
+    if(facades.visible){
+      for(const {min,max} of obstacles){
+        if(x>=min.x&&x<=max.x&&z>=min.z&&z<=max.z)height=Math.max(height,max.y)
+      }
+    }
+    return height
   }
   return {group,facades,clearance,setLevel}
 }

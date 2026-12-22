@@ -79,6 +79,12 @@ export function farmRoof(f:Face,p:Part,corners:Vector3[]){
       }
       for(let j=1;j<9;j++)strip(j/9,side,j/9+.002,side+.5,0x939da9,.077)
     }
+    if(!cross){
+      // Fold the verge over the gable where it steps above the cross range.
+      strip(-.003,side,.006,side+.5,0x848e99,.096)
+      f.batch.quad(at(-.003,side+.5,.096),at(-.003,side,.096),
+        at(-.003,side,-.105),at(-.003,side+.5,-.105),steel)
+    }
     strip(0,side===0?.487:.5,1,side===0?.5:.513,0x868e9b,.09)
   }
   if(cross){

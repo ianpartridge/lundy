@@ -1,3 +1,4 @@
+import {foldedEaves} from './sheet-roofs.ts'
 import type {Vector3} from 'three/webgpu'
 import type {Face} from './facades.ts'
 import type {Part} from './village.ts'
@@ -48,12 +49,27 @@ export function stockRoof(f:Face,p:Part,corners:Vector3[]){
   for(let j=0;j<count;j++){
     const u=j/count,w=(j+1)/count
     for(const v of [0,.5]){
-      const tint=cabin?0xc5cdd7:[0x4b5871,0x4c5972,0x495672][j%3]
-      f.batch.quad(at(u,v,.04),at(u,v+.5,.04),at(w,v+.5,.04),at(w,v,.04),tint)
+      if(!cabin){
+        const tint=[0x4b5871,0x4c5972,0x495672][j%3]
+        f.batch.quad(at(u,v,.04),at(u,v+.5,.04),at(w,v+.5,.04),at(w,v,.04),tint)
+      }
       f.batch.quad(at(u,v,.041),at(u,v+.5,.041),at(u+.05/count,v+.5,.064),at(u+.05/count,v,.064),cabin?0xd2ccbd:0x606e82)
     }
   }
-  if(cabin)return
+  if(cabin){
+    // The flat sheet shares its four vertices with the fascia under the ribs.
+    const rim=corners.map(v=>v.clone().setY(p.eave+.04))
+    f.batch.quad(rim[0],rim[3],rim[2],rim[1],0xc5cdd7)
+    foldedEaves(f.batch,rim,.15,0xa1a9af)
+    return
+  }
+  // Match each sheet boundary along the eaves and turn up both gables.
+  const rim:Vector3[]=[]
+  for(let j=0;j<=count;j++)rim.push(at(j/count,0,.04))
+  rim.push(at(1,.5,.04))
+  for(let j=count;j>=0;j--)rim.push(at(j/count,1,.04))
+  rim.push(at(0,.5,.04))
+  foldedEaves(f.batch,rim,.15,0x505561)
   const y=f.height+p.rise,x=.91*f.length
   f.panel(f.length/2,y-.024,f.length,.113,.115,0x505561,.23)
   f.panel(x,y,.32,.45,.16,0x393e42,.32)

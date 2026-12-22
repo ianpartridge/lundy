@@ -2,7 +2,7 @@ import {castlePart} from './castle.ts'
 import {churchPart} from './church.ts'
 import {radioParts} from './radio.ts'
 import {stJohnsPart} from './st-johns.ts'
-import type {Part} from './village.ts'
+import type {Part,Survey} from './village.ts'
 
 // Keep roof geometry, façade coordinates and clearance in the same frame.
 // The original survey stays intact, including its labels.
@@ -38,4 +38,47 @@ export function modelParts(p:Part):Part|Part[]{
   if(p.name==='Lane shed'||p.name==='Lane shed annex')return stJohnsPart(p)
   if(p.name.startsWith('Keep '))return castlePart(p)
   return churchPart(p)
+}
+
+type Point=Part['points'][number]
+
+// Fit adjoining outlines in the local survey frame. All three receiving
+// walls run roughly east–west. Lap by 3 cm so the meshes meet at all zooms.
+export function siteParts(survey:Survey):(Part & {apron?:Point[]})[]{
+  const parts=survey.parts.flatMap(modelParts)
+  const byName=new Map(parts.map(p=>[p.name,p]))
+  function meet([x]:Point,[u,v]:Point,[w,z]:Point,lap:number):Point{
+    return [x,v+(x-u)*(z-v)/(w-u)+lap]
+  }
+  return parts.map(p=>{
+    const [a,b,c,d]=p.points
+    if(p.name==='North link'){
+      const house=byName.get('North keepers')
+      if(house){
+        const [l,r]=house.points
+        // Keep the west corner over its survey mark. Continue the east
+        // wall along its slope so the extension covers the full opening.
+        const slope=(b[0]-c[0])/(b[1]-c[1])
+        const dz=(meet(b,l,r,.03)[1]-b[1])/(1-slope*(r[1]-l[1])/(r[0]-l[0]))
+        const east:Point=[b[0]+slope*dz,b[1]+dz]
+        return {...p,points:[meet(a,l,r,.03),east,c,d]}
+      }
+    }
+    if(p.name==='Castle cottage'){
+      // Leave the sheet pitch, lights and flue in their measured positions.
+      const keep=byName.get('Keep north')
+      if(keep){
+        const [l,r]=keep.points
+        return {...p,apron:[meet(a,l,r,.03),meet(b,l,r,.03)]}
+      }
+    }
+    if(p.name==='Farm west'||p.name==='Farm east'){
+      const cross=byName.get('Farm cross range')
+      if(cross){
+        const [,,r,l]=cross.points
+        return {...p,points:[meet(a,l,r,-.03),b,c,meet(d,l,r,-.03)]}
+      }
+    }
+    return p
+  })
 }

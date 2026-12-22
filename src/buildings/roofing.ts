@@ -49,7 +49,16 @@ export function pitchedRoof(batch:Detail,p:Part,corners:Vector3[]){
       point.y+=h
       return point
     }
+    // Share the exact vertices across staggered rows and lips on the
+    // widening porch. Long straight edges otherwise round differently
+    // from their individual slates in the viewer's Float32 coordinates.
+    const cuts:number[]=[]
     function strip(x:number,y:number,v:number,w:number,base:number,top:number,tint:number){
+      for(const cut of cuts){
+        if(cut<=x+1e-8||cut>=y-1e-8)continue
+        batch.quad(at(x,v,base),at(cut,v,base),at(cut,w,top),at(x,w,top),tint)
+        x=cut
+      }
       batch.quad(at(x,v,base),at(y,v,base),at(y,w,top),at(x,w,top),tint)
     }
     if(metal){
@@ -65,6 +74,11 @@ export function pitchedRoof(batch:Detail,p:Part,corners:Vector3[]){
     }else{
       const rows=stoney?Math.max(2,Math.round(run/.4)):Math.ceil(run/(quarters ? .185 : .21))
       const cols=Math.ceil(length/(stoney ? .61 : church ? .255 : quarters ? .32 : .29))
+      if(p.name==='East porch'){
+        for(let i=1;i<2*cols;i++)cuts.push(lo+(hi-lo)*i/(2*cols))
+        for(let j=0;j<=rows;j++)cuts.push(1-(eave+(1-eave)*j/rows))
+        cuts.sort((a,b)=>a-b)
+      }
       for(let j=0;j<rows;j++){
         const v=eave+(1-eave)*j/rows,w=eave+(1-eave)*(j+1)/rows
         // A continuous exposed lip closes the step below each staggered row.

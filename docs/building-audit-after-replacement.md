@@ -1,5 +1,19 @@
 # Lundy building audit after roof replacement
 
+## Follow-up repairs after 12471aa
+
+The [North Light passage](../output/roof-fixes/real-north-top.jpg) now meets the keepers’ house. A tapered apron joins [Castle Cottage](../output/roof-fixes/real-cable.jpg) to Keep North without moving the rooflights or flue. Both [farm ranges](../output/roof-fixes/real-farm-join.jpg) meet the cross range at their existing heights. These joins are reconstructions from the surveyed outlines. The six original millimetre scans found no remaining opening. The [regression tests](../tests/roof-joins.test.ts) also check 40 positions along each of four seams in Massing and detail.
+
+The [yard roofs](../output/roof-fixes/marked-yard.jpg) now have closed course edges and folded verges. The [Government House porch](../output/roof-fixes/marked-porch.jpg) has matching vertices on the slates and lips. At 100 samples per projected metre, none of the three roofs showed exposed backing overhead or from eight directions at 45°. The magenta line above the porch belongs to the main house eave.
+
+Folded metal edges now wrap the [stock yard cabin](../output/roof-fixes/marked-cabin.jpg) and [Barn link](../output/roof-fixes/marked-link.jpg). Both measured zero exposed backing across the same nine views, down from peaks of 1.49% and 1.02% respectively.
+
+The [Stock shed](../output/roof-fixes/marked-stock-shed.jpg), [Barn flats](../output/roof-fixes/marked-barn-flats.jpg) and [Barn](../output/roof-fixes/marked-barn-roof.jpg) now have continuous trim along the eaves and up the gables. Peak exposure fell from 0.51%, 0.61% and 0.54% respectively to zero across all nine views. The small magenta line at the lower left of the Barn flats preview is on the neighbouring farm roof.
+
+At [Hanmers](../output/roof-fixes/real-hanmers.jpg), the drone now accounts for the full stack when façades are visible. In Chrome, the minimum camera elevation above each pot was 101.022 m, 2 m above the 99.022 m pot tops. Massing retained its 98.920 m minimum at the same positions.
+
+## Original findings at 12471aa
+
 **No whole roof is missing from the current building inventory.** There are real gaps between some buildings, exposed strips of the backing roof under several finishes, and a camera clearance problem. No model files were changed for this audit.
 
 The old [photography audit](building-roof-audit.md) records the position before replacement. This review covers the current working tree, including the uncommitted roof work. It does not assess the deployed site.

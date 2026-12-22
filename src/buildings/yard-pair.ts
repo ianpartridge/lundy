@@ -59,12 +59,22 @@ export function pairRoof(f:Face,p:Part,corners:Vector3[]){
   const rows=tall?17:15
   for(let j=0;j<rows;j++){
     const t=j/(2*rows),u=(j+1)/(2*rows)
+    // Close the exposed step on each slope, down to the fascia at the eaves.
+    const foot=j===0?-.045:.033
+    band(-.009,1.009,t,t,foot,.06,0x535760)
+    band(-.009,1.009,1-t,1-t,.06,foot,0x535760)
     band(-.009,1.009,t,u,.06,.033,tones[j%3])
     band(-.009,1.009,1-u,1-t,.033,.06,tones[(j+1)%3])
   }
   for(const [s,e] of [[-.012,.021],[.991,1.012]]){
     band(s,e,0,.5,.073,.073,0xb8bbb9)
     band(s,e,.5,1,.073,.073,0xb8bbb9)
+    // Return the projecting verge over the ends of the courses.
+    const edge=s<0?s:e
+    for(const t of [0,.5]){
+      const [l,r]=s<0?[t,t+.5]:[t+.5,t]
+      f.batch.quad(at(edge,l,-.04),at(edge,r,-.04),at(edge,r,.073),at(edge,l,.073),stone)
+    }
   }
   // The longer roof has a warm ridge line and the lower one a pale cap.
   const n=Math.ceil(f.length/.45)
