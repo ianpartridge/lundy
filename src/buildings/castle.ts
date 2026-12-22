@@ -161,17 +161,14 @@ function cableHut(f:Face,p:Part,i:number){
     function strip(u:number,v:number,s:number,t:number,offset:number,col:number){
       f.batch.quad(point(u,s,offset),point(v,s,offset),point(v,t,offset),point(u,t,offset),col)
     }
-    // Follow the survey mesh's A-C diagonal exactly on both triangles.
-    const base=0xbdbbb4
-    f.batch.quad(point(1,0,.025),point(1,1,.025),point(0,1,.025),point(0,0,.025),base)
-    for(let j=0;j<96;j++){
-      const u=(j+.38)/96,v=(j+.61)/96
-      strip(u,v,0,1-u,.039,0x91918e)
-      strip(u,v,1-u,1,.039,0x91918e)
-    }
     for(const [u,t] of [[.40,.34],[.74,.4],[.74,.06]]){
-      strip(u,u+.074,t,t+.18,.058,0x383d41)
-      strip(u+.007,u+.067,t+.016,t+.16,.073,0x849399)
+      const rim=[[u,t],[u+.074,t],[u+.074,t+.18],[u,t+.18]]
+      for(let j=0;j<4;j++){
+        const [x,z]=rim[j],[y,w]=rim[(j+1)%4]
+        f.batch.quad(point(x,z,.021),point(y,w,.021),point(y,w,.102),point(x,z,.102),iron)
+      }
+      strip(u,u+.074,t,t+.18,.102,0x383d41)
+      strip(u+.007,u+.067,t+.016,t+.16,.119,0x849399)
     }
     const flue=point(.18,.81,0)
     const along=flue.clone().sub(f.start)

@@ -1,4 +1,3 @@
-import type {Vector3} from 'three/webgpu'
 import type {Face} from './facades.ts'
 import type {Part} from './village.ts'
 
@@ -124,22 +123,8 @@ export function quartersWall(f:Face,i:number,p:Part){
   }
 }
 
-export function quartersRoof(f:Face,p:Part,corners:Vector3[]){
-  const [a,b,c,d]=corners
-  const at=(s:number,t:number,h:number)=>a.clone().lerp(d,t).lerp(b.clone().lerp(c,t),s)
-    .setY(p.eave+p.rise*(1-Math.abs(2*t-1))+h)
-  const tones=p.name==='Range corner'?[0x9c9ba0,0x9c9aa0,0x95959b,0xa19fa4]:
-    [0x858999,0x898d9c,0x858997,0x878a99]
-  for(let j=0;j<16;j++){
-    const t=j/32,u=(j+1)/32
-    f.batch.quad(at(-.004,t,.071),at(-.004,u,.042),at(1.004,u,.042),at(1.004,t,.071),tones[j%4])
-    f.batch.quad(at(-.004,1-u,.042),at(-.004,1-t,.071),at(1.004,1-t,.071),at(1.004,1-u,.042),tones[(j+2)%4])
-  }
+export function quartersFlue(f:Face,p:Part){
   const h=f.height+p.rise
-  const n=Math.ceil(f.length/.39)
-  for(let j=0;j<n;j++){
-    f.panel((j+.5)*f.length/n,h-.04,f.length/n-.006,.15,.116,tones[j%4],.232)
-  }
   // One north-facing flue on the rear range. The second flue follows
   // the small light fitting next to the bend in the aerial.
   const x=p.name==='Range corner' ? .68 : f.length-1.84

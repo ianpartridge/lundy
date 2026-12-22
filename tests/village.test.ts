@@ -2,48 +2,49 @@ import {modelParts} from '../src/buildings/parts.ts'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {villageGeometry} from '../src/buildings/village.ts'
-import {Vector3} from 'three/webgpu'
+import {buildingSite,villageGeometry} from '../src/buildings/village.ts'
+import {local} from '../src/terrain/grid.ts'
+import {Mesh,Raycaster,Texture,Vector3} from 'three/webgpu'
 
 const json=(name:string)=>JSON.parse(readFileSync(name,'utf8'))
 const grid=json('public/terrain/manifest.json')
 const survey=json('public/village/survey.json')
 const {walls,roofs}=villageGeometry(survey,grid)
 
-test('all traced village sections have surveyed heights and atlas coverage',()=>{
+test('all traced village sections have surveyed heights and finite footprints',()=>{
   const names=new Set(json('config/village/roofs.json').panels.flatMap((p:any)=>p.roofs.map((r:any)=>r[0])))
   assert.equal(names.size,63)
   for(const p of survey.parts){
     assert(names.delete(p.name),p.name)
     assert(p.bottom<p.ground && p.ground<p.eave && p.rise>=0 && p.samples>=4,p.name)
     for(const [x,z] of p.points){
-      assert(x*10+p.offset[0]>0 && x*10+p.offset[0]<survey.size)
-      assert(z*10+p.offset[1]>0 && z*10+p.offset[1]<survey.size)
+      assert(Number.isFinite(x)&&Number.isFinite(z))
     }
   }
   assert.equal(names.size,0)
 })
 
 test('roof triangles face upwards, all wall triangles are vertical and non-degenerate',()=>{
-  for(const batch of [roofs,walls]){
-    assert.equal(batch.positions.length%9,0)
-    assert.equal(batch.positions.length*2,batch.uvs.length*3)
-    assert([...batch.positions,...batch.uvs].every(Number.isFinite))
-    for(let i=0;i<batch.positions.length;i+=9){
-      const [a,b,c]=[0,3,6].map(offset=>new Vector3().fromArray(batch.positions,i+offset))
+  assert.equal(walls.positions.length*2,walls.uvs.length*3)
+  assert(walls.uvs.every(Number.isFinite))
+  assert.equal(roofs.xyz.length,roofs.rgb.length)
+  for(const positions of [roofs.xyz,walls.positions]){
+    assert.equal(positions.length%9,0)
+    assert(positions.every(Number.isFinite))
+    for(let i=0;i<positions.length;i+=9){
+      const [a,b,c]=[0,3,6].map(offset=>new Vector3().fromArray(positions,i+offset))
       const n=b.sub(a).cross(c.sub(a))
       assert(n.length()>1e-6)
-      assert(batch===roofs ? n.y>0 : Math.abs(n.y)<1e-6)
+      assert(positions===roofs.xyz ? n.y>0 : Math.abs(n.y)<1e-6)
     }
   }
-  assert(roofs.uvs.every(v=>v>=0&&v<=1))
 })
 
 test('tower and tavern are anchored to the viewer grid and elevations',()=>{
   const highest=(x:number,z:number,r:number)=>{
     let h=-Infinity
-    for(let i=0;i<roofs.positions.length;i+=3){
-      const [a,b,c]=roofs.positions.slice(i,i+3)
+    for(let i=0;i<roofs.xyz.length;i+=3){
+      const [a,b,c]=roofs.xyz.slice(i,i+3)
       if(Math.hypot(a-x,c-z)<r)h=Math.max(b,h)
     }
     return h
@@ -75,7 +76,7 @@ test('St Helen’s stair rises above the tower and the vestry porch falls away f
   const roof=(name:string)=>{
     const parts=survey.parts.filter((p:{name:string})=>p.name===name)
     const {roofs}=villageGeometry({...survey,parts},grid)
-    return roofs.positions.filter((_,i)=>i%3===1)
+    return roofs.xyz.filter((_,i)=>i%3===1)
   }
   assert(Math.max(...roof('Tower stair'))>Math.max(...roof('Church tower')))
   const porch=roof('Vestry porch')
@@ -87,7 +88,7 @@ test('roundhouse rises to the observed peak and the Millcombe bank roof falls to
   const heights=(name:string)=>{
     const part=survey.parts.find((p:{name:string})=>p.name===name)
     const {roofs}=villageGeometry({...survey,parts:[part]},grid)
-    return {part,ys:roofs.positions.filter((_,i)=>i%3===1)}
+    return {part,ys:roofs.xyz.filter((_,i)=>i%3===1)}
   }
   const round=heights('Roundhouse')
   assert.equal(Math.max(...round.ys),round.part.observed)
@@ -120,8 +121,8 @@ test('Radio Room has a lower, recessed north bay with a shared rear junction',()
 test('Old School kitchen roof slopes from the main building down to the south windows',()=>{
   const kitchen=survey.parts.find((p:any)=>p.name==='Lane cottage return')
   const {roofs}=villageGeometry({...survey,parts:[kitchen]},grid)
-  const heights=roofs.positions.filter((_,i)=>i%3===1)
-  const northings=roofs.positions.filter((_,i)=>i%3===2)
+  const heights=roofs.xyz.filter((_,i)=>i%3===1)
+  const northings=roofs.xyz.filter((_,i)=>i%3===2)
   const middle=(Math.min(...northings)+Math.max(...northings))/2
   assert.equal(heights.length,6)
   for(const [i,y] of heights.entries()){
@@ -148,7 +149,8 @@ test('Old House has inset central bays on the east and west elevations',()=>{
 })
 
 test('Decorated village and farm roof finishes face upwards above the modelled eaves',()=>{
-  for(const name of ['Square Cottage','West hall','Farm west','Farm east','Farm cross range','North barn','North barn porch','Stock shed','Stock yard cabin','Upper east shed','Upper east extension','Upper south extension','Upper west shed','Paddock shed',
+  for(const name of ['Tavern','Tavern wing','Long range','Long range porch','Shop north','Shop south','Tavern rear','Tavern lean-to','Tavern annex',
+    'Square Cottage','West hall','Farm west','Farm east','Farm cross range','North barn','North barn porch','Stock shed','Stock yard cabin','Upper east shed','Upper east extension','Upper south extension','Upper west shed','Paddock shed',
     'Yard west','Yard east','Yard hut','Garden shed','Garden south shed','Garden hut','Range corner','Rear cottages']){
     const trace=survey.parts.find((p:any)=>p.name===name)
     const [part]=[trace].flatMap(modelParts)
@@ -181,8 +183,8 @@ test('Barn link ridge follows the road and grades remain on their survey edges',
   }
   const {roofs}=villageGeometry({...survey,parts:[link]},grid)
   const ridge=[]
-  for(let j=0;j<roofs.positions.length;j+=3){
-    const [x,y,z]=roofs.positions.slice(j,j+3)
+  for(let j=0;j<roofs.xyz.length;j+=3){
+    const [x,y,z]=roofs.xyz.slice(j,j+3)
     if(y>part.eave+.01)ridge.push([x,z])
   }
   const span=(k:number)=>Math.max(...ridge.map(p=>p[k]))-Math.min(...ridge.map(p=>p[k]))
@@ -215,8 +217,8 @@ test('Upper farm extensions and Yard hut have a central ridge at the observed he
     const part=survey.parts.find((p:any)=>p.name===name)
     const {roofs}=villageGeometry({...survey,parts:[part]},grid)
     const peaks=new Set<string>()
-    for(let i=0;i<roofs.positions.length;i+=3){
-      const [x,y,z]=roofs.positions.slice(i,i+3)
+    for(let i=0;i<roofs.xyz.length;i+=3){
+      const [x,y,z]=roofs.xyz.slice(i,i+3)
       if(Math.abs(y-part.observed)<.001)peaks.add([x,z].join(','))
       else assert(Math.abs(y-part.eave)<.001,name)
     }
@@ -244,4 +246,105 @@ test('The angled Quarters wing shares the main gable without altering the trace'
   assert.equal(wing.rise,long.rise)
   assert(Math.abs(wing.eave+wing.rise-trace.observed)<.02)
   assert.deepEqual(trace,original)
+})
+
+test('building materials use only generated masonry or untextured geometry',()=>{
+  const stone=new Texture()
+  for(const site of [survey,...json('public/landmarks/survey.json')]){
+    const {group}=buildingSite(site,grid,stone,site.site?site:undefined)
+    group.traverse(object=>{
+      if(!(object instanceof Mesh))return
+      assert(!object.material.map||object.material.map===stone,site.site??'village')
+      object.geometry.dispose()
+      object.material.dispose()
+    })
+  }
+  stone.dispose()
+})
+
+test('all six St Helen’s roof finishes cover the structural pitches and recessed decks',()=>{
+  const [west,north]=local(grid,survey.west,survey.north)
+  const ray=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+  for(const name of ['St Helen’s nave','St Helen’s chancel','Vestry','Vestry porch','Church tower','Tower stair']){
+    const trace=survey.parts.find((p:any)=>p.name===name)
+    const [part]=[trace].flatMap(modelParts)
+    const [a,b,c,d]=part.points.map(([x,z])=>new Vector3(west+x,150,north+z))
+    const section={...survey,parts:[trace]}
+    const base=villageGeometry(section,grid).roofs.finish()
+    const finish=facadeGeometry(section,grid)
+    const samples=part.kind==='tower'?[.27,.39,.54,.73]:[.13,.32,.57,.82]
+    for(const u of samples)for(const v of samples){
+      ray.ray.origin.copy(a).lerp(b,u).lerp(d.clone().lerp(c,u),v)
+      const backing=ray.intersectObject(base)[0].point.y
+      const surface=ray.intersectObject(finish)[0]?.point.y
+      assert(surface>backing+.01&&surface<backing+.2,name+' at '+u+','+v+' height '+(surface-backing))
+    }
+    for(const mesh of [base,finish]){
+      mesh.geometry.dispose()
+      mesh.material.dispose()
+    }
+  }
+})
+
+test('the nine cottage roof finishes cover both windings, the ridge centres and the rear return',()=>{
+  const stoney=json('public/landmarks/survey.json').find((s:any)=>s.site==='stoney')
+  const ray=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+  for(const name of ['Lane shed','Lane shed annex','Lane cottage','Lane cottage return',
+    'Lower road house','Lower road wing','Stoneycroft','Stoneycroft rear','Stoneycroft porch']){
+    const s=name.startsWith('Stoneycroft')?stoney:survey
+    const [west,north]=local(grid,s.west,s.north)
+    const trace=s.parts.find((p:any)=>p.name===name)
+    const [part]=[trace].flatMap(modelParts)
+    const [a,b,c,d]=part.points.map(([x,z])=>new Vector3(west+x,200,north+z))
+    const section={...s,parts:[trace]}
+    const base=villageGeometry(section,grid).roofs.finish()
+    const finish=facadeGeometry(section,grid,s===stoney?section:undefined)
+    function height(u:number,v:number){
+      ray.ray.origin.copy(a).lerp(b,u).lerp(d.clone().lerp(c,u),v)
+      const h=ray.intersectObject(base)[0].point.y
+      assert(ray.intersectObject(finish).some(({point})=>point.y>h+.01&&point.y<h+.16),
+        name+' at '+u+','+v)
+      return h
+    }
+    for(let i=1;i<22;i++)for(const v of [.08,.25,.5,.73,.92])height(i/22,v)
+    if(name==='Lower road house')assert(height(.5,.08)>height(.5,.5)&&height(.5,.5)>height(.5,.92))
+    if(name==='Stoneycroft rear'){
+      const peak=height(.5,.17)
+      assert(peak>height(.5,.08)&&peak>height(.5,.25))
+    }
+    for(const mesh of [base,finish]){
+      mesh.geometry.dispose()
+      mesh.material.dispose()
+    }
+  }
+})
+
+test('castle and remaining yard roofs cover the survey mesh across both triangles',()=>{
+  const castle=json('public/landmarks/survey.json').find((s:any)=>s.site==='castle')
+  const villageNames=['West yard lean-to','West yard return','Yard store','Yard office',
+    'Road store','East porch','Eastern bank range','Square Cottage']
+  const ray=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+  for(const site of [castle,survey]){
+    const [west,north]=local(grid,site.west,site.north)
+    const names=site===castle?['Keep north','Keep east','Keep south','Castle cottage']:villageNames
+    for(const name of names){
+      const trace=site.parts.find((p:any)=>p.name===name)
+      const [part]=[trace].flatMap(modelParts)
+      const [a,b,c,d]=part.points.map(([x,z])=>new Vector3(west+x,200,north+z))
+      const section={...site,parts:[trace]}
+      const base=villageGeometry(section,grid).roofs.finish()
+      const finish=facadeGeometry(section,grid,site===castle?section:undefined)
+      // Check each roof alone so an overlapping neighbour cannot hide a gap.
+      for(let i=1;i<12;i++)for(let j=1;j<12;j++){
+        ray.ray.origin.copy(a).lerp(b,i/12).lerp(d.clone().lerp(c,i/12),j/12)
+        const h=ray.intersectObject(base)[0].point.y
+        assert(ray.intersectObject(finish).some(hit=>hit.point.y>h+.005&&hit.point.y<h+.25),
+          name+' at '+i+','+j)
+      }
+      for(const mesh of [base,finish]){
+        mesh.geometry.dispose()
+        mesh.material.dispose()
+      }
+    }
+  }
 })

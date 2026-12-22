@@ -1,3 +1,4 @@
+import type {Vector3} from 'three/webgpu'
 import type {Face} from './facades.ts'
 import type {Part} from './village.ts'
 
@@ -226,13 +227,77 @@ function coping(f:Face,rise:number){
   f.panel(m,h+rise-.08,.3,.32,.14,trim,.45)
 }
 
-// Leave the slopes to the village aerial texture in both viewing modes.
-export function churchRidge(f:Face,p:Part){
+// Follow the same skewed opening in both the structural and finished parapet.
+// The small turret needs a greater fraction of its width for the stonework.
+export function parapetInside(corners:Vector3[],stair:boolean){
+  const centre=corners[0].clone().lerp(corners[2],.5)
+  return corners.map(v=>v.clone().lerp(centre,stair ? .31 : .11))
+}
+
+function towerRoof(f:Face,p:Part,corners:Vector3[]){
+  const stair=p.name==='Tower stair'
+  const inner=parapetInside(corners,stair)
+  const [a,b,c,d]=inner
+  const centre=a.clone().lerp(c,.5)
+  const width=a.distanceTo(b)
+  const sheets=Math.ceil(width/.64)
+  // Two shallow falls from a central crown. Raised rolls run down the falls.
+  const deck=(u:number,v:number,h=0)=>a.clone().lerp(b,u).lerp(d.clone().lerp(c,u),v)
+    .setY(p.eave+.035+Math.min(v,1-v)*width*.031+h)
+  const lead=[0x777e86,0x727982,0x7d848c,0x767c85]
+  for(let i=0;i<sheets;i++){
+    const u=i/sheets,w=(i+1)/sheets
+    for(const v of [0,.5]){
+      const end=v+.5
+      f.batch.quad(deck(u,v),deck(u,end),deck(w,end),deck(w,v),lead[i%4])
+      if(!i)continue
+      for(const s of [-1,1]){
+        const x=u+s*.028/width
+        const left=Math.min(x,u),right=Math.max(x,u)
+        const low=s<0 ? 0 : .041,high=s<0 ? .041 : 0
+        f.batch.quad(deck(left,v,low),deck(left,end,low),deck(right,end,high),deck(right,v,high),0x8a9097)
+      }
+    }
+  }
+  // Lead upstands return against the stone. Each coping block spans the
+  // parapet, with a recessed mortar joint between neighbouring blocks.
+  for(let i=0;i<4;i++){
+    const j=(i+1)%4
+    const outer=(t:number,h:number)=>corners[i].clone().lerp(corners[j],t).setY(p.eave+h)
+    const inside=(t:number,h:number)=>inner[i].clone().lerp(inner[j],t).setY(p.eave+h)
+    const flashing=(t:number,h:number)=>inner[i].clone().lerp(inner[j],t).lerp(centre,.01).setY(p.eave+h)
+    f.batch.quad(flashing(0,.016),flashing(1,.016),flashing(1,.225),flashing(0,.225),0x646971)
+    f.batch.quad(flashing(0,.225),flashing(1,.225),inside(1,.23),inside(0,.23),0x92969a)
+    const length=corners[i].distanceTo(corners[j]),n=Math.ceil(length/.68)
+    for(let k=0;k<n;k++){
+      const l=k/n+.006/length,r=(k+1)/n-.006/length
+      const h=.68
+      f.batch.quad(outer(l,h),inside(l,h),inside(r,h),outer(r,h),[trim,ashlar,0xafa996][k%3])
+      f.batch.quad(inside(l,.65),inside(r,.65),inside(r,h),inside(l,h),shade)
+      f.batch.quad(outer(r,.65),outer(l,.65),outer(l,h),outer(r,h),trim)
+    }
+  }
+}
+
+export function churchRoof(f:Face,p:Part,corners:Vector3[]){
+  if(p.kind==='tower')return towerRoof(f,p,corners)
   if(!p.name.startsWith('St Helen')&&p.name!=='Vestry')return
   const y=f.height+p.rise
-  f.panel(f.length/2,y-.07,f.length,.15,.104,0x985943,.208)
+  // Half-round clay tiles with a raised collar over each joint.
   const n=Math.round(f.length/.48)
-  for(let j=0;j<n;j++)f.panel((j+.5)*f.length/n,y+.07,.24,.074,.072,0x935238,.144)
+  const tile=(l:number,r:number,radius:number,colour:number)=>{
+    const at=(x:number,i:number)=>f.at(x,y+.018+radius*Math.sin(i*Math.PI/8),radius*Math.cos(i*Math.PI/8))
+    for(let i=0;i<8;i++){
+      f.batch.quad(at(l,i),at(r,i),at(r,i+1),at(l,i+1),colour)
+      if(l===0)f.batch.tri(f.at(l,y+.018,0),at(l,i),at(l,i+1),colour)
+      if(r===f.length)f.batch.tri(f.at(r,y+.018,0),at(r,i+1),at(r,i),colour)
+    }
+  }
+  for(let j=0;j<n;j++){
+    const x=j*f.length/n
+    tile(x,(j+1)*f.length/n,.128,[0x96583f,0x90533e,0x995c46][j%3])
+    if(j)tile(x-.027,x+.027,.142,0xa1654b)
+  }
   if(p.name!=='Vestry')return
   f.panel(.24,y,.57,.48,.285,ashlar,.57)
   for(const s of [-1,1])for(const t of [-1,1])f.panel(.24+s*.18,y+.48,.115,.58,t*.18+.06,trim,.12)

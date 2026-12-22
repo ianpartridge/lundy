@@ -4,7 +4,7 @@ Choose **Façades** or **Massing** under Buildings to compare the same camera po
 
 ## Evidence and limits
 
-The 2023 overhead imagery supplies the roofs. The LiDAR provides ground and building elevations. Neither resolves vertical window and door layouts reliably. The façade mesh uses hand-placed architectural details. All dimensions and positions are approximate, including on the elevations described below.
+The 2023 overhead imagery supplied the roof traces. The LiDAR provides ground and building elevations. Neither resolves vertical window and door layouts reliably. The façade mesh uses hand-placed architectural details. All dimensions and positions are approximate, including on the elevations described below.
 
 | Elevation | Evidence used | Interpretation |
 | --- | --- | --- |
@@ -43,4 +43,4 @@ Directions follow the church axis. The west gable faces roughly northwest. The [
 
 The north wall has two nave windows between the tower and vestry, while the south has three. The west end has paired lancets, a rose and three narrow vents. The tower entrance has a gated arch, figure niche and clock in a diamond surround. The stair occupies part of the east belfry wall, leaving a single opening there.
 
-`src/buildings/church.ts` adjusts the roof traces for the lean-to porch, tower junction and raised stair in both viewing modes. The roof slopes use the village aerial imagery in both modes. The façade layer adds ridge tiles and stone copings. Turret height, opening dimensions, steps and mouldings are estimated from photographs. The niche carving, gargoyles, glass and tracery are simplified. The clock hands show a fixed illustrative time.
+`src/buildings/church.ts` adjusts the roof traces for the lean-to porch, tower junction and raised stair in both viewing modes. Both modes use untextured base roofs. The [restoration notes](https://sthelenslundy.co.uk/news/) describe slating during the 2017 works. Façades adds staggered slate courses to the nave, chancel, vestry and lean-to porch, with half-round clay ridges over the three gables. The two battlemented roofs have shallow falls, raised sheet joints, perimeter flashing and stone coping blocks. The lead finish, joint spacing, slate dimensions and ridge profiles are estimates. Turret height, opening dimensions, steps and mouldings are estimated from photographs. The niche carving, gargoyles, glass and tracery are simplified. The clock hands show a fixed illustrative time.

@@ -1,14 +1,12 @@
-"""Build roof atlas and massing controls from north-up SWCM crops and EA grids."""
+"""Fit traced building footprints to EA elevation grids."""
 import json
 from pathlib import Path
 import argparse
 import numpy as np
 import rasterio
-from PIL import Image
 
 OUT = Path('public/village')
 BOUNDS = (213600,143850,214100,144330)
-SIZE, PAD = 2048, 12
 
 
 def read_grid(path, bounds):
@@ -89,29 +87,11 @@ def build(raw):
                 col,row=q.astype(int).T
                 grade.append((ground[row,col].astype(float)-fitted['ground']).round(2).tolist())
             parts.append(dict(name=name,kind=kind,points=p.round(3).tolist(),grade=grade,**fitted))
-    with rasterio.open('data/raw/swcm2023/Lundy-2023.vrt') as f:
-        assert f.crs.to_epsg()==27700 and f.res==(.1,.1)
-        pixels=f.read([1,2,3],window=f.window(*BOUNDS)).transpose(1,2,0)
-    # Pack north-up rectangles. Keep the original 10 cm spacing on every roof.
-    atlas=np.zeros((SIZE,SIZE,3),np.uint8)
-    x=y=row=0
-    for part in sorted(parts,key=lambda p:-np.ptp(np.array(p['points'])[:,1])):
-        p=np.array(part['points'])*10
-        i,j=np.floor(p.min(0)).astype(int)
-        k,l=np.ceil(p.max(0)).astype(int)
-        width,height=int(k-i)+2*PAD,int(l-j)+2*PAD
-        if x+width>SIZE: x,y,row=0,y+row,0
-        assert y+height<=SIZE, 'Roof atlas overflow'
-        atlas[y:y+height,x:x+width]=pixels[j-PAD:l+PAD,i-PAD:k+PAD]
-        part['offset']=[int(x+PAD-i),int(y+PAD-j)]
-        row=max(row,height)
-        x+=width
     OUT.mkdir(exist_ok=True,parents=True)
-    Image.fromarray(atlas).save(OUT/'roofs.webp',quality=95)
     for part in parts:
         print(part['name'],part['samples'],round(part['observed']-part['ground'],1),
               round(part['eave']-part['ground'],1),part['rise'])
-    (OUT/'survey.json').write_text(json.dumps(dict(west=w,north=n,size=SIZE,parts=parts),indent=2)+'\n')
+    (OUT/'survey.json').write_text(json.dumps(dict(west=w,north=n,parts=parts),indent=2)+'\n')
 
 
 if __name__=='__main__':

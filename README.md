@@ -154,7 +154,7 @@ python tools/geoprocessing/aerial.py
 npm run build
 ```
 
-Open `data/raw/swcm2023/Lundy-2023.vrt` alongside its PNG blocks in a GIS. This is a georeferenced mosaic of the programme's 2023 map-service exports at 0.1 m spacing. The original survey archive and flight metadata are separate products. The downloader reuses completed blocks. The browser receives the derived tiles under `public/terrain/aerial` and roof atlases under `public/village` and `public/landmarks`.
+Open `data/raw/swcm2023/Lundy-2023.vrt` alongside its PNG blocks in a GIS. This is a georeferenced mosaic of the programme's 2023 map-service exports at 0.1 m spacing. The original survey archive and flight metadata are separate products. The downloader reuses completed blocks. The browser receives the derived tiles under `public/terrain/aerial`. Buildings use vertex-coloured roofs and generated stone in both viewing modes.
 
 To test production streaming, run `npx vite preview --port 4193` followed in another terminal by `node tools/inspect-aerial.mjs`. Use `--webgl` to exercise WebGL or `--failure` to simulate unavailable 10 cm tiles.
 

@@ -1,3 +1,4 @@
+import {stackFlashing} from './cottage-roofs.ts'
 import type {Face} from './facades.ts'
 import type {Part} from './village.ts'
 
@@ -64,7 +65,7 @@ export function hanmersWall(f:Face,p:Part,i:number){
 
 export function hanmersRoof(f:Face,p:Part){
   const h=f.height+p.rise,l=f.length,x=l*.72
-  f.panel(l/2,h-.08,l+.14,.14,.1,iron,.2)
+  stackFlashing(f,p,x,1.04,.81)
   // MNA102903 describes a brick axial stack. The two photographs show
   // different mortar contrast, with a thin cement cap below the pots.
   f.panel(x,h-.42,1.04,2.15,.385,0xb2a798,.77)

@@ -1,6 +1,6 @@
 # Millcombe and the timber cottages
 
-The view names below work with the viewer’s `?view=` parameter. This pass updates the façade mesh in `src/buildings/facades.ts`. The roof survey, aerial texture, terrain and massing mode are unchanged. The records describe different dates. Dimensions, colours, spacing and concealed openings remain estimates.
+The view names below work with the viewer’s `?view=` parameter. The roof footprints follow the original survey. Massing uses solid roof planes. Façades adds the detailed finishes described below. The records describe different dates. Dimensions, colours, spacing and concealed openings remain estimates.
 
 ## Millcombe House · `millcombe`
 
@@ -25,3 +25,13 @@ The view names below work with the viewer’s `?view=` parameter. This pass upda
 The [Lundy History Album, page 43](https://www.landmarktrust.org.uk/globalassets/3.-images-and-documents-to-keep/history-albums/lundy-history-album.pdf#page=43) describes the prefabricated timber blocks weathering grey. The [Landmark Trust](https://www.landmarktrust.org.uk/properties/quarters/) describes alterations to the sitting-room windows. Jill Tate’s photograph on the property page shows two wide three-light windows at the left end of the church-facing elevation, narrower pairs of casements, projecting sills and a pale downpipe. The model follows this spacing and varies the weathered boards. The 2023 aerial fixes the two drystone walls beside the approach path. Wall heights, the windows beyond the photograph, porch, rear openings and trim are estimates.
 
 The [National Trust survey of the Quarters](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA104649) links the [rear cottages and the angled eastern bays](buildings-core.md) to these timber buildings. The corner shares the main range’s 124.04 m eaves and 125.60 m ridge. This lowers its independently fitted eaves by 0.34 m and brings the ridge within 0.01 m of the observed peak. The source survey is unchanged. The roof courses and ridge caps approximate the recorded shingles.
+
+
+## Cottage roof finishes
+
+The [sheet and felt geometry](../src/buildings/cottage-roofs.ts) and [slate courses](../src/buildings/roofing.ts) cover nine surveyed parts, plus the Old School entrance porch. The materials interpret records and photographs from several dates. Sheet widths, lap spacing and flashing dimensions are estimates.
+
+- **St John’s** — Both the long shallow slope and the projecting granite section use lapped felt with folded edges. The felt finish is inferred from the low pitch and existing fascia treatment.
+- **Old School** — [MNA101213](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA101213) describes black corrugated iron and black ridge tiles. The model continues the corrugations over the kitchen and gabled entrance porch.
+- **Hanmers** — [MNA102903](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102903) describes corrugated sheets and a single-pitch extension with two clear panels. The model interprets the long inland survey section as the extension, giving it an estimated 0.57 m fall away from the steeper roof in both modes. The two light panels are opaque, tinted representations at the north end. The seaward roof retains the axial chimney, with added flashing.
+- **Stoneycroft** — [MNA100372](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA100372) describes a short south return and long north pitch on the rear extension. Both modes place the ridge 17% of the way across the extension, with a 0.24 m fall to the south. These dimensions are estimates. The main slope retains eight slate courses, a pale ridge and two distinct chimney stacks. The rear and east porch continue the slate finish by inference.

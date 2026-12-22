@@ -1,7 +1,6 @@
 import type {Face} from './facades.ts'
 
-// The aerial roof texture already captures the worn surface. Add only
-// the perimeter trim and the drainage on the low side of the yard.
+// Perimeter trim and drainage on the low side of the yard.
 export function officeWall(f:Face,i:number){
   const l=f.length,h=f.height,trim=0xc1c3be,metal=0x556163
   f.panel(l/2,h-.16,l+.14,.18,.116,metal,.13)

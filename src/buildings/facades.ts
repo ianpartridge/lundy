@@ -1,4 +1,8 @@
-import {quartersWall,quartersRoof} from './quarters-ranges.ts'
+import {corrugatedLeanTo,yardDeck} from './sheet-roofs.ts'
+import {cottageRoof,schoolPorch} from './cottage-roofs.ts'
+import {stationRoof} from './station-roofs.ts'
+import {pitchedRoof} from './roofing.ts'
+import {quartersWall,quartersFlue} from './quarters-ranges.ts'
 import {officeWall} from './yard-office.ts'
 import {flatsRoof,flatsWall} from './barn-flats.ts'
 import {serviceRange} from './millcombe-range.ts'
@@ -12,7 +16,7 @@ import {modelParts} from './parts.ts'
 import {radioRoof,radioWall} from './radio.ts'
 import {stJohns} from './st-johns.ts'
 import {shed,shedRidge,folly,roundhouseArc,rocketShed} from './outbuildings.ts'
-import {church,churchRidge} from './church.ts'
+import {church,churchRoof} from './church.ts'
 import {Detail} from './detail.ts'
 import {islandWall,islandRidge,beacon,type Site} from './landmarks.ts'
 import * as T from 'three/webgpu'
@@ -669,10 +673,9 @@ function cladElevation(f:Face,part:Part,i:number){
         f.panel(m+side*.56,.25,.1,2.25,1.16,trim,.07)
         const eave=f.at(m+side*.91,2.57,1.23),peak=f.at(m,3.16,1.23)
         const [p,q]=side<0?[eave,peak]:[peak,eave]
-        f.batch.quad(p,q,q.clone().addScaledVector(f.normal,-2.34),p.clone().addScaledVector(f.normal,-2.34),dark)
+        schoolPorch(f.batch,eave,peak,f.normal.clone().multiplyScalar(-2.34),side<0)
         f.batch.quad(p.clone().addScaledVector(up,-.12),q.clone().addScaledVector(up,-.12),q,p,trim)
       }
-      f.panel(m,3.12,.09,.08,1.24,dark,2.37)
       for(let j=0;j<5;j++)f.panel(m,-1.2,1.34,1.49-j*.175,1.45+j*.31,stone,.33)
       const foot=f.at(m-.63,-.28,2.45),head=f.at(m-.63,.26,1.36)
       for(const p of [foot,head]){
@@ -716,8 +719,11 @@ function cladElevation(f:Face,part:Part,i:number){
         f.at(c+2.7,f.height,.01),f.at(c-2.7,f.height,.01),0x878588)
     }
   }else if(name.startsWith('Lower road')){
+    const h=f.height
     boarding(f,part,i,false,true)
     if(name.endsWith('wing'))hanmersWall(f,part,i)
+    else if(i===0)f.panel(m,h,l,part.rise,.02,0x443a3f)
+    else if(i%2)f.batch.tri(f.at(0,h,.02),f.at(l,h,.02),f.at(i===1?l:0,h+part.rise,.02),0x443a3f)
   }else if(name.startsWith('Long range')){
     boarding(f,part,i)
     if(name==='Long range'&&i===2){
@@ -867,8 +873,7 @@ function decorate(f:Face,part:Part,i:number,reverse:boolean){
   }
 }
 
-// Cover baked aerial shadows where the model adds its own stacks. Follow
-// the same roof triangles as massing, with courses parallel to the eaves.
+// Follow the massing triangles with courses parallel to the eaves.
 function roofCourses(batch:Detail,part:Part,corners:V[],hip:boolean){
   const [a,b,c,d]=corners.map(v=>v.clone().setY(part.eave+.035))
   const start=a.clone().lerp(d,.5),end=b.clone().lerp(c,.5)
@@ -876,7 +881,6 @@ function roofCourses(batch:Detail,part:Part,corners:V[],hip:boolean){
   const p=start.clone().lerp(end,t).setY(a.y+part.rise)
   const q=end.clone().lerp(start,t).setY(b.y+part.rise)
   const tones=part.name.startsWith('Eastern house ')?[0x8d949c,0x9299a0]:
-    part.name==='Lower road wing'?[0x887b74,0x827571,0x90837d]:
     part.name==='Barn'?[0x656468,0x6e6c70,0x68676b]:[0x686d7b,0x737986,0x70737f]
   const rows=Math.ceil(a.distanceTo(p)/.18)
   function slope(u:V,v:V,w:V,x:V){
@@ -925,19 +929,29 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
       else decorate(f,part,i,reverse)
     }
     const ridge=new Face(batch,a.clone().lerp(d,.5),b.clone().lerp(c,.5),part.eave-part.ground)
-    if(site){islandRidge(ridge,part);continue}
-    if(['Bend store','Barn','Old House','Tavern','Tavern wing','East cottages','Lower road wing'].includes(part.name)||part.name.startsWith('Eastern house ')){
+    if(site?.site==='castle'||part.name.startsWith('West yard ')){
+      corrugatedLeanTo(batch,part,corners)
+    }
+    if(part.name==='Yard office'||part.name==='Yard store')yardDeck(batch,part,corners)
+    if(site){
+      if(site.light)stationRoof(batch,part,corners)
+      if(site.site==='stoney')pitchedRoof(batch,part,corners)
+      islandRidge(ridge,part)
+      continue
+    }
+    if(['Bend store','Barn','Old House','East cottages'].includes(part.name)||part.name.startsWith('Eastern house ')){
       roofCourses(batch,part,corners,part.kind==='hip')
     }
-    if(part.name==='Rear cottages'||part.name==='Range corner')quartersRoof(ridge,part,corners)
+    pitchedRoof(batch,part,corners)
+    cottageRoof(batch,part,corners)
+    if(part.name==='Rear cottages'||part.name==='Range corner')quartersFlue(ridge,part)
     if(part.name.startsWith('Woodland '))brambleRoof(batch,part,corners)
     if(part.name==='Barn link'||part.name==='Barn flats')flatsRoof(ridge,part,corners)
     if(part.name==='West hall')blackShedRoof(ridge,corners,part.rise)
-    churchRidge(ridge,part)
+    churchRoof(ridge,part,corners)
     shedRidge(ridge,part,corners)
     const h=ridge.height+part.rise
     if(part.name==='Bend store')ridge.panel(ridge.length/2,h-.072,ridge.length,.168,.115,0x302f32,.23)
-    if(part.name==='Lane cottage')ridge.panel(ridge.length/2,h-.04,ridge.length+.1,.1,.08,dark,.16)
     if(part.name==='Tavern wing'){
       graniteStack(ridge,.47,h,.89,.92)
       ridge.panel(.47,h+1.1,.28,.37,.14,0x894e3a,.28)
@@ -969,7 +983,6 @@ export function facadeGeometry(survey:Survey,grid:Grid,site?:Site){
       }
       courtWall(new Face(batch,d,d.clone().addScaledVector(a.clone().sub(b).normalize(),2.34),0),true)
     }
-    if(part.name==='Tavern'||part.name==='Tavern wing')ridge.panel(ridge.length/2,h-.04,ridge.length,.12,.09,0x885540,.18)
   }
   if(site?.light)beacon(batch,grid,site.light,site.site==='old',true)
   return batch.finish()

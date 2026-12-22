@@ -1,9 +1,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {Box3,Mesh,Texture,Vector3} from 'three/webgpu'
+import {Box3,Mesh,Raycaster,Texture,Vector3} from 'three/webgpu'
 import {buildingSite,villageGeometry} from '../src/buildings/village.ts'
 import type {Site} from '../src/buildings/landmarks.ts'
+import {facadeGeometry} from '../src/buildings/facades.ts'
 import {local} from '../src/terrain/grid.ts'
 
 const json=(name:string)=>JSON.parse(readFileSync(name,'utf8'))
@@ -18,7 +19,7 @@ test('viewpoint names and direct links are unique',()=>{
   assert.equal(new Set(views.map(v=>v.name)).size,views.length)
 })
 
-test('each traced site has a distinct viewpoint and every roof fits the atlas',()=>{
+test('each traced site has a distinct viewpoint and valid roof geometry',()=>{
   const controls=json('config/landmarks/roofs.json')
   assert.deepEqual(controls.map(c=>c.site),sites.map(s=>s.site))
   for(const s of sites){
@@ -31,18 +32,18 @@ test('each traced site has a distinct viewpoint and every roof fits the atlas',(
       assert(p.grade?.length===4 && p.grade.flat().every(Number.isFinite),p.name)
     }
     const {roofs}=villageGeometry(s,grid)
-    assert(roofs.uvs.every(u=>u>0&&u<1))
-    for(let i=0;i<roofs.positions.length;i+=9){
-      const [a,b,c]=[0,3,6].map(j=>new Vector3().fromArray(roofs.positions,i+j))
+    assert.equal(roofs.rgb.length,roofs.xyz.length)
+    for(let i=0;i<roofs.xyz.length;i+=9){
+      const [a,b,c]=[0,3,6].map(j=>new Vector3().fromArray(roofs.xyz,i+j))
       assert(b.sub(a).cross(c.sub(a)).y>0,s.site)
     }
   }
 })
 
 test('landmark geometry is finite, including roofless ruins, and tower clearance survives massing mode',()=>{
-  const stone=new Texture(),map=new Texture()
+  const stone=new Texture()
   for(const site of sites){
-    const {group,facades,clearance}=buildingSite(site,grid,map,stone,site)
+    const {group,facades,clearance}=buildingSite(site,grid,stone,site)
     const bounds=new Box3().setFromObject(group)
     assert(!bounds.isEmpty(),site.site)
     assert((site.site==='landing'?bounds.min.y===-6:bounds.min.y>0) && bounds.max.y<180,site.site)
@@ -70,12 +71,12 @@ test('landmark geometry is finite, including roofless ruins, and tower clearance
     assert.equal(clearance(bounds.max.x+10,bounds.max.z+10),0)
     group.traverse(mesh=>{if(mesh instanceof Mesh){mesh.geometry.dispose();mesh.material.dispose()}})
   }
-  stone.dispose();map.dispose()
+  stone.dispose()
 })
 
 test('Battery retains open rooms, vaulted magazine and raised central chimney',()=>{
   const site=sites.find(s=>s.site==='fog')!
-  const {clearance}=buildingSite(site,grid,new Texture(),new Texture(),site)
+  const {clearance}=buildingSite(site,grid,new Texture(),site)
   const height=(e:number,s:number)=>clearance(...local(grid,site.west+e,site.north-s))
   const within=(y:number,lo:number,hi:number)=>assert(y>=lo&&y<=hi,`${y} outside ${lo}–${hi}`)
   within(height(26.9,51.2),46,47) // gun room floor
@@ -87,7 +88,7 @@ test('Battery retains open rooms, vaulted magazine and raised central chimney',(
 
 test('Tibbetts keeps its wider north end, central stack and open east path in massing mode',()=>{
   const site=sites.find(s=>s.site==='tibbetts')!
-  const {clearance,facades}=buildingSite(site,grid,new Texture(),new Texture(),site)
+  const {clearance,facades}=buildingSite(site,grid,new Texture(),site)
   facades.visible=false
   const height=(e:number,s:number)=>clearance(...local(grid,site.west+e,site.north-s))
   for(const [e,s] of [[20.3,18.1],[26,19.4]])assert(height(e,s)>139)
@@ -99,7 +100,7 @@ test('Tibbetts keeps its wider north end, central stack and open east path in ma
 
 test('Oldenburg follows the tide while the jetty stays fixed',()=>{
   const landing=sites.find(s=>s.site==='landing')!
-  const {group,setLevel,clearance}=buildingSite(landing,grid,new Texture(),new Texture(),landing)
+  const {group,setLevel,clearance}=buildingSite(landing,grid,new Texture(),landing)
   const hull=group.getObjectByName('MS Oldenburg')!
   const centre=local(grid,214502,143809)
   const deck=clearance(...centre)
@@ -115,7 +116,7 @@ test('Oldenburg follows the tide while the jetty stays fixed',()=>{
 test('quarry ruins retain the northwest hospital door, southern privy and collapsed centre of the cottages',()=>{
   function probe(name:string){
     const site=sites.find(s=>s.site===name)!
-    const {clearance}=buildingSite(site,grid,new Texture(),new Texture(),site)
+    const {clearance}=buildingSite(site,grid,new Texture(),site)
     return (e:number,s:number)=>clearance(...local(grid,site.west+e,site.north-s))
   }
   const hospital=probe('hospital')
@@ -133,7 +134,7 @@ test('Stoneycroft slate ridge tracks the revised gable and retains the surveyed 
   const site=sites.find(s=>s.site==='stoney')!
   const part=site.parts.find(p=>p.name==='Stoneycroft')!
   const {roofs}=villageGeometry(site,grid)
-  const heights=roofs.positions.filter((_,i)=>i%3===1)
+  const heights=roofs.xyz.filter((_,i)=>i%3===1)
   assert(Math.abs(Math.max(...heights)-part.eave-1.55)<.001)
   assert(heights.includes(part.eave))
 })
@@ -143,7 +144,7 @@ test('North lantern has a dome while South retains a flat platform beside its ve
     const site=sites.find(s=>s.site===name)!
     const {e,n,h,ground}=site.light!
     const [x,z]=local(grid,e,n)
-    const {group,clearance}=buildingSite(site,grid,new Texture(),new Texture(),site)
+    const {group,clearance}=buildingSite(site,grid,new Texture(),site)
     const inner=clearance(x+1,z),outer=clearance(x+1.93,z)
     assert(inner>ground+h-3 && outer>ground+h-3)
     if(name==='north')assert(inner-outer>.3)
@@ -155,11 +156,37 @@ test('North lantern has a dome while South retains a flat platform beside its ve
 test('Timekeeper’s Hut roof falls towards the east window',()=>{
   const site=sites.find(s=>s.site==='timehut')!
   const {roofs}=villageGeometry(site,grid)
-  const xs=roofs.positions.filter((_,i)=>i%3===0)
+  const xs=roofs.xyz.filter((_,i)=>i%3===0)
   const mid=(Math.min(...xs)+Math.max(...xs))/2
   const part=site.parts[0]
-  for(let i=0;i<roofs.positions.length;i+=3){
-    const height=part.eave+(roofs.positions[i]<mid?part.rise:0)
-    assert(Math.abs(roofs.positions[i+1]-height)<.001)
+  for(let i=0;i<roofs.xyz.length;i+=3){
+    const height=part.eave+(roofs.xyz[i]<mid?part.rise:0)
+    assert(Math.abs(roofs.xyz[i+1]-height)<.001)
+  }
+})
+
+test('each light station roof covers its own surveyed deck, ramp or pitches',()=>{
+  const ray=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+  for(const id of ['north','south','old']){
+    const site=sites.find(s=>s.site===id)!
+    const [west,north]=local(grid,site.west,site.north)
+    for(const part of site.parts){
+      const section={...site,parts:[part]}
+      const base=villageGeometry(section,grid).roofs.finish()
+      const finish=facadeGeometry(section,grid,section)
+      const [a,b,c,d]=part.points.map(([x,z])=>new Vector3(west+x,200,north+z))
+      // Include the hip and both sides of the reversed North link. Allow
+      // higher hits on equipment, but require a continuous surface beneath.
+      for(const u of [.09,.28,.54,.79,.93])for(const v of [.12,.36,.63,.89]){
+        ray.ray.origin.copy(a).lerp(b,u).lerp(d.clone().lerp(c,u),v)
+        const h=ray.intersectObject(base)[0].point.y
+        assert(ray.intersectObject(finish).some(({point})=>point.y>h+.01&&point.y<h+.3),
+          part.name+' at '+u+','+v)
+      }
+      for(const mesh of [base,finish]){
+        mesh.geometry.dispose()
+        mesh.material.dispose()
+      }
+    }
   }
 })

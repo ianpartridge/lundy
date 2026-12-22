@@ -9,7 +9,7 @@ import {local} from '../src/terrain/grid.ts'
 const json=(path:string)=>JSON.parse(readFileSync(path,'utf8'))
 const grid=json('public/terrain/manifest.json')
 const castle:Site=json('public/landmarks/survey.json').find((s:Site)=>s.site==='castle')
-const {group,clearance,facades}=buildingSite(castle,grid,new Texture(),new Texture(),castle)
+const {group,clearance,facades}=buildingSite(castle,grid,new Texture(),castle)
 const east=castle.parts.find(p=>p.name==='Keep east')!
 const [a,b,c,d]=east.points.map(([e,s])=>{
   const [x,z]=local(grid,castle.west+e,castle.north-s)

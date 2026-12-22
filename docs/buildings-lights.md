@@ -2,6 +2,20 @@
 
 The 2023 aerial mosaic in `data/raw/swcm2023/Lundy-2023.vrt` supplies plan evidence. The comments below distinguish visible roof forms and documented features from approximate elevations. All details share the existing vertex-colour batches. The surveyed footprints and tower heights remain in use. The clearance model follows the revised roof and lantern profiles, so small projecting details such as the north curved bay are visual only.
 
+## Roof finishes
+
+All 14 roof sections have untextured structural surfaces in Massing mode. In Façades mode, [station roof geometry](../src/buildings/station-roofs.ts) adds the following finishes. The plan and height controls are unchanged.
+
+| Station | Sections | Modelled finish |
+|---|---|---|
+| North | Keepers’ block, porch, link and engine house | Grey sheets with raised laps, perimeter flashing and white parapet caps. A separate pale upper deck follows the raised engine platform. |
+| South | Keepers’ block, porch, link, engine house and detached store | Shallow falls and lapped sheets behind the parapets. Both station links follow the surveyed ramp up to the accommodation. The engine roof retains the two raised panels. |
+| South | Detached shelter | Standing seams, folded ridge, fascia and gutters. |
+| Old | Keepers’ house | Diminishing courses of rag slate with rounded lead rolls along the ridge and both hips, as described in [Historic England 1326646](https://historicengland.org.uk/listing/the-list/list-entry/1326646). |
+| Old | Passage and two stores | A low sheeted passage roof with perimeter flashing and standing seams on both gabled stores. |
+
+The North and South listings below document the flat roofs and parapets. Sheet materials, colours, lap spacing, drainage falls, outbuilding finishes and individual slate sizes are estimates. The [pitched roof builder](../src/buildings/roofing.ts) supplies the shelter and store roofs.
+
 ## North Light
 
 [Historic England 1277976](https://historicengland.org.uk/listing/the-list/list-entry/1277976) describes a south-facing arms tablet, strong mouldings below the gallery and a curved bay on the seaward engine house. The model puts the tablet above the covered link and moves the conflicting stair window east. The relief is schematic. The engine roof in the mosaic around SS 13058 48143 shows the arc just east of the centre of the north edge. The wider lower apron is outside the roof model. The elevated keepers’ block and south porch retain the stepped flat roof trim. The link now carries projecting trim up the ramp. [Colin Park’s August 2024 view](https://www.geograph.org.uk/photo/7937415) shows three sashes on the eastern accommodation wall, two gateposts, a descending wall and an engine-room double door. The raised engine deck includes a dark circular cover, two smaller vents and a rectangular fitting visible from above. The [lantern detail](../output/buildings-review/north-lantern.jpg) shows the domed roof, ladder cage and upper guard. The pale diagonal is modelled as a surface marking from the photograph. The deck levels, vent heights and courtyard wall profile are estimates.

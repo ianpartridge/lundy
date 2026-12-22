@@ -49,7 +49,7 @@ export function squareWall(f:Face,i:number){
 export function squareRoof(f:Face,p:Part,corners:Vector3[]){
   const top=corners[0].clone().lerp(corners[3],.5)
     .lerp(corners[1].clone().lerp(corners[2],.5),.5).setY(p.eave+p.rise+.056)
-  const slate=[0x878b94,0x777986,0x93969e,0x757b87,0x858996]
+  const slate=[0x828690,0x777986,0x878b94,0x757b87,0x818593]
   for(let i=0;i<4;i++){
     const a=corners[(i+1)%4].clone().setY(p.eave+.056)
     const b=corners[i].clone().setY(p.eave+.056)
@@ -58,15 +58,20 @@ export function squareRoof(f:Face,p:Part,corners:Vector3[]){
       const u=a.clone().lerp(top,(j+1)/24),v=b.clone().lerp(top,(j+1)/24)
       const count=24-j
       for(let k=0;k<count;k++){
-        const tint=slate[(i*3+j*7+k*13+Math.floor(k/3))%5]
+        const hash=Math.imul(k+1,73856093)^Math.imul(j+1,19349663)^Math.imul(i+1,83492791)
+        const tint=slate[(hash>>>0)%slate.length]
         const first=l.clone().lerp(r,k/count),last=l.clone().lerp(r,(k+1)/count)
-        const tip=u.clone().lerp(v,(k+1)/count)
+        // Match the next row's count so the two rows share every vertex.
+        // The last row closes at the single apex beneath the stack.
+        const tip=count===1?top:u.clone().lerp(v,k/(count-1))
         f.batch.tri(first,last,tip,tint)
-        if(j<23)f.batch.tri(first,tip,u.clone().lerp(v,k/count),tint)
+        if(k+1<count)f.batch.tri(last,u.clone().lerp(v,(k+1)/(count-1)),tip,tint)
       }
     }
     const offset=b.clone().sub(a).normalize().multiplyScalar(.066)
-    f.batch.quad(a.clone().sub(offset),a.clone().add(offset),top.clone().add(offset),top.clone().sub(offset),0xadb0b2)
+    const start=a.clone().setY(a.y+.055),end=top.clone().setY(top.y+.055)
+    f.batch.quad(a.clone().sub(offset),start,end,top.clone().sub(offset),0x92989b)
+    f.batch.quad(start,a.clone().add(offset),top.clone().add(offset),end,0xadb0b2)
   }
   const m=f.length/2,h=f.height+p.rise
   f.panel(m,h-.71,.91,1.36,.455,0x77756d,.91)

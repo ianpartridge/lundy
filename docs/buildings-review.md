@@ -78,7 +78,7 @@ The [shore building engineer](https://www.johngrimes.co.uk/case-studies/lundy-is
 | Upper east shed and extensions | The [revised shed](../output/buildings-review/upper-east.jpg) has four large vents and two smaller fittings positioned from the 2023 aerial. Two paths meet the west wall. Each extension has a central ridge matching its surveyed peak. Cladding, doors and vent heights are estimates. |
 | Upper west shed | The [east boundary](../output/buildings-review/upper-west.jpg) leaves a narrow passage. The roof is uninterrupted and a small projection extends south. Wall heights, sheet spacing and access are inferred. |
 | Paddock shed | Three dark panels cross the [rust-red roof](../output/buildings-review/paddock.jpg). The shallow rise follows the 18 cm difference between peak and eaves. Timber cladding, panel construction and west doors are inferred. |
-| Yard office | The [yard elevation](../output/buildings-review/yard-office.jpg) retains the photographed flat roof surface. Flashing, rainwater pipes, divided windows and the stepped entrance are inferred from the slope and yard orientation. |
+| Yard office | The [yard elevation](../output/buildings-review/yard-office.jpg) now has a lapped sheet roof. Flashing, rainwater pipes, divided windows and the stepped entrance are inferred from the slope and yard orientation. |
 | Yard west and east | The [paired roofs](../output/buildings-review/yard-pair.jpg) have a warm ridge on the west and a pale ridge on the lower eastern roof. The dark feature at the north end is modelled as a vent. Window positions, stone verges and door fittings are estimates. |
 | Yard hut and store | The [hut and store](../output/buildings-review/yard-hut.jpg) have different roof profiles. The hut has a central ridge at the observed peak, a dark patch to the south and a red enclosure on the north side. The store retains the mottled aerial texture. The flue, access and wall materials are inferred. |
 | Garden shed | The [rust-red flat roof](../output/buildings-review/garden-shed.jpg) has a pale perimeter. The boards, paired door and guttering are estimates. |
@@ -90,3 +90,10 @@ No independent elevation survey was located for the modern sheds and minor yard 
 ## Verification
 
 Run `npm test`, `.venv/bin/python -m unittest discover -s tests` and `npm run build`. The tests cover the two revised roof profiles, the hospital breach, door and privy, and the central gap at Quarter Wall. Use the [existing inspection script](village-stage-2.md#maintenance) with a fresh PREVIEWS directory to keep the baseline images. The close views use temporary camera positions.
+
+
+### Castle and outbuilding roofs
+
+The three courtyard ranges use corrugated geometry following their surveyed slopes. [Historic England 1104957](https://historicengland.org.uk/listing/the-list/list-entry/1104957) describes corrugated metal inside the walls. The [National Trust South Keep inventory](https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA102588) describes corrugated asbestos and lead flashing. The model represents the corrugated profile common to both accounts. Sheet colour, overlap spacing, gutter dimensions and the flashing at each junction are estimates. The former cable hut retains its three rooflights and flue over lighter corrugated sheets.
+
+The west yard lean-to and return have darker corrugations. The yard office and store use lapped roofing with shallow drainage falls and metal edge trim. Slate is inferred for the Rocket Shed and Government House porch. Square Cottage now has a single apex in both modes, with staggered courses and raised hip rolls in Façades. The Millcombe service range follows the two measured triangles beneath its stepped slate roof.

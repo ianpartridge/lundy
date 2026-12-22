@@ -62,8 +62,7 @@ export function hutWall(f:Face,p:Part,i:number,_reverse:boolean){
 
 export function hutRoof(f:Face,p:Part,corners:Vector3[]){
   if(!matches(p))return false
-  // Keep the photographic texture of the flat store, including its
-  // uneven mottling. Its perimeter flashing is modelled on the walls.
+  // The flat store has perimeter flashing modelled on the walls.
   if(p.name===store)return true
   const [a,b,c,d]=corners
   const at=(u:number,v:number,lift:number)=>a.clone().lerp(b,u)

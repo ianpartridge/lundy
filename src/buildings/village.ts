@@ -1,3 +1,5 @@
+import {stoneyRear} from './cottage-roofs.ts'
+import {parapetInside} from './church.ts'
 import {modelParts} from './parts.ts'
 import {roundhouseArc} from './outbuildings.ts'
 import {tibbetts} from './tibbetts.ts'
@@ -12,10 +14,10 @@ import {facadeGeometry} from './facades.ts'
 export type Part={
   grade?:number[][]
   name:string;kind:'gable'|'hip'|'lean'|'flat'|'tower'|'bay'
-  points:[number,number][];offset:[number,number]
+  points:[number,number][]
   bottom:number;observed?:number;eave:number;rise:number;ground:number
 }
-export type Survey={west:number;north:number;size:number;parts:Part[]}
+export type Survey={west:number;north:number;parts:Part[]}
 type V=T.Vector3
 const between=(a:V,b:V,t=.5)=>a.clone().lerp(b,t)
 
@@ -74,25 +76,32 @@ class Batch{
   }
 }
 
+// Continuous backing beneath the detailed cladding, also visible in Massing.
+function roofColour(p:Part){
+  if(p.kind==='tower')return 0x898681
+  if(p.name.startsWith('Long range')||p.name==='Range corner'||p.name==='Rear cottages')return 0x828592
+  if(p.name==='Tavern rear'||p.name==='Tavern annex')return 0x777d7e
+  if(p.kind==='flat')return 0x737576
+  if(p.name.startsWith('Keep '))return 0x797673
+  return p.kind==='lean'?0x686d70:0x606572
+}
+
 export function villageGeometry(survey:Survey,grid:Grid){
-  const roofs=new Batch(),walls=new Batch()
+  const roofs=new Detail(),walls=new Batch()
   const [west,top]=local(grid,survey.west,survey.north)
   for(const part of survey.parts.flatMap(modelParts)){
-    const {eave,rise,bottom,offset}=part
+    const {eave,rise,bottom}=part
     // The bank behind Millcombe carries the high edge of a single pitch.
     const kind=part.name==='Eastern bank range'?'lean':part.kind
     const corners=part.points.map(([x,z])=>new T.Vector3(west+x,eave,top+z))
     const centre=corners.reduce((sum,p)=>sum.add(p),new T.Vector3()).multiplyScalar(.25)
     const [a,b,c,d]=corners
-    // Keep photographic UVs in plan even on sloping roof triangles.
+    const tint=roofColour(part)
     function roof(p:V,q:V,r:V){
       const normal=q.clone().sub(p).cross(r.clone().sub(p))
       if(Math.abs(normal.y)<1e-7)return
-      for(const v of normal.y>0?[p,q,r]:[p,r,q]){
-        // Sample just inside the roof edge to limit colour bleed from the ground.
-        const sample=between(v,centre,Math.min(.05,.22/Math.max(.01,v.distanceTo(centre))))
-        roofs.add(v,((sample.x-west)*10+offset[0])/survey.size,1-((sample.z-top)*10+offset[1])/survey.size)
-      }
+      if(normal.y>0)roofs.tri(p,q,r,tint)
+      else roofs.tri(p,r,q,tint)
     }
     function quad(p:V,q:V,r:V,s:V){roof(p,q,r);roof(p,r,s)}
     const reverse=(b.x-a.x)*(d.z-a.z)-(d.x-a.x)*(b.z-a.z)<0
@@ -114,7 +123,11 @@ export function villageGeometry(survey:Survey,grid:Grid){
     function perimeter(path:V[],floor=bottom){
       path.forEach((p,i)=>wall(p,path[(i+1)%path.length],floor))
     }
-    if(kind==='bay'){
+    if(part.name==='Stoneycroft rear'){
+      const {a,b,c,d,l,r}=stoneyRear(part,corners)
+      quad(a,b,r,l);quad(c,d,l,r)
+      perimeter([a,b,r,c,d,l])
+    }else if(kind==='bay'){
       const {centre,arc}=roundhouseArc(corners)
       // The original flat fit averaged the conical roundhouse into one plane.
       const peak=centre.clone().setY(part.observed??eave)
@@ -122,7 +135,8 @@ export function villageGeometry(survey:Survey,grid:Grid){
       perimeter(arc.reverse())
     }else if(kind==='gable'||kind==='hip'){
       const left=between(a,d),right=between(b,c)
-      const inset=kind==='hip'?Math.min(.5,a.distanceTo(d)/2/left.distanceTo(right)):0
+      // Square Cottage has a single apex beneath the central stack.
+      const inset=part.name==='Square Cottage' ? .5 : kind==='hip'?Math.min(.5,a.distanceTo(d)/2/left.distanceTo(right)):0
       const p=between(left,right,inset).setY(eave+rise)
       const q=between(right,left,part.name==='Old keepers' ? .29 : inset).setY(eave+rise)
       quad(a,b,q,p);quad(c,d,p,q)
@@ -158,7 +172,7 @@ export function villageGeometry(survey:Survey,grid:Grid){
       if(kind==='tower'){
         // Narrow raised parapet around the flat tower roof.
         const outer=[a,b,c,d].map(v=>v.clone().setY(eave+.65))
-        const inner=outer.map(v=>between(v,between(outer[0],outer[2]),.11))
+        const inner=parapetInside(outer,part.name==='Tower stair')
         perimeter(outer,eave);perimeter([...inner].reverse(),eave)
         outer.forEach((p,i)=>{
           const j=(i+1)%4
@@ -170,7 +184,7 @@ export function villageGeometry(survey:Survey,grid:Grid){
   return {roofs,walls}
 }
 
-export function buildingSite(survey:Survey,grid:Grid,map:T.Texture,stone:T.Texture,site?:Site){
+export function buildingSite(survey:Survey,grid:Grid,stone:T.Texture,site?:Site){
   const group=new T.Group(),facades=new T.Group(),solid=new T.Group()
   group.add(solid,facades)
   if(site?.site==='tibbetts'){
@@ -179,7 +193,7 @@ export function buildingSite(survey:Survey,grid:Grid,map:T.Texture,stone:T.Textu
     facades.add(cottage.details)
   }else if(survey.parts.length){
     const {roofs,walls}=villageGeometry(survey,grid)
-    solid.add(roofs.mesh(map),walls.mesh(stone))
+    solid.add(roofs.finish(),walls.mesh(stone))
     facades.add(facadeGeometry(survey,grid,site))
   }
   if(site&&(site.ruins||site.site==='castle'))solid.add(masonry(grid,site,stone,facades))
@@ -207,17 +221,14 @@ export function buildingSite(survey:Survey,grid:Grid,map:T.Texture,stone:T.Textu
 
 export async function loadBuildings(grid:Grid){
   async function assets<S>(folder:string){
-    const [response,map]=await Promise.all([
-      fetch('./'+folder+'/survey.json'),new T.TextureLoader().loadAsync('./'+folder+'/roofs.webp')
-    ])
+    const response=await fetch('./'+folder+'/survey.json')
     if(!response.ok)throw Error(folder+' survey unavailable')
-    map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
-    return {survey:await response.json() as S,map}
+    return await response.json() as S
   }
   const [village,island]=await Promise.all([assets<Survey>('village'),assets<Site[]>('landmarks')])
   const stone=granite()
-  const sites=[buildingSite(village.survey,grid,village.map,stone),
-    ...island.survey.map(site=>buildingSite(site,grid,island.map,stone,site))]
+  const sites=[buildingSite(village,grid,stone),
+    ...island.map(site=>buildingSite(site,grid,stone,site))]
   const group=new T.Group()
   group.add(...sites.map(s=>s.group))
   function clearance(x:number,z:number){
@@ -226,6 +237,6 @@ export async function loadBuildings(grid:Grid){
   function showFacades(value:boolean){
     for(const site of sites)site.facades.visible=value
   }
-  const count=village.survey.parts.length+island.survey.reduce((n,s)=>n+s.parts.length+(s.light?1:0)+(s.ruins?.length??0),0)
+  const count=village.parts.length+island.reduce((n,s)=>n+s.parts.length+(s.light?1:0)+(s.ruins?.length??0),0)
   return {group,showFacades,clearance,count,setLevel:sites.find(s=>s.setLevel)?.setLevel}
 }

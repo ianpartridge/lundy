@@ -138,7 +138,7 @@ export function roundhouseArc([a,b,c,d]:Vector3[]){
 }
 
 // The Rocket Shed museum faces south across the lane. Survey name retained
-// so the stone base mesh and aerial roof still share the survey footprint.
+// so the roof and walls share the survey footprint.
 export function rocketShed(f:Face,p:Part,i:number){
   const l=f.length,m=l/2,h=f.height,plaster=0xf3eed7,white=0xeeeef0,blue=0xa1b6d3
   f.panel(m,-.9,l+.036,h+.9,.022,plaster)

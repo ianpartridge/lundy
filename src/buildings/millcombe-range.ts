@@ -14,21 +14,27 @@ export function serviceRange(f:Face,p:Part,i:number){
     }
   }
   if(i!==2)return
-  const [a,b,,d]=p.points
+  const [a,b,c,d]=p.points
   const at=(u:number,t:number,y:number)=>{
     const v=f.at(l*u,h+p.rise*t+y,0)
-    v.x+=(a[0]+(b[0]-a[0])*u-d[0]-l*u*f.dir.x)*t
-    v.z+=(a[1]+(b[1]-a[1])*u-d[1]-l*u*f.dir.z)*t
+    // Match the A–C diagonal where the bank widens at the north end.
+    const skew=Math.max(0,u+t-1)
+    v.x+=(a[0]-d[0])*t+(b[0]-a[0]-c[0]+d[0])*skew
+    v.z+=(a[1]-d[1])*t+(b[1]-a[1]-c[1]+d[1])*skew
     return v
   }
   const tones=[0x717987,0x81858f,0x747c87,0x797f89,0x888990]
   for(let j=0;j<21;j++){
     const rear=j>=18
     const first=rear ? .31 : 0,last=rear ? .68 : 1,count=rear?17:45
-    for(let k=0;k<count;k++){
-      const u=first+(last-first)*k/count,v=first+(last-first)*(k+1)/count
+    for(let k=0;k<count+j%2;k++){
+      const step=(last-first)/count
+      const u=Math.max(first,first+(k-j%2*.5)*step)
+      const v=Math.min(last,first+(k+1-j%2*.5)*step)
       const s=(j-1)/17,t=j/17
-      f.batch.quad(at(u,s,.068),at(v,s,.068),at(v,t,.045),at(u,t,.045),tones[(j*7+k*3+j*k)%5])
+      const hash=Math.imul(k+1,73856093)^Math.imul(j+1,19349663)
+      f.batch.quad(at(u,s,.068),at(v,s,.068),at(v,t,.045),at(u,t,.045),tones[(hash>>>0)%tones.length])
+      f.batch.quad(at(u,s,.045),at(v,s,.045),at(v,s,.068),at(u,s,.068),iron)
     }
   }
   // Lead roll steps back around three additional courses at the centre.

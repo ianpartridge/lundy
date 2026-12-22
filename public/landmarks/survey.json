@@ -3,7 +3,6 @@
     "site": "north",
     "west": 213030,
     "north": 148160,
-    "size": 1024,
     "parts": [
       {
         "name": "North engine",
@@ -89,11 +88,7 @@
         "observed": 49.91,
         "bottom": 43.1,
         "eave": 49.65,
-        "rise": 0.0,
-        "offset": [
-          42,
-          68
-        ]
+        "rise": 0.0
       },
       {
         "name": "North link",
@@ -178,11 +173,7 @@
         "observed": 61.03,
         "bottom": 43.54,
         "eave": 50.15,
-        "rise": 1.19,
-        "offset": [
-          -73,
-          -226
-        ]
+        "rise": 1.19
       },
       {
         "name": "North keepers",
@@ -274,11 +265,7 @@
         "observed": 52.4,
         "bottom": 45.83,
         "eave": 52.35,
-        "rise": 0.0,
-        "offset": [
-          133,
-          -390
-        ]
+        "rise": 0.0
       },
       {
         "name": "North porch",
@@ -332,11 +319,7 @@
         "observed": 52.13,
         "bottom": 46.46,
         "eave": 52.35,
-        "rise": 0.0,
-        "offset": [
-          -202,
-          -44
-        ]
+        "rise": 0.0
       }
     ],
     "light": {
@@ -352,7 +335,6 @@
     "site": "south",
     "west": 214365,
     "north": 143700,
-    "size": 1024,
     "parts": [
       {
         "name": "South keepers",
@@ -446,11 +428,7 @@
         "observed": 52.15,
         "bottom": 46.13,
         "eave": 52.12,
-        "rise": 0.0,
-        "offset": [
-          -115,
-          -161
-        ]
+        "rise": 0.0
       },
       {
         "name": "South porch",
@@ -504,11 +482,7 @@
         "observed": 51.88,
         "bottom": 46.13,
         "eave": 52.12,
-        "rise": 0.0,
-        "offset": [
-          -144,
-          284
-        ]
+        "rise": 0.0
       },
       {
         "name": "South link",
@@ -578,11 +552,7 @@
         "observed": 52.06,
         "bottom": 44.52,
         "eave": 49.39,
-        "rise": 2.2,
-        "offset": [
-          535,
-          -48
-        ]
+        "rise": 2.2
       },
       {
         "name": "South engine",
@@ -668,11 +638,7 @@
         "observed": 58.79,
         "bottom": 44.41,
         "eave": 50.19,
-        "rise": 0.0,
-        "offset": [
-          -198,
-          -76
-        ]
+        "rise": 0.0
       },
       {
         "name": "South store",
@@ -734,11 +700,7 @@
         "observed": 48.92,
         "bottom": 44.38,
         "eave": 47.75,
-        "rise": 0.0,
-        "offset": [
-          -15,
-          201
-        ]
+        "rise": 0.0
       },
       {
         "name": "South shelter",
@@ -802,11 +764,7 @@
         "observed": 49.75,
         "bottom": 44.17,
         "eave": 49.01,
-        "rise": 0.79,
-        "offset": [
-          674,
-          -156
-        ]
+        "rise": 0.79
       }
     ],
     "light": {
@@ -822,7 +780,6 @@
     "site": "old",
     "west": 213180,
     "north": 144310,
-    "size": 1024,
     "parts": [
       {
         "name": "Old keepers",
@@ -912,11 +869,7 @@
         "observed": 151.59,
         "bottom": 141.04,
         "eave": 149.09,
-        "rise": 2.5,
-        "offset": [
-          684,
-          -106
-        ]
+        "rise": 2.5
       },
       {
         "name": "Old passage",
@@ -981,11 +934,7 @@
         "observed": 165.94,
         "bottom": 141.09,
         "eave": 146.46,
-        "rise": 0.0,
-        "offset": [
-          202,
-          184
-        ]
+        "rise": 0.0
       },
       {
         "name": "Old east store",
@@ -1053,11 +1002,7 @@
         "observed": 146.79,
         "bottom": 140.88,
         "eave": 146.0,
-        "rise": 0.2,
-        "offset": [
-          346,
-          191
-        ]
+        "rise": 0.2
       },
       {
         "name": "Old west store",
@@ -1141,11 +1086,7 @@
         "observed": 146.64,
         "bottom": 139.89,
         "eave": 145.67,
-        "rise": 0.72,
-        "offset": [
-          34,
-          180
-        ]
+        "rise": 0.72
       }
     ],
     "light": {
@@ -1161,7 +1102,6 @@
     "site": "stoney",
     "west": 213270,
     "north": 144300,
-    "size": 1024,
     "parts": [
       {
         "name": "Stoneycroft",
@@ -1237,11 +1177,7 @@
         "observed": 144.82,
         "bottom": 138.11,
         "eave": 143.55,
-        "rise": 1.15,
-        "offset": [
-          61,
-          225
-        ]
+        "rise": 1.15
       },
       {
         "name": "Stoneycroft rear",
@@ -1312,11 +1248,7 @@
         "observed": 143.59,
         "bottom": 138.19,
         "eave": 142.01,
-        "rise": 1.53,
-        "offset": [
-          554,
-          257
-        ]
+        "rise": 1.53
       },
       {
         "name": "Stoneycroft porch",
@@ -1374,11 +1306,7 @@
         "observed": 143.53,
         "bottom": 138.05,
         "eave": 142.43,
-        "rise": 0.61,
-        "offset": [
-          689,
-          257
-        ]
+        "rise": 0.61
       }
     ]
   },
@@ -1386,7 +1314,6 @@
     "site": "tibbetts",
     "west": 213790,
     "north": 146310,
-    "size": 1024,
     "parts": [
       {
         "name": "Tibbetts",
@@ -1456,11 +1383,7 @@
         "observed": 139.54,
         "bottom": 133.47,
         "eave": 139.05,
-        "rise": 0.0,
-        "offset": [
-          248,
-          53
-        ]
+        "rise": 0.0
       },
       {
         "name": "Tibbetts lookout",
@@ -1516,11 +1439,7 @@
         "observed": 139.47,
         "bottom": 133.82,
         "eave": 139.36,
-        "rise": 0.0,
-        "offset": [
-          710,
-          214
-        ]
+        "rise": 0.0
       }
     ]
   },
@@ -1528,7 +1447,6 @@
     "site": "castle",
     "west": 214110,
     "north": 143810,
-    "size": 1024,
     "parts": [
       {
         "name": "Castle cottage",
@@ -1607,11 +1525,7 @@
         "observed": 102.44,
         "bottom": 96.27,
         "eave": 100.73,
-        "rise": 1.96,
-        "offset": [
-          231,
-          165
-        ]
+        "rise": 1.96
       },
       {
         "name": "Keep north",
@@ -1693,11 +1607,7 @@
         "observed": 104.34,
         "bottom": 95.9,
         "eave": 102.98,
-        "rise": 1.36,
-        "offset": [
-          275,
-          -55
-        ]
+        "rise": 1.36
       },
       {
         "name": "Keep east",
@@ -1782,11 +1692,7 @@
         "observed": 104.45,
         "bottom": 95.58,
         "eave": 102.37,
-        "rise": 2.08,
-        "offset": [
-          -43,
-          -281
-        ]
+        "rise": 2.08
       },
       {
         "name": "Keep south",
@@ -1863,11 +1769,7 @@
         "observed": 104.22,
         "bottom": 96.05,
         "eave": 102.75,
-        "rise": 1.47,
-        "offset": [
-          -201,
-          26
-        ]
+        "rise": 1.47
       }
     ]
   },
@@ -1875,7 +1777,6 @@
     "site": "landing",
     "west": 214470,
     "north": 143760,
-    "size": 1024,
     "parts": [
       {
         "name": "Jetty shed",
@@ -1980,11 +1881,7 @@
         "observed": 11.54,
         "bottom": 2.65,
         "eave": 9.24,
-        "rise": 1.57,
-        "offset": [
-          157,
-          -276
-        ]
+        "rise": 1.57
       }
     ]
   },
@@ -1992,7 +1889,6 @@
     "site": "fog",
     "west": 212730,
     "north": 144930,
-    "size": 1024,
     "parts": [],
     "ruins": [
       {
@@ -2185,7 +2081,6 @@
     "site": "quarter",
     "west": 213740,
     "north": 145020,
-    "size": 1024,
     "parts": [],
     "ruins": [
       {
@@ -2416,7 +2311,6 @@
     "site": "timehut",
     "west": 213775,
     "north": 145070,
-    "size": 1024,
     "parts": [
       {
         "name": "Time hut",
@@ -2476,11 +2370,7 @@
         "observed": 119.36,
         "bottom": 113.71,
         "eave": 118.85,
-        "rise": 0.8,
-        "offset": [
-          9,
-          437
-        ]
+        "rise": 0.8
       }
     ]
   },
@@ -2488,7 +2378,6 @@
     "site": "hospital",
     "west": 213680,
     "north": 145150,
-    "size": 1024,
     "parts": [],
     "ruins": [
       {

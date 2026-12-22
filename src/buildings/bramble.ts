@@ -4,7 +4,7 @@ import type {Face} from './facades.ts'
 import type {Part} from './village.ts'
 
 // Pair of half-hips with a small shingled gable above the front slopes.
-// Match the survey's hip planes, raising the shingle skin above the atlas.
+// Match the survey's hip planes, raising the shingle skin above the base roof.
 export function brambleRoof(mesh:Detail,part:Part,corners:Vector3[]){
   const [a,b,c,d]=corners.map(v=>v.clone().setY(part.eave+.055))
   const start=a.clone().lerp(d,.5),end=b.clone().lerp(c,.5)

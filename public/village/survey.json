@@ -1,7 +1,6 @@
 {
   "west": 213600,
   "north": 144330,
-  "size": 2048,
   "parts": [
     {
       "name": "Tavern",
@@ -87,11 +86,7 @@
       "observed": 119.87,
       "bottom": 110.43,
       "eave": 118.42,
-      "rise": 1.21,
-      "offset": [
-        -177,
-        -1999
-      ]
+      "rise": 1.21
     },
     {
       "name": "Tavern lean-to",
@@ -172,11 +167,7 @@
       "observed": 118.11,
       "bottom": 110.17,
       "eave": 116.18,
-      "rise": 1.8,
-      "offset": [
-        -1236,
-        -1921
-      ]
+      "rise": 1.8
     },
     {
       "name": "Tavern rear",
@@ -261,11 +252,7 @@
       "observed": 115.86,
       "bottom": 109.79,
       "eave": 115.37,
-      "rise": 0.36,
-      "offset": [
-        -796,
-        -2092
-      ]
+      "rise": 0.36
     },
     {
       "name": "Tavern wing",
@@ -340,11 +327,7 @@
       "observed": 119.25,
       "bottom": 109.56,
       "eave": 116.56,
-      "rise": 2.75,
-      "offset": [
-        -1164,
-        -1975
-      ]
+      "rise": 2.75
     },
     {
       "name": "Tavern annex",
@@ -407,11 +390,7 @@
       "observed": 115.49,
       "bottom": 110.58,
       "eave": 114.86,
-      "rise": 0.46,
-      "offset": [
-        -314,
-        -1797
-      ]
+      "rise": 0.46
     },
     {
       "name": "Old House",
@@ -507,11 +486,7 @@
       "observed": 119.79,
       "bottom": 108.51,
       "eave": 117.46,
-      "rise": 2.45,
-      "offset": [
-        -1415,
-        -2375
-      ]
+      "rise": 2.45
     },
     {
       "name": "Radio Room",
@@ -577,11 +552,7 @@
       "observed": 116.18,
       "bottom": 110.15,
       "eave": 115.77,
-      "rise": 0.15,
-      "offset": [
-        486,
-        -2240
-      ]
+      "rise": 0.15
     },
     {
       "name": "Square Cottage",
@@ -659,11 +630,7 @@
       "observed": 121.07,
       "bottom": 109.52,
       "eave": 118.11,
-      "rise": 3.31,
-      "offset": [
-        -691,
-        -2339
-      ]
+      "rise": 3.31
     },
     {
       "name": "West hall",
@@ -771,11 +738,7 @@
       "observed": 120.13,
       "bottom": 112.13,
       "eave": 118.02,
-      "rise": 2.1,
-      "offset": [
-        447,
-        -2930
-      ]
+      "rise": 2.1
     },
     {
       "name": "West yard lean-to",
@@ -846,11 +809,7 @@
       "observed": 116.25,
       "bottom": 112.2,
       "eave": 115.87,
-      "rise": 0.14,
-      "offset": [
-        618,
-        -2540
-      ]
+      "rise": 0.14
     },
     {
       "name": "West yard return",
@@ -912,11 +871,7 @@
       "observed": 116.35,
       "bottom": 112.11,
       "eave": 115.87,
-      "rise": 0.65,
-      "offset": [
-        102,
-        -2236
-      ]
+      "rise": 0.65
     },
     {
       "name": "East cottages",
@@ -1024,11 +979,7 @@
       "observed": 107.77,
       "bottom": 101.01,
       "eave": 105.88,
-      "rise": 1.94,
-      "offset": [
-        -1017,
-        -2763
-      ]
+      "rise": 1.94
     },
     {
       "name": "East porch",
@@ -1086,11 +1037,7 @@
       "observed": 105.73,
       "bottom": 101.09,
       "eave": 104.68,
-      "rise": 1.1,
-      "offset": [
-        -2009,
-        -2078
-      ]
+      "rise": 1.1
     },
     {
       "name": "Long range",
@@ -1259,11 +1206,7 @@
       "observed": 125.58,
       "bottom": 118.71,
       "eave": 124.04,
-      "rise": 1.56,
-      "offset": [
-        -293,
-        -2323
-      ]
+      "rise": 1.56
     },
     {
       "name": "Long range porch",
@@ -1325,11 +1268,7 @@
       "observed": 124.91,
       "bottom": 118.34,
       "eave": 124.33,
-      "rise": 0.61,
-      "offset": [
-        -40,
-        -1610
-      ]
+      "rise": 0.61
     },
     {
       "name": "Range corner",
@@ -1416,11 +1355,7 @@
       "observed": 125.61,
       "bottom": 118.21,
       "eave": 124.38,
-      "rise": 1.06,
-      "offset": [
-        74,
-        -1588
-      ]
+      "rise": 1.06
     },
     {
       "name": "Rear cottages",
@@ -1544,11 +1479,7 @@
       "observed": 126.37,
       "bottom": 119.8,
       "eave": 125.35,
-      "rise": 0.86,
-      "offset": [
-        721,
-        -2239
-      ]
+      "rise": 0.86
     },
     {
       "name": "Shop south",
@@ -1630,11 +1561,7 @@
       "observed": 125.33,
       "bottom": 117.62,
       "eave": 123.74,
-      "rise": 1.36,
-      "offset": [
-        209,
-        -1756
-      ]
+      "rise": 1.36
     },
     {
       "name": "Shop north",
@@ -1718,11 +1645,7 @@
       "observed": 126.79,
       "bottom": 119.04,
       "eave": 124.71,
-      "rise": 1.93,
-      "offset": [
-        366,
-        -1638
-      ]
+      "rise": 1.93
     },
     {
       "name": "Yard hut",
@@ -1788,11 +1711,7 @@
       "observed": 121.64,
       "bottom": 116.39,
       "eave": 120.93,
-      "rise": 0.28,
-      "offset": [
-        -62,
-        -1520
-      ]
+      "rise": 0.28
     },
     {
       "name": "Yard west",
@@ -1864,11 +1783,7 @@
       "observed": 121.59,
       "bottom": 115.53,
       "eave": 120.46,
-      "rise": 1.15,
-      "offset": [
-        436,
-        -1836
-      ]
+      "rise": 1.15
     },
     {
       "name": "Yard east",
@@ -1934,11 +1849,7 @@
       "observed": 120.82,
       "bottom": 114.88,
       "eave": 119.65,
-      "rise": 1.02,
-      "offset": [
-        -393,
-        -1711
-      ]
+      "rise": 1.02
     },
     {
       "name": "Yard store",
@@ -2002,11 +1913,7 @@
       "observed": 120.54,
       "bottom": 115.44,
       "eave": 120.06,
-      "rise": 0.0,
-      "offset": [
-        -111,
-        -1641
-      ]
+      "rise": 0.0
     },
     {
       "name": "Garden shed",
@@ -2066,11 +1973,7 @@
       "observed": 120.51,
       "bottom": 115.49,
       "eave": 120.18,
-      "rise": 0.0,
-      "offset": [
-        666,
-        -1805
-      ]
+      "rise": 0.0
     },
     {
       "name": "Farm west",
@@ -2200,11 +2103,7 @@
       "observed": 130.62,
       "bottom": 123.69,
       "eave": 129.66,
-      "rise": 0.83,
-      "offset": [
-        45,
-        -1493
-      ]
+      "rise": 0.83
     },
     {
       "name": "Farm east",
@@ -2330,11 +2229,7 @@
       "observed": 130.0,
       "bottom": 122.76,
       "eave": 129.06,
-      "rise": 0.76,
-      "offset": [
-        128,
-        -1486
-      ]
+      "rise": 0.76
     },
     {
       "name": "Farm cross range",
@@ -2442,11 +2337,7 @@
       "observed": 130.68,
       "bottom": 124.41,
       "eave": 129.82,
-      "rise": 0.68,
-      "offset": [
-        -308,
-        -600
-      ]
+      "rise": 0.68
     },
     {
       "name": "Stock shed",
@@ -2555,11 +2446,7 @@
       "observed": 131.33,
       "bottom": 125.92,
       "eave": 130.68,
-      "rise": 0.4,
-      "offset": [
-        1282,
-        -1180
-      ]
+      "rise": 0.4
     },
     {
       "name": "Yard office",
@@ -2637,11 +2524,7 @@
       "observed": 130.32,
       "bottom": 125.17,
       "eave": 130.0,
-      "rise": 0.0,
-      "offset": [
-        97,
-        -341
-      ]
+      "rise": 0.0
     },
     {
       "name": "Barn flats",
@@ -2725,11 +2608,7 @@
       "observed": 127.14,
       "bottom": 120.99,
       "eave": 126.63,
-      "rise": 0.51,
-      "offset": [
-        -535,
-        -956
-      ]
+      "rise": 0.51
     },
     {
       "name": "Barn link",
@@ -2799,11 +2678,7 @@
       "observed": 127.23,
       "bottom": 121.08,
       "eave": 125.7,
-      "rise": 1.6,
-      "offset": [
-        376,
-        -1022
-      ]
+      "rise": 1.6
     },
     {
       "name": "Barn",
@@ -2889,11 +2764,7 @@
       "observed": 129.51,
       "bottom": 120.28,
       "eave": 127.52,
-      "rise": 2.09,
-      "offset": [
-        -295,
-        -1364
-      ]
+      "rise": 2.09
     },
     {
       "name": "Roundhouse",
@@ -2965,11 +2836,7 @@
       "observed": 126.95,
       "bottom": 119.98,
       "eave": 125.97,
-      "rise": 0.0,
-      "offset": [
-        577,
-        -1129
-      ]
+      "rise": 0.0
     },
     {
       "name": "Road store",
@@ -3039,11 +2906,7 @@
       "observed": 126.08,
       "bottom": 119.11,
       "eave": 124.08,
-      "rise": 2.15,
-      "offset": [
-        406,
-        -1246
-      ]
+      "rise": 2.15
     },
     {
       "name": "North barn",
@@ -3161,11 +3024,7 @@
       "observed": 136.14,
       "bottom": 129.42,
       "eave": 134.46,
-      "rise": 1.78,
-      "offset": [
-        -23,
-        267
-      ]
+      "rise": 1.78
     },
     {
       "name": "North barn porch",
@@ -3223,11 +3082,7 @@
       "observed": 134.44,
       "bottom": 130.4,
       "eave": 134.24,
-      "rise": 0.0,
-      "offset": [
-        1592,
-        655
-      ]
+      "rise": 0.0
     },
     {
       "name": "Upper west shed",
@@ -3331,11 +3186,7 @@
       "observed": 131.1,
       "bottom": 126.04,
       "eave": 130.83,
-      "rise": 0.32,
-      "offset": [
-        -729,
-        -294
-      ]
+      "rise": 0.32
     },
     {
       "name": "Upper east shed",
@@ -3475,11 +3326,7 @@
       "observed": 129.97,
       "bottom": 123.43,
       "eave": 129.68,
-      "rise": 0.41,
-      "offset": [
-        -913,
-        -794
-      ]
+      "rise": 0.41
     },
     {
       "name": "Upper east extension",
@@ -3547,11 +3394,7 @@
       "observed": 129.87,
       "bottom": 124.46,
       "eave": 128.99,
-      "rise": 1.54,
-      "offset": [
-        777,
-        68
-      ]
+      "rise": 1.54
     },
     {
       "name": "Upper south extension",
@@ -3619,11 +3462,7 @@
       "observed": 129.61,
       "bottom": 124.27,
       "eave": 129.29,
-      "rise": 0.29,
-      "offset": [
-        570,
-        -375
-      ]
+      "rise": 0.29
     },
     {
       "name": "Paddock shed",
@@ -3685,11 +3524,7 @@
       "observed": 131.07,
       "bottom": 127.34,
       "eave": 130.89,
-      "rise": 0.0,
-      "offset": [
-        646,
-        166
-      ]
+      "rise": 0.0
     },
     {
       "name": "St Helen\u2019s nave",
@@ -3783,11 +3618,7 @@
       "observed": 125.79,
       "bottom": 111.58,
       "eave": 121.84,
-      "rise": 3.49,
-      "offset": [
-        -1268,
-        -3279
-      ]
+      "rise": 3.49
     },
     {
       "name": "St Helen\u2019s chancel",
@@ -3863,11 +3694,7 @@
       "observed": 124.48,
       "bottom": 111.41,
       "eave": 120.98,
-      "rise": 3.18,
-      "offset": [
-        -1873,
-        -3118
-      ]
+      "rise": 3.18
     },
     {
       "name": "Church tower",
@@ -3937,11 +3764,7 @@
       "observed": 133.35,
       "bottom": 111.7,
       "eave": 133.35,
-      "rise": 0.0,
-      "offset": [
-        -64,
-        -2968
-      ]
+      "rise": 0.0
     },
     {
       "name": "Tower stair",
@@ -3993,11 +3816,7 @@
       "observed": 134.04,
       "bottom": 111.62,
       "eave": 127.63,
-      "rise": 0.0,
-      "offset": [
-        -1604,
-        -2780
-      ]
+      "rise": 0.0
     },
     {
       "name": "Vestry",
@@ -4065,11 +3884,7 @@
       "observed": 122.01,
       "bottom": 111.31,
       "eave": 119.5,
-      "rise": 2.25,
-      "offset": [
-        -1904,
-        -2941
-      ]
+      "rise": 2.25
     },
     {
       "name": "Vestry porch",
@@ -4121,11 +3936,7 @@
       "observed": 118.24,
       "bottom": 111.27,
       "eave": 115.75,
-      "rise": 0.36,
-      "offset": [
-        -1679,
-        -2887
-      ]
+      "rise": 0.36
     },
     {
       "name": "Eastern house front",
@@ -4213,11 +4024,7 @@
       "observed": 83.2,
       "bottom": 73.53,
       "eave": 82.35,
-      "rise": 0.55,
-      "offset": [
-        -2314,
-        -1971
-      ]
+      "rise": 0.55
     },
     {
       "name": "Eastern house rear",
@@ -4297,11 +4104,7 @@
       "observed": 83.2,
       "bottom": 73.82,
       "eave": 82.25,
-      "rise": 0.62,
-      "offset": [
-        -1450,
-        -1947
-      ]
+      "rise": 0.62
     },
     {
       "name": "Eastern bank range",
@@ -4389,11 +4192,7 @@
       "observed": 79.87,
       "bottom": 74.2,
       "eave": 78.65,
-      "rise": 1.4,
-      "offset": [
-        -2026,
-        -1881
-      ]
+      "rise": 1.4
     },
     {
       "name": "Lane cottage",
@@ -4458,11 +4257,7 @@
       "observed": 106.83,
       "bottom": 100.83,
       "eave": 106.04,
-      "rise": 0.66,
-      "offset": [
-        -2160,
-        -2470
-      ]
+      "rise": 0.66
     },
     {
       "name": "Lane cottage return",
@@ -4522,11 +4317,7 @@
       "observed": 105.9,
       "bottom": 101.01,
       "eave": 105.2,
-      "rise": 0.43,
-      "offset": [
-        -986,
-        -2534
-      ]
+      "rise": 0.43
     },
     {
       "name": "Lane shed",
@@ -4628,11 +4419,7 @@
       "observed": 106.47,
       "bottom": 101.4,
       "eave": 106.25,
-      "rise": 0.23,
-      "offset": [
-        -1184,
-        -3599
-      ]
+      "rise": 0.23
     },
     {
       "name": "Lane shed annex",
@@ -4696,11 +4483,7 @@
       "observed": 106.32,
       "bottom": 101.12,
       "eave": 106.25,
-      "rise": 0.07,
-      "offset": [
-        -976,
-        -2986
-      ]
+      "rise": 0.07
     },
     {
       "name": "Woodland house",
@@ -4782,11 +4565,7 @@
       "observed": 85.49,
       "bottom": 78.85,
       "eave": 83.7,
-      "rise": 2.0,
-      "offset": [
-        -2091,
-        -2944
-      ]
+      "rise": 2.0
     },
     {
       "name": "Woodland south wing",
@@ -4866,11 +4645,7 @@
       "observed": 85.4,
       "bottom": 78.73,
       "eave": 84.01,
-      "rise": 1.35,
-      "offset": [
-        -1663,
-        -3018
-      ]
+      "rise": 1.35
     },
     {
       "name": "Woodland north wing",
@@ -4950,11 +4725,7 @@
       "observed": 85.29,
       "bottom": 78.8,
       "eave": 83.84,
-      "rise": 1.13,
-      "offset": [
-        -3458,
-        -2665
-      ]
+      "rise": 1.13
     },
     {
       "name": "Garden south shed",
@@ -5010,11 +4781,7 @@
       "observed": 122.01,
       "bottom": 117.79,
       "eave": 121.39,
-      "rise": 0.65,
-      "offset": [
-        1299,
-        -2094
-      ]
+      "rise": 0.65
     },
     {
       "name": "Stock yard cabin",
@@ -5070,11 +4837,7 @@
       "observed": 130.79,
       "bottom": 126.54,
       "eave": 130.72,
-      "rise": 0.0,
-      "offset": [
-        -574,
-        -209
-      ]
+      "rise": 0.0
     },
     {
       "name": "Bend store",
@@ -5139,11 +4902,7 @@
       "observed": 59.64,
       "bottom": 53.38,
       "eave": 57.92,
-      "rise": 1.19,
-      "offset": [
-        -4326,
-        -2117
-      ]
+      "rise": 1.19
     },
     {
       "name": "Lower road house",
@@ -5219,11 +4978,7 @@
       "observed": 95.31,
       "bottom": 90.68,
       "eave": 94.38,
-      "rise": 0.34,
-      "offset": [
-        -3638,
-        -3769
-      ]
+      "rise": 0.34
     },
     {
       "name": "Lower road wing",
@@ -5295,11 +5050,7 @@
       "observed": 96.69,
       "bottom": 90.03,
       "eave": 95.71,
-      "rise": 0.64,
-      "offset": [
-        -3961,
-        -3551
-      ]
+      "rise": 0.64
     },
     {
       "name": "Garden hut",
@@ -5357,11 +5108,7 @@
       "observed": 60.32,
       "bottom": 55.16,
       "eave": 59.8,
-      "rise": 0.0,
-      "offset": [
-        -2646,
-        -2087
-      ]
+      "rise": 0.0
     }
   ]
 }

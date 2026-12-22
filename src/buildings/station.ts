@@ -1,3 +1,4 @@
+import {raisedDeck} from './station-roofs.ts'
 import type {Face} from './facades.ts'
 
 const chalk=0xf3f5f4,metal=0x393d42,paint=0x328568
@@ -24,7 +25,9 @@ export function engineRoof(f:Face,north:boolean){
   // Viewed from the sea, the raised deck stops short of the east edge.
   const span=f.length-2.67
   f.panel(f.length-span/2,h,span,.44,-.14,chalk,7.46)
-  f.panel(f.length-span/2,h+.44,span-.23,.025,-.25,0xced2d7,7.22)
+  const left=f.length-span+.115,right=f.length-.115
+  raisedDeck(f.batch,[f.at(left,h+.44,-7.47),f.at(right,h+.44,-7.47),
+    f.at(right,h+.44,-.25),f.at(left,h+.44,-.25)])
   f.panel(2.64,h,.23,.55,-.04,chalk,7.58)
   const x=f.length-5.2
   round(x,-.52,1.92,h+.28,.73,chalk)

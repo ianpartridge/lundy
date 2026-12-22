@@ -1,3 +1,4 @@
+import {rearDrop,rearFraction,stackFlashing} from './cottage-roofs.ts'
 import {shoreRoof,shoreWall} from './shore-building.ts'
 import {trinityLantern} from './trinity-lantern.ts'
 import {engineRoof,northCourt} from './station.ts'
@@ -423,10 +424,15 @@ export function islandWall(f:Face,p:Part,i:number,reverse:boolean){
     if(i%2===0)f.band(h-.13,.14,0x585956)
   }else if(name.startsWith('Stoneycroft')){
     const render=0xf3f1e9
-    const slope=(j:number)=>p.kind==='lean'&&j<2?p.rise:0
+    const rear=name==='Stoneycroft rear'
+    const slope=(j:number)=>p.kind==='lean'&&j<2?p.rise-(rear?rearDrop:0):0
     const a=f.at(0,h+slope(reverse?i:(i+1)%4),.012)
     const b=f.at(l,h+slope(reverse?(i+1)%4:i),.012)
     f.batch.quad(f.at(0,-1.8,.012),f.at(l,-1.8,.012),b,a,render)
+    if(rear&&i%2){
+      const peak=f.at(l*(i===1?1-rearFraction:rearFraction),h+p.rise,.012)
+      f.batch.tri(a,b,peak,render)
+    }
     if(name==='Stoneycroft'){
       if(i%2)f.batch.tri(a,b,f.at(m,h+p.rise,.012),render)
       if(i===2){
@@ -475,20 +481,6 @@ export function islandRidge(f:Face,p:Part){
   if(p.name==='Jetty shed')shoreRoof(f,p)
   const h=f.height+p.rise
   if(p.name==='Old keepers'){
-    // Slate courses follow the three roof planes of the keepers’ house.
-    const [a,,,d]=p.points
-    const [nw,ne,se,sw]=p.points.map(([x,z])=>f.start.clone().add(new T.Vector3(
-      x-(a[0]+d[0])/2,f.height+.045,z-(a[1]+d[1])/2)))
-    const ridge=f.at(0,h+.045,0),hip=f.at(.71*f.length,h+.045,0)
-    for(const [a,b,c,d] of [[sw,se,hip,ridge],[ne,nw,ridge,hip],[se,ne,hip,hip]]){
-      for(let j=0;j<21;j++){
-        const l=a.clone().lerp(d,j/21),r=b.clone().lerp(c,j/21)
-        const u=a.clone().lerp(d,(j+1)/21),v=b.clone().lerp(c,(j+1)/21)
-        const colour=[0x676974,0x73737c,0x686972][j%3]
-        f.batch.tri(l,r,v,colour)
-        if(c!==d||j<20)f.batch.tri(l,v,u,colour)
-      }
-    }
     const x=f.length/2
     f.panel(x,h-.96,1.56,2.02,.68,granite,1.36)
     f.panel(x,h+.9,1.77,.22,.78,trim,1.56)
@@ -498,8 +490,8 @@ export function islandRidge(f:Face,p:Part){
     }
   }
   if(p.name==='Stoneycroft'){
-    stoneySlates(f,p)
     for(const x of [.393,f.length-.393]){
+      stackFlashing(f,p,x,.68,.75)
       f.panel(x,h-.56,.68,1.113,.365,white,.73)
       if(x<1){
         f.panel(x,h+.55,.756,.26,.408,trim,.816)
@@ -512,30 +504,4 @@ export function islandRidge(f:Face,p:Part){
       }
     }
   }
-}
-
-// Eaves are skewed relative to the ridge. Interpolate each end separately
-// to carry eight staggered courses across both of the surveyed roof planes.
-function stoneySlates(f:Face,p:Part){
-  const [a,,,d]=p.points
-  const west=(a[0]+d[0])/2,north=(a[1]+d[1])/2
-  const [nw,ne,se,sw]=p.points.map(([x,z])=>f.start.clone().add(new T.Vector3(x-west,f.height,z-north)))
-  const low=f.at(0,f.height+p.rise,0),high=f.at(f.length,f.height+p.rise,0)
-  const slate=[0x5a5b73,0x6b7088,0x62677a,0x73788c,0x62677c]
-  for(const [a,b,c,d] of [[sw,se,high,low],[ne,nw,low,high]]){
-    function at(x:number,t:number,y:number){
-      return a.clone().lerp(b,x).lerp(d.clone().lerp(c,x),t).addScaledVector(up,y)
-    }
-    f.batch.quad(at(-.009,-.048,.015),at(1.009,-.048,.015),at(1.009,1,.015),at(-.009,1,.015),iron)
-    for(let j=0;j<8;j++){
-      const lower=j/8*1.048-.048,upper=lower+1.048/8-.005
-      for(let k=0;k<17+j%2;k++){
-        const x=(k-j%2*.5)/17,y=x+1/17
-        const l=Math.max(-.009,x*1.018-.009),r=Math.min(1.009,y*1.018-.009)-.0011
-        f.batch.quad(at(l,lower,.055),at(r,lower,.055),at(r,upper,.037),at(l,upper,.037),
-          slate[(k*7+j*3+Math.floor(k/3))%slate.length])
-      }
-    }
-  }
-  f.panel(f.length/2,f.height+p.rise-.038,f.length,.137,.135,0xa8acaf,.27)
 }

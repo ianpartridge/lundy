@@ -5,7 +5,7 @@ import {stJohnsPart} from './st-johns.ts'
 import type {Part} from './village.ts'
 
 // Keep roof geometry, façade coordinates and clearance in the same frame.
-// The original survey stays intact, including its atlas offsets and labels.
+// The original survey stays intact, including its labels.
 export function modelParts(p:Part):Part|Part[]{
   // The two main ridges are clearer in the gable photographs than in the roof samples.
   if(p.name==='Tavern')return {...p,rise:1.74}
@@ -32,6 +32,7 @@ export function modelParts(p:Part):Part|Part[]{
   }
   // Old School kitchen falls south from the north edge (a,b) at the cabin.
   if(p.name==='Lane cottage return')return {...p,kind:'lean',rise:.76}
+  if(p.name==='Lower road house')return {...p,kind:'lean',rise:.57}
   if(p.name==='Lower road wing')return {...p,eave:p.ground+2.53,rise:1.97}
   if(p.name==='Radio Room')return radioParts(p)
   if(p.name==='Lane shed'||p.name==='Lane shed annex')return stJohnsPart(p)

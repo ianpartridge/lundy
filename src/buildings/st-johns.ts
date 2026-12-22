@@ -2,7 +2,7 @@ import type {Face} from './facades.ts'
 import type {Part} from './village.ts'
 
 // The legacy survey calls the cottages and the old projecting granite barn
-// "Lane shed" and "Lane shed annex". Preserve their atlas coordinates.
+// "Lane shed" and "Lane shed annex".
 // A single shallow fall eastwards replaces the fitted, almost flat gable.
 export function stJohnsPart(p:Part):Part{
   if(p.name==='Lane shed'){

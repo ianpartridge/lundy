@@ -9,7 +9,7 @@ import {local} from '../src/terrain/grid.ts'
 const grid=JSON.parse(readFileSync('public/terrain/manifest.json','utf8'))
 const sites:Site[]=JSON.parse(readFileSync('public/landmarks/survey.json','utf8'))
 const site=sites.find(s=>s.site==='hospital')!
-const {group,clearance}=buildingSite(site,grid,new Texture(),new Texture(),site)
+const {group,clearance}=buildingSite(site,grid,new Texture(),site)
 const [x,z]=local(grid,site.west,site.north)
 const [nw,ne,se,sw]=site.ruins![0].points.map(([u,v])=>new Vector3(x+u,0,z+v))
 function height(a:Vector3,b:Vector3,t:number){
