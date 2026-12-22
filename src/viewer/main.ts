@@ -199,7 +199,14 @@ async function start(){
  }
  const photos=terrain.photography(renderer)
  const surface=el<HTMLSelectElement>('surface')
- if(params.has('satellite'))surface.value='Satellite'
+ if(params.has('wireframe')){
+   // Show the active debug surface without offering it in the dropdown.
+   const debug=new Option('Wireframe','Wireframe')
+   debug.hidden=true
+   debug.disabled=true
+   surface.add(debug)
+   debug.selected=true
+ }else if(params.has('satellite'))surface.value='Satellite'
  surface.onchange=()=>photos.select(surface.value)
  photos.select(surface.value)
  function stat(id:string,value:string|null){

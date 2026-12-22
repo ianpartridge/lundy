@@ -158,6 +158,8 @@ Open `data/raw/swcm2023/Lundy-2023.vrt` alongside its PNG blocks in a GIS. This 
 
 To test production streaming, run `npx vite preview --port 4193` followed in another terminal by `node tools/inspect-aerial.mjs`. Use `--webgl` to exercise WebGL or `--failure` to simulate unavailable 10 cm tiles.
 
+For terrain debugging, open [Wireframe](http://127.0.0.1:5173/?wireframe) with `?wireframe`. Choose Aerial, Satellite or Relief from the Surface menu to leave Wireframe. Reload the debug URL to return.
+
 ## Frame rate and power settings
 
 Chrome Energy Saver can limit even an empty page to 30 animation callbacks per second. On battery, use AC power or run `npm run view:performance` to build and open the viewer in a temporary Chrome profile with Energy Saver off. The launcher uses the English Chrome settings page, leaves the regular profile alone and exits when you close the window. Higher refresh rates use more battery. Rendering remains synchronised to the browser. Resolution, antialiasing and terrain detail are unchanged.

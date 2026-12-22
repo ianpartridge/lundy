@@ -30,7 +30,8 @@ try{
   else assert(blocked>0&&tiles.length>0)
   console.log('Photo transfer bytes',await page.evaluate(()=>performance.getEntriesByType('resource')
     .filter(e=>e.name.includes('/terrain/aerial/')).reduce((sum,e)=>sum+e.encodedBodySize,0)))
-  for(const value of ['Satellite','Relief','Wireframe','Aerial']){
+  assert.deepEqual(await page.locator('#surface option').allTextContents(),['Aerial','Satellite','Relief'])
+  for(const value of ['Satellite','Relief','Aerial']){
     await page.locator('#surface').selectOption(value,{force:true})
     await page.waitForTimeout(350)
   }
@@ -39,5 +40,12 @@ try{
   await stats()
   await page.screenshot({path:'/tmp/lundy-village.jpg'})
   assert(tiles.some(name=>name.startsWith('1-9-25-')||name.startsWith('0-18-51-')||name.startsWith('2-4-12-')))
+  await page.goto(page.url()+'&wireframe')
+  await page.waitForSelector('body[data-ready]',{timeout:60000})
+  assert.equal(await page.inputValue('#surface'),'Wireframe')
+  assert.deepEqual(await page.locator('#surface option:not([hidden])').allTextContents(),['Aerial','Satellite','Relief'])
+  await page.waitForFunction(()=>document.querySelector('#surface-name').textContent==='Wireframe')
+  await page.selectOption('#surface','Aerial')
+  await page.waitForFunction(()=>document.querySelector('#surface-name').textContent==='Aerial photography')
   assert.deepEqual(errors,[])
 }finally{await browser.close()}
